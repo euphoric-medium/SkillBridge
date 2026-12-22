@@ -1,0 +1,90 @@
+# ============================================
+# SkillBridge .gitignore
+# ============================================
+
+# ---------- Secrets & environment ----------
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+.envrc
+secrets/
+*.secret
+*.secrets
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+id_ed25519*
+
+# ---------- Databases ----------
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+dump.rdb
+
+# ---------- Node / frontend ----------
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.eslintcache
+.npm/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- Python / backend ----------
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.python-version
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+pip-wheel-metadata/
+
+# ---------- Logs & temp ----------
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.zip
+
+# ---------- Editors & OS ----------
+**/.vscode/*
+!**/.vscode/extensions.json
+.idea/
+*.sublime-*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Tool-generated ----------
+.github/modernize/
+.claude/settings.local.json

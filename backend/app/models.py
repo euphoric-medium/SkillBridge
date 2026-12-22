@@ -1,0 +1,7 @@
+"""Imports every ORM model so they are registered on Base.metadata.
+
+Alembic imports this file to see all tables. When you add a new module with
+models, add one import line here.
+"""
+
+from app.modules.users.models import User  # noqa: F401

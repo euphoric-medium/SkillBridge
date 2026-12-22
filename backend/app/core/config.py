@@ -1,0 +1,47 @@
+"""Application settings, loaded from environment variables and the .env file.
+
+Every configurable value lives here so the rest of the code never reads
+os.environ directly. Nothing secret has a default value.
+"""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# backend/ folder, so .env is found no matter where the app is started from.
+BACKEND_DIR = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=BACKEND_DIR / ".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    app_name: str = "SkillBridge API"
+    app_env: str = "development"
+
+    # Comma-separated string, e.g. "http://localhost:5173,http://127.0.0.1:5173"
+    cors_origins: str = "http://localhost:5173"
+
+    # Empty means "no database configured yet".
+    database_url: str = ""
+
+    # --- Authentication (JWT) ---
+    # Signs the access tokens. Must be long and random, and kept only in .env.
+    # Empty means "not configured": the auth endpoints then refuse to work.
+    secret_key: str = ""
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 30
+
+    @property
+    def cors_origin_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    """Return one shared Settings instance (read once, then cached)."""
+    return Settings()
