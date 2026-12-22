@@ -52,15 +52,23 @@ def upload_resume(
     return resume
 
 
+def _with_profile_status(db, resumes) -> list[ResumeOut]:
+    statuses = service.profile_statuses(db, [r.id for r in resumes])
+    return [
+        ResumeOut.model_validate(r).model_copy(update={"profile_status": statuses.get(r.id)})
+        for r in resumes
+    ]
+
+
 @router.get("", response_model=list[ResumeOut])
 def list_resumes(current_user: CurrentUser, db: DbSession):
-    return service.list_resumes(db, current_user)
+    return _with_profile_status(db, service.list_resumes(db, current_user))
 
 
 @router.get("/{resume_id}", response_model=ResumeOut)
 def get_resume(resume_id: uuid.UUID, current_user: CurrentUser, db: DbSession):
     try:
-        return service.get_resume(db, current_user, resume_id)
+        return _with_profile_status(db, [service.get_resume(db, current_user, resume_id)])[0]
     except service.ResumeNotFoundError:
         raise _NOT_FOUND
 

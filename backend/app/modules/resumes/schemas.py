@@ -18,6 +18,8 @@ class ResumeOut(BaseModel):
     status: str
     failure_code: str | None = None     # set when status is "failed"
     failure_message: str | None = None  # safe to show the candidate
+    # Confirmation state of the latest profile revision; null until extracted.
+    profile_status: str | None = None   # "unconfirmed" or "confirmed"
     created_at: datetime
 
 

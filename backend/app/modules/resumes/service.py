@@ -4,7 +4,7 @@ import hashlib
 import logging
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.modules.resumes import storage
@@ -92,3 +92,23 @@ def get_first_revision(db: Session, resume: Resume) -> ProfileRevision | None:
             ProfileRevision.resume_id == resume.id, ProfileRevision.revision_number == 1
         )
     )
+
+
+def profile_statuses(db: Session, resume_ids: list[uuid.UUID]) -> dict[uuid.UUID, str]:
+    """For each resume: is its LATEST profile revision confirmed? (PRD FR-RES-06)"""
+    if not resume_ids:
+        return {}
+    latest = (
+        select(ProfileRevision.resume_id, func.max(ProfileRevision.revision_number).label("number"))
+        .where(ProfileRevision.resume_id.in_(resume_ids))
+        .group_by(ProfileRevision.resume_id)
+        .subquery()
+    )
+    rows = db.execute(
+        select(ProfileRevision.resume_id, ProfileRevision.confirmed_at).join(
+            latest,
+            (ProfileRevision.resume_id == latest.c.resume_id)
+            & (ProfileRevision.revision_number == latest.c.number),
+        )
+    )
+    return {rid: ("confirmed" if confirmed else "unconfirmed") for rid, confirmed in rows}

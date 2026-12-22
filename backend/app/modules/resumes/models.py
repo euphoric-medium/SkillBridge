@@ -95,9 +95,8 @@ class Resume(Base):
 class ProfileRevision(Base):
     """A version of the structured profile extracted from one resume (PRD D-28, FR-EXT-07).
 
-    Revision 1 is the parser's output and is never changed. When profile review
-    and editing are built, each saved edit will add revision 2, 3, ... instead
-    of overwriting, so the original extraction is always kept.
+    Revision 1 is the parser's output. Each saved candidate edit adds revision
+    2, 3, ... instead of overwriting, so the original extraction is always kept.
     """
 
     __tablename__ = "profile_revisions"
@@ -110,7 +109,12 @@ class ProfileRevision(Base):
     revision_number: Mapped[int] = mapped_column(Integer)
     source: Mapped[str] = mapped_column(String(20))  # "extraction" now; "candidate" later
     method_version: Mapped[str] = mapped_column(String(50))  # e.g. "deterministic-1.0"
-    data: Mapped[dict[str, Any]] = mapped_column(JSONB)  # a ParsedResume as JSON
+    # source "extraction": a ParsedResume (the parser's raw output).
+    # source "candidate":  a StructuredProfile saved from profile review.
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+    # Set once when the candidate confirms this revision (PRD FR-REV-07).
+    # A database trigger makes every other column read-only after insert.
+    confirmed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
