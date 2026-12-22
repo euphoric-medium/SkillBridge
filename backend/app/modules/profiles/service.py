@@ -35,7 +35,7 @@ from app.modules.profiles.schemas import (
 from app.modules.resumes import service as resume_service
 from app.modules.resumes.models import ProfileRevision, Resume, ResumeStatus
 from app.modules.resumes.parsing.schemas import ParsedResume, TextValue
-from app.modules.resumes.parsing.skill_catalog import SKILLS
+from app.modules.resumes.parsing.skill_catalog import canonical_skill
 from app.modules.users.models import User
 
 SOURCE_EXTRACTION = "extraction"
@@ -183,17 +183,6 @@ def list_revisions(db: Session, owner: User, resume_id: uuid.UUID) -> list[Revis
 
 
 # ---------- saving ----------
-
-_CANONICAL_SKILLS = {
-    alias.lower(): canonical for canonical, aliases in SKILLS.items() for alias in [canonical, *aliases]
-}
-
-
-def canonical_skill(name: str) -> str:
-    """"reactjs" -> "React"; unknown names are kept as typed (tidied)."""
-    tidy = " ".join(name.split())
-    return _CANONICAL_SKILLS.get(tidy.lower(), tidy)
-
 
 def _keep_or_replace(new: str | None, old: ProfileValue | None) -> ProfileValue | None:
     """Unchanged values keep their origin and evidence; changed ones become the candidate's."""

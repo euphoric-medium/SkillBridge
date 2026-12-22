@@ -157,3 +157,21 @@ INFERENCE_RULES: list[tuple[str, set[str], str]] = [
     ("CSS", {"Bootstrap", "Tailwind CSS"}, "These are CSS frameworks."),
     ("Docker", {"Kubernetes"}, "Kubernetes runs containers such as Docker images."),
 ]
+
+
+# ---------- shared name normalisation (resumes, profiles and jobs) ----------
+
+_CANONICAL = {
+    alias.lower(): canonical for canonical, aliases in SKILLS.items() for alias in [canonical, *aliases]
+}
+
+
+def canonical_skill(name: str) -> str:
+    """"reactjs" -> "React", "k8s" -> "Kubernetes"; unknown names are kept as typed (tidied)."""
+    tidy = " ".join(name.split())
+    return _CANONICAL.get(tidy.lower(), tidy)
+
+
+def skill_key(name: str) -> str:
+    """Comparison key for a skill: canonical name, lower-cased ("React" -> "react")."""
+    return canonical_skill(name).lower()
