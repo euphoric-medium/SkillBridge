@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.modules.resumes import storage
-from app.modules.resumes.models import Resume, ResumeStatus
+from app.modules.resumes.models import ProfileRevision, Resume, ResumeStatus
 from app.modules.resumes.validation import (
     InvalidResumeFileError,
     clean_filename,
@@ -83,3 +83,12 @@ def delete_resume(db: Session, owner: User, resume_id: uuid.UUID) -> None:
         storage.delete_file(storage_key)
     except OSError:
         logger.exception("Resume %s deleted, but its stored file could not be removed", resume_id)
+
+
+def get_first_revision(db: Session, resume: Resume) -> ProfileRevision | None:
+    """The parser's own output (revision 1), if parsing has finished."""
+    return db.scalar(
+        select(ProfileRevision).where(
+            ProfileRevision.resume_id == resume.id, ProfileRevision.revision_number == 1
+        )
+    )

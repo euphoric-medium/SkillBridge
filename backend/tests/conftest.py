@@ -6,6 +6,8 @@ savepoints, so writes really reach PostgreSQL (and can be checked with SQL),
 but nothing is left behind after the test.
 """
 
+from contextlib import contextmanager
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.exc import OperationalError
@@ -13,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import DatabaseNotConfiguredError, get_db, get_engine
 from app.main import app
+from app.modules.resumes import processing
 
 
 @pytest.fixture
@@ -30,9 +33,19 @@ def db():
         expire_on_commit=False,
     )
     app.dependency_overrides[get_db] = lambda: session
+
+    # Background resume processing normally opens its own session; in tests it
+    # must use this one, or it couldn't see the not-yet-committed test data.
+    @contextmanager
+    def test_session_scope():
+        yield session
+
+    original_scope = processing.session_scope
+    processing.session_scope = test_session_scope
     try:
         yield session
     finally:
+        processing.session_scope = original_scope
         app.dependency_overrides.pop(get_db, None)
         session.close()
         transaction.rollback()

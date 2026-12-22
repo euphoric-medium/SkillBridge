@@ -93,6 +93,12 @@ def validate_resume_file(filename: str, data: bytes) -> FileType:
     claimed = file_type_from_name(filename)
     if claimed is FileType.PDF and not _looks_like_pdf(data):
         raise InvalidResumeFileError("This file is not a valid PDF document.")
+    if claimed is FileType.DOCX and data.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
+        # Office "compound file": a password-protected DOCX or an old .doc renamed.
+        raise InvalidResumeFileError(
+            "This Word file is password-protected or in the old .doc format. Remove the "
+            "password, or save it as .docx, and upload it again."
+        )
     if claimed is FileType.DOCX and not _looks_like_docx(data):
         raise InvalidResumeFileError("This file is not a valid Word (.docx) document.")
     return claimed

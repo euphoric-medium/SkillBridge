@@ -53,6 +53,10 @@ def save_file(data: bytes, file_type: FileType) -> str:
     return storage_key
 
 
+def read_file(storage_key: str) -> bytes:
+    return _path_for(storage_key).read_bytes()
+
+
 def delete_file(storage_key: str) -> None:
     _path_for(storage_key).unlink(missing_ok=True)
 

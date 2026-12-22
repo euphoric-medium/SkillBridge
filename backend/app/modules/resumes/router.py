@@ -3,13 +3,14 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, File, HTTPException, Response, UploadFile, status
+from fastapi import APIRouter, BackgroundTasks, File, HTTPException, Query, Response, UploadFile, status
 
 from app.core.config import get_settings
 from app.core.database import DbSession
 from app.modules.auth.dependencies import CurrentUser
-from app.modules.resumes import service
-from app.modules.resumes.schemas import ResumeOut
+from app.modules.resumes import processing, service
+from app.modules.resumes.parsing.schemas import ParsedResume
+from app.modules.resumes.schemas import ParsedResumeOut, ResumeOut, RevisionInfo
 from app.modules.resumes.validation import InvalidResumeFileError
 
 router = APIRouter(prefix="/resumes", tags=["resumes"])
@@ -37,14 +38,18 @@ def upload_resume(
     file: Annotated[UploadFile, File(description="A PDF or DOCX resume")],
     current_user: CurrentUser,
     db: DbSession,
+    background_tasks: BackgroundTasks,
 ):
+    """Store the file and return at once; text extraction runs right after, in the background."""
     data = _read_limited(file, get_settings().resume_max_size_bytes)
     if not data:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="The file is empty.")
     try:
-        return service.create_resume(db, current_user, file.filename or "", data)
+        resume = service.create_resume(db, current_user, file.filename or "", data)
     except InvalidResumeFileError as error:
         raise HTTPException(status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, detail=str(error))
+    background_tasks.add_task(processing.process_resume, resume.id)
+    return resume
 
 
 @router.get("", response_model=list[ResumeOut])
@@ -58,6 +63,30 @@ def get_resume(resume_id: uuid.UUID, current_user: CurrentUser, db: DbSession):
         return service.get_resume(db, current_user, resume_id)
     except service.ResumeNotFoundError:
         raise _NOT_FOUND
+
+
+@router.get("/{resume_id}/parsed", response_model=ParsedResumeOut)
+def get_parsed_resume(
+    resume_id: uuid.UUID,
+    current_user: CurrentUser,
+    db: DbSession,
+    include_text: Annotated[bool, Query(description="Also return the full extracted text")] = False,
+):
+    """Structured data extracted from the resume. Poll this while status is uploaded/processing."""
+    try:
+        resume = service.get_resume(db, current_user, resume_id)
+    except service.ResumeNotFoundError:
+        raise _NOT_FOUND
+    revision = service.get_first_revision(db, resume)
+    return ParsedResumeOut(
+        resume_id=resume.id,
+        status=resume.status,
+        failure_code=resume.failure_code,
+        failure_message=resume.failure_message,
+        revision=RevisionInfo.model_validate(revision) if revision else None,
+        parsed=ParsedResume.model_validate(revision.data) if revision else None,
+        extracted_text=resume.extracted_text if include_text and revision else None,
+    )
 
 
 @router.delete("/{resume_id}", status_code=status.HTTP_204_NO_CONTENT)

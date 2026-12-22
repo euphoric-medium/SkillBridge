@@ -7,14 +7,26 @@ import uuid
 from datetime import datetime
 from enum import StrEnum
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Integer, String, func
+from typing import Any
+
+from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
 
 
 class ResumeStatus(StrEnum):
-    """Processing states from the PRD (FR-EXT-03). Only UPLOADED is used so far."""
+    """Processing states from the PRD (FR-EXT-03): uploaded -> processing -> extracted | failed."""
 
     UPLOADED = "uploaded"
     PROCESSING = "processing"
@@ -63,9 +75,42 @@ class Resume(Base):
         String(20), default=ResumeStatus.UPLOADED, server_default=ResumeStatus.UPLOADED.value
     )
 
+    # Set only when status is "failed" (PRD FR-EXT-03): a machine-readable code
+    # such as "unsupported_no_text" and a message that is safe to show the user.
+    failure_code: Mapped[str | None] = mapped_column(String(50))
+    failure_message: Mapped[str | None] = mapped_column(String(500))
+
+    # Plain text read from the file. deferred=True: only loaded when asked for,
+    # so listing resumes stays fast.
+    extracted_text: Mapped[str | None] = mapped_column(Text, deferred=True)
+
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
 
     def __repr__(self) -> str:  # no file name in logs (personal data)
         return f"<Resume id={self.id} status={self.status}>"
+
+
+class ProfileRevision(Base):
+    """A version of the structured profile extracted from one resume (PRD D-28, FR-EXT-07).
+
+    Revision 1 is the parser's output and is never changed. When profile review
+    and editing are built, each saved edit will add revision 2, 3, ... instead
+    of overwriting, so the original extraction is always kept.
+    """
+
+    __tablename__ = "profile_revisions"
+    __table_args__ = (UniqueConstraint("resume_id", "revision_number", name="resume_revision"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    resume_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("resumes.id", ondelete="CASCADE"), index=True
+    )
+    revision_number: Mapped[int] = mapped_column(Integer)
+    source: Mapped[str] = mapped_column(String(20))  # "extraction" now; "candidate" later
+    method_version: Mapped[str] = mapped_column(String(50))  # e.g. "deterministic-1.0"
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB)  # a ParsedResume as JSON
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
