@@ -42,3 +42,21 @@ def db():
 @pytest.fixture
 def client(db):
     return TestClient(app)
+
+
+@pytest.fixture
+def make_user(client):
+    """Register and log in a user; returns that user's Authorization header."""
+    created = []
+
+    def _make(email: str, password: str = "a long test passphrase 123") -> dict:
+        response = client.post(
+            "/api/v1/auth/register",
+            json={"email": email, "password": password, "display_name": email.split("@")[0]},
+        )
+        assert response.status_code == 201, response.text
+        login = client.post("/api/v1/auth/login", data={"username": email, "password": password})
+        created.append(email)
+        return {"Authorization": f"Bearer {login.json()['access_token']}"}
+
+    return _make

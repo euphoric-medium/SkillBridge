@@ -36,9 +36,25 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
 
+    # --- Resume uploads ---
+    # Folder for uploaded resume files. Must NOT be inside frontend/ or any
+    # folder a web server publishes. Empty means backend/storage/resumes.
+    resume_storage_dir: str = ""
+    resume_max_size_mb: int = 5
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def resume_storage_path(self) -> Path:
+        if self.resume_storage_dir:
+            return Path(self.resume_storage_dir).resolve()
+        return BACKEND_DIR / "storage" / "resumes"
+
+    @property
+    def resume_max_size_bytes(self) -> int:
+        return self.resume_max_size_mb * 1024 * 1024
 
 
 @lru_cache

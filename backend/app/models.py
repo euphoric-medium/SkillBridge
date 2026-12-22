@@ -4,4 +4,5 @@ Alembic imports this file to see all tables. When you add a new module with
 models, add one import line here.
 """
 
+from app.modules.resumes.models import Resume  # noqa: F401
 from app.modules.users.models import User  # noqa: F401

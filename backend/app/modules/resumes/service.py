@@ -1,0 +1,85 @@
+"""Resume business logic: upload, list, fetch and delete, always scoped to one owner."""
+
+import hashlib
+import logging
+import uuid
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.modules.resumes import storage
+from app.modules.resumes.models import Resume, ResumeStatus
+from app.modules.resumes.validation import (
+    InvalidResumeFileError,
+    clean_filename,
+    validate_resume_file,
+)
+from app.modules.users.models import User
+
+logger = logging.getLogger(__name__)
+
+
+class ResumeNotFoundError(Exception):
+    """No such resume FOR THIS USER (also used when it belongs to someone else)."""
+
+
+def create_resume(db: Session, owner: User, filename: str, data: bytes) -> Resume:
+    display_name = clean_filename(filename)
+    if not display_name:
+        raise InvalidResumeFileError("The file needs a name ending in .pdf or .docx.")
+    file_type = validate_resume_file(display_name, data)
+
+    storage_key = storage.save_file(data, file_type)
+    try:
+        resume = Resume(
+            user_id=owner.id,
+            original_filename=display_name,
+            storage_key=storage_key,
+            file_type=file_type.value,
+            file_size=len(data),
+            sha256=hashlib.sha256(data).hexdigest(),
+            status=ResumeStatus.UPLOADED.value,
+        )
+        db.add(resume)
+        db.commit()
+    except BaseException:
+        # The database write failed: remove the file so no orphan is left on disk.
+        db.rollback()
+        storage.delete_file(storage_key)
+        raise
+    db.refresh(resume)
+    return resume
+
+
+def list_resumes(db: Session, owner: User) -> list[Resume]:
+    query = (
+        select(Resume)
+        .where(Resume.user_id == owner.id)
+        .order_by(Resume.created_at.desc(), Resume.id)
+    )
+    return list(db.scalars(query))
+
+
+def get_resume(db: Session, owner: User, resume_id: uuid.UUID) -> Resume:
+    # Ownership is part of the query itself, so another user's resume is
+    # indistinguishable from one that doesn't exist (PRD NFR-PRIV-02).
+    resume = db.scalar(
+        select(Resume).where(Resume.id == resume_id, Resume.user_id == owner.id)
+    )
+    if resume is None:
+        raise ResumeNotFoundError
+    return resume
+
+
+def delete_resume(db: Session, owner: User, resume_id: uuid.UUID) -> None:
+    resume = get_resume(db, owner, resume_id)
+    storage_key = resume.storage_key
+
+    # Database first: once the row is gone, the file is unreachable through the
+    # API even if removing it from disk fails below.
+    db.delete(resume)
+    db.commit()
+    try:
+        storage.delete_file(storage_key)
+    except OSError:
+        logger.exception("Resume %s deleted, but its stored file could not be removed", resume_id)
