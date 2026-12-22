@@ -42,6 +42,24 @@ class Settings(BaseSettings):
     resume_storage_dir: str = ""
     resume_max_size_mb: int = 5
 
+    # --- Embeddings (PRD FR-MAT-01; model chosen for OD-19) ---
+    # Pinned to one Hugging Face commit so every embedding comes from the same weights.
+    embedding_model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_model_revision: str = "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    embedding_dimension: int = 384
+    # Where downloaded model weights are kept. Empty means backend/storage/models.
+    embedding_cache_dir: str = ""
+    embedding_device: str = "cpu"
+    # Allow a one-time download of the weights when they are not in the cache yet.
+    embedding_allow_download: bool = True
+    embedding_batch_size: int = 32
+
+    @property
+    def embedding_cache_path(self) -> Path:
+        if self.embedding_cache_dir:
+            return Path(self.embedding_cache_dir).resolve()
+        return BACKEND_DIR / "storage" / "models"
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
