@@ -43,6 +43,7 @@ from app.modules.matching.schemas import (
 )
 from app.modules.profiles import service as profile_service
 from app.modules.resumes.models import ProfileRevision, Resume
+from app.modules.resumes.service import ResumeNotFoundError
 from app.modules.users.models import User
 
 logger = logging.getLogger(__name__)
@@ -157,7 +158,8 @@ def execute_run(db: Session, run_id: uuid.UUID, embeddings: EmbeddingService | N
 
     Results and the "completed" status are saved in one transaction, so a run
     is either completed with all its results or failed with none.
-    Raises MatchRunFailedError after recording the failure.
+    Raises MatchRunFailedError after recording the failure, or ResumeNotFoundError
+    when the resume (and with it the run) was deleted while the run was executing.
     """
     run = db.get(MatchRun, run_id)
     if run is None or run.status != MatchRunStatus.PENDING.value:
@@ -177,6 +179,12 @@ def execute_run(db: Session, run_id: uuid.UUID, embeddings: EmbeddingService | N
         db.commit()
     except Exception as error:
         db.rollback()  # no partial results
+        # Ask the database, not the session's cache: the run may be gone because its resume
+        # was deleted (e.g. from another tab) while it ran, and the deletion took the run
+        # with it. There is then no failure left to record.
+        if db.scalar(select(MatchRun.id).where(MatchRun.id == run_id)) is None:
+            logger.info("Matching run %s stopped: its resume was deleted meanwhile", run_id)
+            raise ResumeNotFoundError from error
         run = db.get(MatchRun, run_id)
         model_unavailable = isinstance(error, EmbeddingModelUnavailableError)
         message = MODEL_UNAVAILABLE_MESSAGE if model_unavailable else UNEXPECTED_FAILURE_MESSAGE

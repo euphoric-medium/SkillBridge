@@ -346,6 +346,22 @@ def test_failure_mid_save_leaves_no_partial_results(client, db, owner, resume_id
     assert db.get(MatchRun, run_id).status == "failed"
 
 
+def test_resume_deleted_during_the_run_is_a_clean_404(client, db, owner, resume_id, three_jobs, monkeypatch):
+    """Another request deletes the resume (and, by cascade, the run) while the run is executing."""
+    def delete_resume_meanwhile(session, run, embeddings):
+        session.execute(text("DELETE FROM resumes WHERE id = :id"), {"id": run.resume_id})
+        session.commit()  # the other request's deletion is committed
+        raise RuntimeError("insert or update on table match_results violates foreign key constraint")
+
+    monkeypatch.setattr(matching_service, "_rank", delete_resume_meanwhile)
+    response = start(client, owner, resume_id)
+    assert response.status_code == 404
+    assert response.json() == {"detail": "Resume not found."}
+    assert db.scalar(select(func.count()).select_from(MatchRun)
+                     .where(MatchRun.resume_id == uuid.UUID(resume_id))) == 0
+    assert client.get(MATCHES, headers=owner).json()["total"] == 0
+
+
 # ---------- database guarantees ----------
 
 def _user(db) -> User:

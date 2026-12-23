@@ -43,7 +43,9 @@ def get_engine() -> Engine:
             "DATABASE_URL is not set. Add it to backend/.env (see .env.example)."
         )
     # pool_pre_ping checks a pooled connection is still alive before using it.
-    return create_engine(url, pool_pre_ping=True)
+    # Sessions run in UTC, so every timestamp the API returns is UTC, whatever
+    # the database server's own time zone is.
+    return create_engine(url, pool_pre_ping=True, connect_args={"options": "-c timezone=UTC"})
 
 
 @lru_cache
