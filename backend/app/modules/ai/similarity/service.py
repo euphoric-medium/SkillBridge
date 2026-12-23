@@ -67,18 +67,25 @@ def cosine_similarity(a, b) -> float:
     return min(1.0, max(-1.0, score))  # remove tiny rounding overshoot, e.g. 1.0000000002
 
 
-def to_display_score(cosine: float) -> float:
-    """Map a cosine score to 0-100 for display, keeping one decimal.
+def to_percent_scale(cosine: float) -> float:
+    """Map a cosine score to 0-100, unrounded (for calculations such as hybrid scoring).
 
-    Negative scores (opposite or unrelated) show as 0, so that 0 means "not
+    Negative scores (opposite or unrelated) become 0, so that 0 means "not
     related" rather than a linear mapping where unrelated texts would show 50.
-    Always keep the original cosine as well; this is for display only.
     """
     if isinstance(cosine, bool) or not isinstance(cosine, Real) or not np.isfinite(cosine):
         raise SimilarityInputError("The cosine score must be a finite number")
     if not -1 - FLOAT_TOLERANCE <= cosine <= 1 + FLOAT_TOLERANCE:
         raise SimilarityInputError(f"A cosine score must be between -1 and 1, got {cosine}")
-    return round(min(1.0, max(0.0, float(cosine))) * 100, 1)
+    return min(1.0, max(0.0, float(cosine))) * 100
+
+
+def to_display_score(cosine: float) -> float:
+    """The 0-100 score rounded to one decimal, for display.
+
+    Always keep the original cosine as well; this is for display only.
+    """
+    return round(to_percent_scale(cosine), 1)
 
 
 @dataclass(frozen=True)
