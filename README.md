@@ -1,0 +1,82 @@
+# SkillBridge
+
+SkillBridge matches a resume against entry-level tech jobs in India and shows why each job fits. It's built for students, fresh graduates and people looking for their first technical role. They often have projects and coursework rather than years of experience, and their resumes rarely use the same words as the job descriptions.
+
+You upload a PDF or DOCX resume. SkillBridge reads it into a structured profile (skills, experience, projects, education), and you check that profile and fix anything it got wrong before confirming it. Matching then ranks the job catalogue against the confirmed profile. Every result lists the skills you have, the required and preferred skills you're missing, and a short explanation of how the score was put together.
+
+The score measures how relevant a job is to your profile. It is not a prediction of whether you'll be hired, and the interface is designed not to suggest otherwise.
+
+## How matching works
+
+Each job gets two scores, which are combined into one.
+
+The semantic score compares the meaning of your profile with the meaning of the job description, using sentence embeddings from [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). The model is pinned to one exact revision so results can be reproduced. This is what lets "built REST endpoints with FastAPI" count towards a job asking for backend API experience.
+
+The skill score checks your skills against the job's required and preferred skills, weighting required skills at 0.70 and preferred at 0.30. A skill SkillBridge only inferred from your resume doesn't count until you accept it in profile review.
+
+The final score is 60% semantic and 40% skills. Every run records which profile revision, model and algorithm versions it used, so an old result can always be explained later.
+
+A small evaluation set of 14 fictional candidates compares this hybrid ranking with keyword-only and embedding-only ranking. In the top 5 results the hybrid has the best precision, recall and NDCG. In the top 10, all three find the same relevant jobs, and the hybrid orders them best. The weights are a reasonable starting point, not calibrated values.
+
+## What's built
+
+The backend is a FastAPI app on PostgreSQL. It handles accounts and sign-in, resume upload with file validation, parsing into a profile, and profile review with a full revision history. It also has the job catalogue with search and filters, and matching, whose results and history are stored and can't be changed afterwards.
+
+The frontend is React with Vite. So far it has sign-in, registration and session handling. The resume, profile review and matches screens are designed (see the design doc below) but not built yet.
+
+The job catalogue is currently 20 sample listings with fictional companies, flagged as samples in the API. Loading real jobs from an external provider is planned but not started; no provider has been chosen.
+
+## Running it locally
+
+You'll need Python 3.14, Node 24 and PostgreSQL. The commands below are for a Unix-style shell; on Windows, use `.venv\Scripts\` instead of `.venv/bin/`.
+
+The backend:
+
+```sh
+cd backend
+python -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+cp .env.example .env          # then fill in DATABASE_URL and SECRET_KEY
+.venv/bin/python -m alembic upgrade head
+.venv/bin/python -m app.modules.jobs.seed                # the 20 sample jobs
+.venv/bin/python -m app.modules.ai.embeddings.download   # model weights, about 90 MB, once
+.venv/bin/uvicorn app.main:app --reload
+```
+
+The API runs on http://localhost:8000, with interactive docs at `/docs`. `.env.example` explains every setting.
+
+The frontend:
+
+```sh
+cd frontend
+npm ci
+cp .env.example .env.local    # points at http://localhost:8000
+npm run dev
+```
+
+It runs on http://localhost:5173, which is the origin the backend allows by default.
+
+## Tests
+
+```sh
+cd backend && .venv/bin/python -m pytest       # uses the database in .env
+cd frontend && npm test
+```
+
+The backend tests run against your real PostgreSQL database. Each test runs inside a transaction that's rolled back afterwards, so nothing is left behind. Even so, don't point them at a database you care about.
+
+To rerun the matching evaluation and write a report to `backend/evaluation/reports/`:
+
+```sh
+cd backend && .venv/bin/python -m evaluation.run
+```
+
+## Documentation
+
+- [docs/PRD.md](docs/PRD.md) has the product requirements. Requirement IDs that appear in code comments, such as FR-EXT-03, are defined there.
+- [docs/FRONTEND_DESIGN_SYSTEM.md](docs/FRONTEND_DESIGN_SYSTEM.md) covers how the interface looks and behaves, and why.
+- [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) covers running SkillBridge on a server as a demo.
+
+## Licence
+
+No licence has been chosen for SkillBridge yet. One thing to know before choosing: PDF reading uses [PyMuPDF](https://pymupdf.readthedocs.io/), which is licensed under AGPL-3.0. Running SkillBridge as a public web service means offering its source code to the people who use it.
