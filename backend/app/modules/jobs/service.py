@@ -112,6 +112,14 @@ def list_jobs(db: Session, filters: JobFilters, pagination: Pagination,
     )
 
 
+def active_jobs(db: Session) -> list[Job]:
+    """Every job candidates may see (active; sample data hidden in production), with skills.
+
+    Ordered by id so callers get the same order every time.
+    """
+    return list(db.scalars(select(Job).where(*_visible()).options(selectinload(Job.skills)).order_by(Job.id)))
+
+
 def get_job(db: Session, job_id: uuid.UUID) -> Job:
     job = db.scalar(
         select(Job).where(Job.id == job_id, *_visible()).options(selectinload(Job.skills))

@@ -176,6 +176,18 @@ def get_profile(db: Session, owner: User, resume_id: uuid.UUID, number: int | No
     return _out(resume, revision, latest.revision_number)
 
 
+def latest_revision(db: Session, owner: User, resume_id: uuid.UUID) -> tuple[Resume, ProfileRevision]:
+    """The caller's resume and its latest Profile Revision (used by matching).
+
+    Raises ResumeNotFoundError (not the caller's) or ProfileNotReadyError.
+    """
+    resume = _ready_resume(db, owner, resume_id)
+    latest = _latest(db, resume)
+    if latest is None:
+        raise ProfileNotReadyError(resume.status)
+    return resume, latest
+
+
 def list_revisions(db: Session, owner: User, resume_id: uuid.UUID) -> list[RevisionSummary]:
     resume = _ready_resume(db, owner, resume_id)
     rows = db.scalars(_revisions_query(resume).order_by(ProfileRevision.revision_number))
