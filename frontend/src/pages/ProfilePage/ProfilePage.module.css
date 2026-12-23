@@ -1,0 +1,184 @@
+/* A single document-like column, a little wider than prose (design doc 10.4). */
+.main {
+  max-width: calc(var(--prose-max) + var(--space-16) * 2);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target);
+  font-size: var(--font-size-300);
+}
+
+.head {
+  margin-top: var(--space-4);
+}
+
+.title {
+  font-size: var(--font-size-600);
+  letter-spacing: var(--letter-spacing-tight);
+  overflow-wrap: anywhere;
+}
+
+.file {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Margin note (S6). */
+.note {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-200);
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  max-width: var(--prose-max);
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.banner {
+  margin-top: var(--space-6);
+}
+
+.alert:focus {
+  outline: none;
+}
+
+.alert:focus-visible .banner {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.alertDetail {
+  margin-top: var(--space-1);
+}
+
+.alertAction {
+  margin-top: var(--space-3);
+}
+
+.state {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  max-width: var(--prose-max);
+  margin-top: var(--space-6);
+}
+
+.stateAction {
+  margin-top: var(--space-4);
+}
+
+/* Save and Confirm stay in reach while scrolling a long profile. */
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  margin: var(--space-12) calc(var(--space-4) * -1) 0;
+  padding: var(--space-3) var(--space-4);
+  border-top: var(--border-width) solid var(--color-text);
+  background: var(--color-bg);
+}
+
+.footerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.footerNote {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.discard {
+  margin-right: var(--space-2);
+}
+
+.confirmedBadge {
+  min-height: var(--tap-target);
+}
+
+.after {
+  padding: var(--space-6) 0 var(--space-12);
+  font-size: var(--font-size-300);
+}
+
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.barTitle,
+.barMeta,
+.barRow {
+  display: block;
+  height: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+.barTitle {
+  width: min(18rem, 70%);
+  height: var(--space-5);
+}
+
+.barMeta {
+  width: min(12rem, 45%);
+  margin-bottom: var(--space-8);
+}
+
+.barRow {
+  width: 100%;
+  height: var(--space-10);
+}
+
+/* On a phone, Save and Confirm share one row (primary on the right) so the footer stays short. */
+@media (max-width: 479px) {
+  .footer {
+    padding-block: var(--space-2);
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions > * {
+    flex: 1 1 0;
+    padding-inline: var(--space-3);
+  }
+
+  /* The labels say it all; dropping the icons keeps each label on one line at 360 px. */
+  .actions > button > svg:not([class*="spinner"]) {
+    display: none;
+  }
+
+  .discard {
+    flex-basis: 100%;
+    margin-right: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding-top: var(--space-10);
+  }
+}

@@ -8,25 +8,28 @@ import styles from "./FormField.module.css";
  * A labelled input. The label sits above the control (never a placeholder used
  * as a label); help and error text are tied to the input with aria-describedby.
  */
-export function FormField({ id, label, help, error, type = "text", trailing, className, ref, ...inputProps }) {
+export function FormField({ id, label, help, error, type = "text", multiline = false, rows = 4, trailing, className, ref, ...inputProps }) {
   const errorId = error ? `${id}-error` : undefined;
   const helpId = help ? `${id}-help` : undefined;
   const describedBy = [errorId, helpId].filter(Boolean).join(" ") || undefined;
+  const shared = {
+    id,
+    ref,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": describedBy,
+    ...inputProps,
+  };
   return (
     <div className={cx(styles.field, className)}>
       <label htmlFor={id} className={styles.label}>
         {label}
       </label>
       <div className={cx(styles.control, error && styles.invalid)}>
-        <input
-          id={id}
-          ref={ref}
-          type={type}
-          className={styles.input}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy}
-          {...inputProps}
-        />
+        {multiline ? (
+          <textarea rows={rows} className={cx(styles.input, styles.textarea)} {...shared} />
+        ) : (
+          <input type={type} className={styles.input} {...shared} />
+        )}
         {trailing}
       </div>
       {error && (

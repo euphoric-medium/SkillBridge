@@ -28,6 +28,12 @@ function ResumeRow({ resume }) {
         {resume.status === STATUS.FAILED && resume.failure_message && (
           <p className={styles.failure}>{resume.failure_message}</p>
         )}
+        {resume.status === STATUS.EXTRACTED && (
+          <Link to={`/resumes/${resume.id}/profile`} className={styles.review}>
+            {resume.profile_status === "confirmed" ? "Edit profile" : "Review profile"}{" "}
+            <span className="visually-hidden">for {resume.original_filename}</span>
+          </Link>
+        )}
       </div>
       <div className={styles.side}>
         <StatusBadge {...statusDisplay(resume.status)} />

@@ -1,4 +1,4 @@
-import { ArrowLeft, CircleNotch, Trash } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowRight, CircleNotch, Trash } from "@phosphor-icons/react";
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
@@ -142,6 +142,19 @@ function ResumeDetails({ resume }) {
         <p className={styles.progress} role="status">
           SkillBridge is reading this resume. This page updates by itself, and you can leave it meanwhile.
         </p>
+      )}
+      {resume.status === STATUS.EXTRACTED && (
+        <div className={styles.next}>
+          <p className={styles.text}>
+            {resume.profile_status === "confirmed"
+              ? "Your profile from this resume is confirmed. You can still correct it; changes need confirming again."
+              : "SkillBridge has read this resume. Check the profile it made, correct anything wrong, then confirm it."}
+          </p>
+          <Link to={`/resumes/${resume.id}/profile`} className={styles.primaryLink}>
+            {resume.profile_status === "confirmed" ? "Edit profile" : "Review profile"}
+            <ArrowRight size={20} aria-hidden="true" />
+          </Link>
+        </div>
       )}
 
       <section className={styles.section} aria-labelledby="details-heading">

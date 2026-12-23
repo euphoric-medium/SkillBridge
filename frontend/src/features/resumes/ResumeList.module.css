@@ -110,3 +110,12 @@
     gap: var(--space-1);
   }
 }
+
+.review {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  margin-top: var(--space-1);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+}

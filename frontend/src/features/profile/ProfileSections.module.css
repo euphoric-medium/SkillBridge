@@ -1,0 +1,335 @@
+/* Profile review sections: a document-like column of ruled sections (design doc 10.4, S3). */
+.section {
+  margin-top: var(--space-10);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-text);
+}
+
+.sectionTitle {
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+/* Margin note (S6). */
+.sectionNote,
+.originNote {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-200);
+  font-variant-numeric: tabular-nums;
+}
+
+.sectionError,
+.fieldError {
+  margin-top: var(--space-2);
+  color: var(--color-danger-text);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.subTitle {
+  margin-top: var(--space-6);
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-medium);
+}
+
+.subTitle:focus {
+  outline: none;
+}
+
+.emptyNote {
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Skills ---------- */
+
+/* Suggestions are never tucked away: a dashed panel at the top of the section, the one boxed area. */
+.tray {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: var(--border-width) dashed var(--evidence-inferred-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.tray .subTitle {
+  margin-top: 0;
+}
+
+.trayNote {
+  max-width: var(--prose-max);
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.suggestions {
+  margin-top: var(--space-3);
+  list-style: none;
+}
+
+.suggestion {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.suggestionText {
+  min-width: 0;
+}
+
+.reason {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.basis {
+  color: var(--color-text-muted);
+}
+
+.suggestionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.small {
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-300);
+}
+
+.rejected {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-300);
+}
+
+.rejectedTitle {
+  color: var(--color-text-muted);
+}
+
+.rejectedList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  list-style: none;
+}
+
+.rejectedList li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rejectedList li > span {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.legend {
+  margin-top: var(--space-2);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  list-style: none;
+}
+
+.chips li {
+  max-width: 100%;
+}
+
+.addSkill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.addSkill > :first-child {
+  flex: 1 1 14rem;
+  max-width: 24rem;
+}
+
+/* Lines the button up with the input, below the field's label. */
+.addButton {
+  margin-top: calc(var(--font-size-300) * var(--line-height-snug) + var(--space-2));
+}
+
+/* ---------- Entries ---------- */
+
+.entries {
+  list-style: none;
+}
+
+.entry {
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.entryInvalid {
+  border-left: 3px solid var(--color-danger-text);
+  padding-left: var(--space-3);
+}
+
+.entryHead {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.entryView {
+  min-width: 0;
+}
+
+.entryTitle {
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.entryMeta {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  font-variant-numeric: tabular-nums;
+}
+
+.points {
+  max-width: var(--prose-max);
+  margin-top: var(--space-2);
+  padding-left: var(--space-5);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-body);
+}
+
+.entryTags {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  overflow-wrap: anywhere;
+}
+
+.tagLabel {
+  color: var(--color-text);
+}
+
+.entryActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-4);
+}
+
+.entryActions .originNote {
+  margin-right: auto;
+}
+
+.entryForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.addEntry {
+  margin-top: var(--space-3);
+}
+
+/* ---------- Contact ---------- */
+
+.details {
+  margin-top: var(--space-2);
+}
+
+.detailRow {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.detailRow dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+.detailRow dd {
+  min-width: 0;
+}
+
+.detailWide dd {
+  max-width: var(--prose-max);
+  white-space: pre-line;
+}
+
+.breakable {
+  overflow-wrap: anywhere;
+}
+
+.missing {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 480px) {
+  .entryForm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .entryForm > * {
+    grid-column: 1 / -1;
+  }
+
+  .entryForm > .half {
+    grid-column: auto;
+  }
+
+  .detailRow {
+    grid-template-columns: 10rem 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 768px) {
+  .suggestion {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .entryHead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .entryActions {
+    justify-content: flex-end;
+  }
+
+  .entryActions .originNote {
+    margin-right: 0;
+  }
+}

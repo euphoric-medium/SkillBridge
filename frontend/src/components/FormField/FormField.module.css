@@ -91,3 +91,10 @@
   outline-offset: -2px;
   border-radius: var(--radius-sm);
 }
+
+/* Multi-line text: grows downwards only, so the layout never widens. */
+.textarea {
+  min-height: calc(var(--tap-target) * 2);
+  resize: vertical;
+  line-height: var(--line-height-body);
+}

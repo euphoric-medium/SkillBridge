@@ -19,13 +19,15 @@ export class ApiError extends Error {
    * @param {number} options.status     HTTP status, or 0 when no response arrived
    * @param {string} options.message    safe to show to the user
    * @param {Record<string, string>} [options.fieldErrors]  field name -> message (422)
+   * @param {{loc: (string|number)[], msg: string}[]} [options.issues]  every 422 problem with its full path
    * @param {"http"|"network"|"config"} [options.kind]
    */
-  constructor({ status, message, fieldErrors = {}, kind = "http" }) {
+  constructor({ status, message, fieldErrors = {}, issues = [], kind = "http" }) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.fieldErrors = fieldErrors;
+    this.issues = issues;
     this.kind = kind;
   }
 }
@@ -64,7 +66,11 @@ function fieldErrorsFrom(detail) {
 function errorFrom(status, body) {
   const detail = body?.detail;
   if (status === 422 && Array.isArray(detail)) {
-    return new ApiError({ status, message: FIELDS_MESSAGE, fieldErrors: fieldErrorsFrom(detail) });
+    // Nested forms (the profile) need the whole path, e.g. ["body", "education", 0, "end_year"].
+    const issues = detail
+      .filter((item) => Array.isArray(item?.loc) && item?.msg)
+      .map((item) => ({ loc: item.loc, msg: String(item.msg) })); // never "input"
+    return new ApiError({ status, message: FIELDS_MESSAGE, fieldErrors: fieldErrorsFrom(detail), issues });
   }
   if (status >= 500) return new ApiError({ status, message: SERVER_MESSAGE });
   if (typeof detail === "string" && detail) return new ApiError({ status, message: detail });
