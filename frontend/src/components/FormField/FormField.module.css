@@ -1,0 +1,93 @@
+.field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets the field shrink below the input's default width */
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.control {
+  display: flex;
+  align-items: stretch;
+  min-height: var(--tap-target);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--duration-fast) var(--easing-standard);
+}
+
+.control:hover {
+  border-color: var(--color-text-muted);
+}
+
+/* The ring sits on the whole control, so the Show button stays inside it. */
+.control:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-color: var(--color-text);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  background: transparent;
+  font-size: var(--font-size-400);
+  line-height: var(--line-height-snug);
+}
+
+.input:focus-visible {
+  outline: none; /* replaced by .control:focus-within */
+}
+
+.invalid {
+  border-color: var(--color-danger-text);
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--color-danger-text);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.errorIcon {
+  flex: none;
+  margin-top: 0.1em;
+}
+
+.help {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.toggle {
+  flex: none;
+  min-width: var(--tap-target);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-left: var(--border-width) solid var(--color-border);
+  background: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--color-text);
+}
+
+.toggle:focus-visible {
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}

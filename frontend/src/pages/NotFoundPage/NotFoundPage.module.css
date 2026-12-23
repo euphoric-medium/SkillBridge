@@ -1,0 +1,30 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-16);
+  max-width: var(--content-max);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--prose-max);
+}
+
+.title {
+  font-size: var(--font-size-600);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.text {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding: var(--space-8);
+  }
+}

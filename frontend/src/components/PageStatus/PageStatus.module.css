@@ -1,0 +1,60 @@
+.page {
+  display: grid;
+  align-content: start;
+  gap: var(--space-16);
+  max-width: var(--content-max);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.body {
+  display: flex;
+  gap: var(--space-3);
+  max-width: var(--prose-max);
+}
+
+.title {
+  font-size: var(--font-size-500);
+  letter-spacing: normal;
+}
+
+.message {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.action {
+  margin-top: var(--space-5);
+}
+
+.icon {
+  flex: none;
+  margin-top: 0.1em;
+  color: var(--color-danger-text);
+}
+
+.spinner {
+  flex: none;
+  margin-top: 0.1em;
+  color: var(--color-text-muted);
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding: var(--space-8);
+  }
+}

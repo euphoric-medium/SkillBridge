@@ -1,0 +1,13 @@
+.wordmark {
+  display: inline-block;
+  color: var(--color-text);
+  font-size: var(--font-size-500);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-text);
+}

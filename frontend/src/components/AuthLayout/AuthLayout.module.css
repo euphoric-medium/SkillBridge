@@ -1,0 +1,153 @@
+/* Narrow first: one column in reading order (statement, form, steps). */
+.page {
+  display: grid;
+  grid-template-areas:
+    "intro"
+    "form"
+    "steps";
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: var(--space-8);
+  max-width: 34rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-12);
+}
+
+.intro {
+  grid-area: intro;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.headline {
+  max-width: 18ch;
+  font-size: var(--font-size-700);
+  letter-spacing: var(--letter-spacing-tight);
+  text-wrap: balance;
+}
+
+.form {
+  grid-area: form;
+}
+
+.steps {
+  grid-area: steps;
+}
+
+.stepsTitle {
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-text);
+  color: var(--color-text);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+/* Ruled rows, not cards. */
+.step {
+  display: grid;
+  grid-template-columns: var(--space-10) 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.stepNumber {
+  color: var(--color-text-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-200);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-body);
+}
+
+.stepTitle {
+  font-weight: var(--font-weight-medium);
+}
+
+.stepText {
+  max-width: var(--prose-max);
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.privacy {
+  max-width: var(--prose-max);
+  margin-top: var(--space-5);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.panel {
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.panelTitle {
+  font-size: var(--font-size-600);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.panelIntro {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.panelBody {
+  margin-top: var(--space-6);
+}
+
+.panelFooter {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-top: var(--space-12);
+  }
+
+  .headline {
+    font-size: var(--font-size-800);
+  }
+
+  .panel {
+    padding: var(--space-8);
+  }
+}
+
+/* Wide: statement and steps on the left, the form beside them. */
+@media (min-width: 1024px) {
+  .page {
+    grid-template-areas:
+      "intro form"
+      "steps form";
+    grid-template-columns: minmax(0, 1fr) minmax(22rem, 26rem);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--space-16);
+    row-gap: var(--space-12);
+    align-content: center;
+    max-width: var(--content-max);
+    padding: var(--space-12) var(--space-8);
+  }
+
+  .form {
+    align-self: start;
+  }
+
+  .steps {
+    max-width: 34rem;
+  }
+}

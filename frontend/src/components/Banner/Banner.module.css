@@ -1,0 +1,43 @@
+.banner {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid currentColor;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.icon {
+  flex: none;
+}
+
+.body {
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.body a {
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+}
+
+.info {
+  background: var(--color-info-bg);
+  color: var(--color-info-text);
+}
+
+.success {
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.warning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
+}
+
+.danger {
+  background: var(--color-danger-bg);
+  color: var(--color-danger-text);
+}

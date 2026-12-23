@@ -1,0 +1,151 @@
+/*
+ * SkillBridge design tokens — v2 "Warm Minimalism"
+ *
+ * Single source of truth for the visual system in docs/FRONTEND_DESIGN_SYSTEM.md.
+ *
+ * Rules:
+ *  - Components use SEMANTIC tokens (--color-text, --color-accent …), never primitives
+ *    (--stone-*, --clay-*) and never raw hex values.
+ *  - Every text/background pair below was checked against WCAG 2.1 AA (ratios noted).
+ */
+
+:root {
+  /* ---------- Primitives: warm neutrals (ratios on --stone-50) ---------- */
+  --stone-0: #ffffff;
+  --stone-50: #faf9f6;   /* page background */
+  --stone-100: #e9e6df;  /* secondary surfaces */
+  --stone-150: #d8d5ce;  /* hairline borders (decorative, 1.4:1) */
+  --stone-400: #8f897f;  /* control borders, 3.3:1 */
+  --stone-500: #858078;  /* subtle text, 3.7:1: large or non-essential text only */
+  --stone-600: #6b665e;  /* muted text, 5.4:1 (5.7:1 on white) */
+  --stone-800: #33312d;  /* ink hover; white on it 13.0:1 */
+  --stone-900: #171717;  /* ink, 17.0:1 */
+
+  /* ---------- Primitives: restrained clay accent ---------- */
+  --clay-50: #f5eae5;
+  --clay-600: #a34e3b;   /* 5.4:1 on the page; white on it 5.7:1 */
+  --clay-700: #843d2d;   /* 7.4:1; white on it 7.8:1 */
+
+  /* ---------- Primitives: status ---------- */
+  --ochre-50: #faf0d9;
+  --ochre-700: #7a4f00;
+  --brick-50: #fae8e6;
+  --brick-700: #9b2c24;
+  --amber-50: #fbf3de;
+  --amber-800: #5b4300;
+  --moss-50: #e6efe4;
+  --moss-700: #2f5d3a;   /* success text, 6.5:1 on --moss-50 */
+
+  /* ---------- Semantic: surfaces & text ---------- */
+  --color-bg: var(--stone-50);          /* page background */
+  --color-surface: var(--stone-0);      /* panels, list rows, inputs */
+  --color-surface-sunken: var(--stone-100);
+  --color-text: var(--stone-900);
+  --color-text-muted: var(--stone-600);
+  --color-text-subtle: var(--stone-500);
+  --color-border: var(--stone-150);     /* dividers (decorative) */
+  --color-border-strong: var(--stone-400); /* input & control boundaries (3:1) */
+
+  /* ---------- Semantic: action ---------- */
+  --color-primary: var(--stone-900);    /* primary buttons are ink, not colour */
+  --color-primary-hover: var(--stone-800);
+  --color-on-primary: var(--stone-0);
+  --color-accent: var(--clay-600);      /* links, selection, focus: never decoration */
+  --color-accent-strong: var(--clay-700);
+  --color-accent-subtle: var(--clay-50);
+  --color-on-accent: var(--stone-0);
+  --color-focus: var(--clay-600);
+
+  /* ---------- Semantic: status (always paired with text/icon) ---------- */
+  --color-success-bg: var(--moss-50);
+  --color-success-text: var(--moss-700);
+  --color-warning-bg: var(--ochre-50);
+  --color-warning-text: var(--ochre-700);
+  --color-danger-bg: var(--brick-50);
+  --color-danger-text: var(--brick-700);
+  --color-info-bg: var(--stone-100);
+  --color-info-text: var(--stone-900);
+
+  /* ---------- Domain ---------- */
+  --color-provisional-bg: var(--amber-50);
+  --color-provisional-text: var(--amber-800);
+  --color-score-fill: var(--clay-600);   /* one fill colour; level = segment count */
+  --color-score-track: var(--stone-150);
+  /* Evidence types differ by border style + label, colour is secondary */
+  --evidence-explicit-border: var(--stone-900);
+  --evidence-inferred-border: var(--stone-400);   /* dashed */
+  --evidence-accepted-border: var(--clay-600);   /* dashed */
+  --evidence-added-border: var(--stone-600);      /* dotted */
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --font-size-100: 0.75rem;   /* 12px — fine print, timestamps */
+  --font-size-200: 0.8125rem; /* 13px — meta, chips, table headers */
+  --font-size-300: 0.875rem;  /* 14px — secondary text, dense lists */
+  --font-size-400: 1rem;      /* 16px — body (anchor) */
+  --font-size-500: 1.125rem;  /* 18px — section headings, row titles */
+  --font-size-600: 1.375rem;  /* 22px — page headings */
+  --font-size-700: 1.75rem;   /* 28px — key numbers, onboarding headings */
+  --font-size-800: 2.25rem;   /* 36px — public landing headline only */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.35;
+  --line-height-body: 1.55;
+
+  --letter-spacing-caps: 0.06em;   /* only for small uppercase labels */
+  --letter-spacing-tight: -0.02em; /* headings at 22px and above (Geist runs wide when large) */
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.25rem;  /* 20 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+
+  /* ---------- Shape & depth ---------- */
+  --radius-sm: 3px;    /* chips, inputs, buttons */
+  --radius-md: 6px;    /* panels, dialogs */
+  --border-width: 1px;
+  --shadow-overlay: 0 8px 24px rgb(28 27 24 / 0.12), 0 1px 2px rgb(28 27 24 / 0.08); /* menus, dialogs only */
+
+  /* ---------- Layout ---------- */
+  --content-max: 75rem;        /* 1200px */
+  --prose-max: 40rem;          /* ~70ch for explanations/help */
+  --sidebar-width: 15rem;      /* 240px */
+  --detail-pane-min: 26rem;    /* list+detail split */
+  --tap-target: 44px;
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Layers ---------- */
+  --z-sticky: 10;
+  --z-dropdown: 100;
+  --z-modal: 1000;
+  --z-toast: 1100;
+}
+
+/* Breakpoints (use in media queries; custom properties cannot be used in @media):
+ *   sm  ≥ 480px   md ≥ 768px   lg ≥ 1024px (list+detail split)   xl ≥ 1280px
+ * Minimum supported width: 360px.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

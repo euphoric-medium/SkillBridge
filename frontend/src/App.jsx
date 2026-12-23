@@ -1,0 +1,33 @@
+import { BrowserRouter, Route, Routes } from "react-router";
+
+import { AuthProvider } from "@/auth/AuthProvider";
+import { ProtectedRoute, PublicOnlyRoute } from "@/auth/routes";
+import HomePage from "@/pages/HomePage/HomePage";
+import NotFoundPage from "@/pages/NotFoundPage/NotFoundPage";
+import RegisterPage from "@/pages/RegisterPage/RegisterPage";
+import SignInPage from "@/pages/SignInPage/SignInPage";
+
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<PublicOnlyRoute />}>
+        <Route path="/sign-in" element={<SignInPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+      </Route>
+      <Route element={<ProtectedRoute />}>
+        <Route path="/" element={<HomePage />} />
+      </Route>
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
