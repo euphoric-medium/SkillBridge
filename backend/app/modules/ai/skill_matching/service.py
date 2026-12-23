@@ -74,6 +74,7 @@ class MatchedSkill(BaseModel):
     provenance: SkillProvenance      # why it counts: explicit / inferred_accepted / candidate_added
     evidence: list[Evidence] = Field(default_factory=list)  # resume lines (explicit skills)
     inferred_from: list[str] = Field(default_factory=list)  # for inferred_accepted skills
+    reason: str | None = None                                # why it was inferred (inferred_accepted)
 
 
 class SkillMatchResult(BaseModel):
@@ -143,7 +144,8 @@ def _split(job_skills, counted):
             missing.append(name)
         else:
             matched.append(MatchedSkill(skill=name, candidate_skill=skill.name, provenance=skill.provenance,
-                                        evidence=skill.evidence, inferred_from=skill.inferred_from))
+                                        evidence=skill.evidence, inferred_from=skill.inferred_from,
+                                        reason=skill.reason))
     return matched, missing
 
 

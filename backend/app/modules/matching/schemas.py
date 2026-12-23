@@ -5,6 +5,7 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict
 
+from app.modules.ai.explanations.service import MatchExplanation
 from app.modules.ai.ranking.service import SCORE_MEANING
 from app.modules.ai.skill_matching.service import MatchedSkill
 from app.modules.jobs.models import EmploymentType, ExperienceLevel, JobCategory, JobStatus
@@ -32,13 +33,6 @@ class MatchJob(BaseModel):
     status: JobStatus
 
 
-class MatchExplanation(BaseModel):
-    semantic_weight_applied: float
-    skill_weight_applied: float
-    skill_component_available: bool  # False when the job lists no skills: semantic score only
-    score_meaning: str
-
-
 class MatchResultOut(BaseModel):
     rank: int
     job: MatchJob
@@ -54,7 +48,7 @@ class MatchResultOut(BaseModel):
     matched_preferred: list[MatchedSkill]
     missing_preferred: list[str]
     unconfirmed_inferred: list[str]  # suggested skills not confirmed by the candidate: not counted
-    explanation: MatchExplanation
+    explanation: MatchExplanation  # structured, template-based (see ai/explanations)
 
 
 class MatchResultPage(BaseModel):

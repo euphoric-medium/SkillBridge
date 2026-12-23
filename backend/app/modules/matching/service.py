@@ -26,6 +26,7 @@ from app.modules.ai.embeddings.base import EmbeddingModelUnavailableError
 from app.modules.ai.embeddings.config import EmbeddingModelConfig
 from app.modules.ai.embeddings.service import EmbeddingService, get_embedding_service
 from app.modules.ai.embeddings.text import JOB_TEXT_VERSION, RESUME_TEXT_VERSION, resume_text
+from app.modules.ai.explanations.service import MatchExplanation, explain
 from app.modules.ai.ranking.service import HYBRID_ALGORITHM_VERSION, RankedJob, rank_jobs, score_job
 from app.modules.ai.skill_matching.service import SKILLS_ALGORITHM_VERSION
 from app.modules.jobs import service as job_service
@@ -108,7 +109,7 @@ def create_run(db: Session, owner: User, resume_id: uuid.UUID) -> MatchRun:
     return run
 
 
-def _rank(db: Session, run: MatchRun, embeddings: EmbeddingService) -> list[RankedJob]:
+def _rank(db: Session, run: MatchRun, embeddings: EmbeddingService) -> list[tuple[RankedJob, MatchExplanation]]:
     if embeddings.model_version != run.embedding_model_version:
         raise RuntimeError("The embedding model changed after the run was created")
     profile = profile_service.profile_of(db.get(ProfileRevision, run.profile_revision_id))
@@ -120,15 +121,18 @@ def _rank(db: Session, run: MatchRun, embeddings: EmbeddingService) -> list[Rank
     job_embeddings = []
     for start in range(0, len(jobs), EMBED_BATCH):
         job_embeddings.extend(embeddings.embed_jobs(jobs[start:start + EMBED_BATCH]))
-    return rank_jobs(score_job(job.id, resume_embedding, embedding, profile, job)
-                     for job, embedding in zip(jobs, job_embeddings, strict=True))
+    ranked = rank_jobs(score_job(job.id, resume_embedding, embedding, profile, job)
+                       for job, embedding in zip(jobs, job_embeddings, strict=True))
+    # Explanations come from the same profile revision and job rows used for scoring.
+    explanations = explain(ranked, profile, {str(job.id): job for job in jobs})
+    return [(item, explanations[item.job_id]) for item in ranked]
 
 
 def _round(score: float | None) -> float | None:
     return None if score is None else round(score, 2)
 
 
-def _result_row(run: MatchRun, ranked: RankedJob) -> MatchResult:
+def _result_row(run: MatchRun, ranked: RankedJob, explanation: MatchExplanation) -> MatchResult:
     data = ranked.model_dump(mode="json")
     return MatchResult(
         match_run_id=run.id,
@@ -144,8 +148,7 @@ def _result_row(run: MatchRun, ranked: RankedJob) -> MatchResult:
         hybrid_score=_round(ranked.hybrid_score),
         skills={key: data[key] for key in ("matched_required", "missing_required", "matched_preferred",
                                            "missing_preferred", "unconfirmed_inferred")},
-        explanation={key: data[key] for key in ("semantic_weight_applied", "skill_weight_applied",
-                                                "skill_component_available", "score_meaning")},
+        explanation=explanation.model_dump(mode="json"),
     )
 
 
@@ -166,7 +169,7 @@ def execute_run(db: Session, run_id: uuid.UUID, embeddings: EmbeddingService | N
     started = time.perf_counter()
     try:
         ranked = _rank(db, run, embeddings or get_embedding_service())
-        db.add_all(_result_row(run, item) for item in ranked)
+        db.add_all(_result_row(run, item, explanation) for item, explanation in ranked)
         db.flush()  # results first: the database only accepts them while the run is "processing"
         run.result_count = len(ranked)
         run.status = MatchRunStatus.COMPLETED.value

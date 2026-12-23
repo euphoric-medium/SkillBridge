@@ -175,9 +175,10 @@ def test_successful_run(client, db, owner, resume_id, three_jobs):
 
     no_skills = by_title["Graduate Trainee"]
     assert no_skills["skill_score"] is None and no_skills["required_coverage"] is None
-    assert no_skills["explanation"] == {"semantic_weight_applied": 1.0, "skill_weight_applied": 0.0,
-                                        "skill_component_available": False,
-                                        "score_meaning": body["score_meaning"]}
+    explanation = no_skills["explanation"]
+    assert (explanation["semantic_weight_applied"], explanation["skill_weight_applied"]) == (1.0, 0.0)
+    assert explanation["skill_component_available"] is False
+    assert explanation["score_meaning"] == body["score_meaning"]
 
 
 def test_unaccepted_inferred_skills_are_not_counted(client, owner, resume_id, three_jobs):
@@ -332,11 +333,11 @@ def test_failure_mid_save_leaves_no_partial_results(client, db, owner, resume_id
     original = matching_service._result_row
     calls = []
 
-    def fail_on_second(run, ranked):
+    def fail_on_second(run, ranked, explanation):
         calls.append(ranked.rank)
         if len(calls) == 2:
             raise RuntimeError("disk full")
-        return original(run, ranked)
+        return original(run, ranked, explanation)
 
     monkeypatch.setattr(matching_service, "_result_row", fail_on_second)
     detail = start(client, owner, resume_id).json()["detail"]
@@ -439,3 +440,40 @@ def test_failure_is_still_reported_if_recording_it_fails(client, db, owner, resu
     response = start(client, owner, resume_id)
     assert response.status_code == 500
     assert response.json()["detail"]["message"] == matching_service.UNEXPECTED_FAILURE_MESSAGE
+
+
+# ---------- explanations ----------
+
+def test_explanations_are_stored_and_consistent_with_results(client, db, owner, resume_id, three_jobs):
+    body = start(client, owner, resume_id).json()
+    rows = {str(r.job_id): r for r in db.scalars(
+        select(MatchResult).where(MatchResult.match_run_id == uuid.UUID(body["id"])))}
+    for item in body["results"]["items"]:
+        e, row = item["explanation"], rows[item["job"]["id"]]
+        assert e == row.explanation  # what the API shows is what was stored
+        assert e["version"] == "explanation-1" and e["statements"]
+        assert e["ranking"]["rank"] == item["rank"] == row.rank
+        assert e["ranking"]["hybrid_score"] == item["hybrid_score"]
+        assert e["missing_required"] == item["missing_required"] == row.skills["missing_required"]
+        assert [s["skill"] for s in e["matched_required"]] == [m["skill"] for m in item["matched_required"]]
+        assert e["unconfirmed_inferred"] == item["unconfirmed_inferred"]
+        for s in e["matched_required"] + e["matched_preferred"]:
+            assert s["provenance"] in {"explicit", "inferred_accepted", "candidate_added"}
+
+
+def test_explanations_do_not_change_when_the_job_changes_later(client, db, owner, resume_id, three_jobs):
+    body = start(client, owner, resume_id).json()
+    backend = three_jobs["backend"]
+    job_service.upsert_job(db, JobIn(external_id=backend.external_id, title="Renamed Role", company_name="Test Company",
+                                     description=DESCRIPTION, location="Pune", category="backend_development",
+                                     employment_type="full_time", experience_level="fresher",
+                                     skills=[{"name": "Kotlin", "importance": "required"}]),
+                           "matching tests", is_sample=False)
+    db.flush()
+    again = client.get(f"{MATCHES}/{body['id']}", headers=owner).json()
+    before = {r["job"]["id"]: r for r in body["results"]["items"]}
+    after = {r["job"]["id"]: r for r in again["results"]["items"]}
+    changed = str(backend.id)
+    assert after[changed]["job"]["title"] == "Renamed Role"  # the listing as it is now...
+    assert after[changed]["explanation"] == before[changed]["explanation"]  # ...but the run's explanation is unchanged
+    assert [s["skill"] for s in after[changed]["explanation"]["matched_required"]] == ["Java", "Spring Boot", "SQL"]

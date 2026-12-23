@@ -50,6 +50,8 @@ pnpm-debug.log*
 # ---------- Python / backend ----------
 # Uploaded user files (resumes): personal data, never committed
 backend/storage/
+# Evaluation reports: regenerate with `python -m evaluation.run`
+backend/evaluation/reports/
 __pycache__/
 *.py[cod]
 *$py.class
