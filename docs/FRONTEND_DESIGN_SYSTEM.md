@@ -5,8 +5,7 @@
 | Version | 0.3 (Draft) |
 | Status | v2 visual system **decided**: Warm Minimalism (Section 16). Revisable on review. |
 | Last updated | 2026-12-23 |
-| Related | [PRD.md](PRD.md) · [CLAUDE.md](../CLAUDE.md) (FRONTEND DESIGN STANDARDS) · [frontend/src/styles/tokens.css](../frontend/src/styles/tokens.css) |
-| Visual reference | [SkillBridge design system](https://claude.ai/artifact/5WKSvH3fB3VZRafCDJoqAd): live previews of the tokens and signature components. Private to its owner until shared; this document wins if the two disagree. |
+| Related | [PRD.md](PRD.md) ·(FRONTEND DESIGN STANDARDS) · [frontend/src/styles/tokens.css](../frontend/src/styles/tokens.css) |
 
 **How to use this document.** Read Sections 1–3 before any frontend task. Build every screen from the tokens (Section 5), the components (Section 9) and the matching page blueprint (Section 10). Run the review checklist (Section 15) before calling any frontend task finished.
 
@@ -27,7 +26,7 @@
 
 SkillBridge answers three questions for an early-career candidate: *Which jobs fit me? Why? What am I missing?* The answers are evidence and comparisons, not inspiration. The visual identity is **Warm Minimalism**: a warm neutral page, near-black ink, one restrained clay accent, strong typography and purposeful whitespace. Its structure is a **well-kept ledger**: ruled rows, aligned figures, clear headings, and marginal notes that cite their source. It should feel like a precise instrument a student trusts, not a marketing page that tries to impress them.
 
-### 1.1 Signature elements (what makes it ours)
+### 1. Signature elements (what makes it ours)
 
 These six elements give SkillBridge a recognizable identity. Use them consistently, and do not dilute them with generic patterns.
 
@@ -39,18 +38,6 @@ These six elements give SkillBridge a recognizable identity. Use them consistent
 | S4 | **Segmented relevance meter** | The score is a tabular numeral, plus a short meter of N equal segments filled in one colour, plus a text category. No gauges, rings or percent-chance framing. | Honest (PRD FR-REC-05). Readable without colour. |
 | S5 | **Evidence by line style** | Skill chips encode evidence type with border style plus a text label: **solid** = Explicit, **dashed** = Inferred, **dashed clay** = Inferred – Accepted, **dotted** = Candidate-added. | A product-specific visual language for D-24; works in greyscale. |
 | S6 | **Marginal notes in mono** | Versions, file hashes, run IDs, timestamps and source attribution are set small in Geist Mono and muted, like notes in a ledger's margin. | Makes reproducibility visible without clutter. |
-
-### 1.2 What we explicitly avoid
-
-The CLAUDE.md "Do not use" list applies in full. Concretely, for this product:
-
-- No hero gradient, no illustrated "AI brain", no sparkle icon to signal AI.
-- No stat-tile dashboard ("12 matches · 3 saved · 87% avg") as a home page. The candidate's home is their ranked recommendations.
-- No circular score gauges, progress rings or "% chance" displays.
-- No red–amber–green for match quality. A low match is not an error.
-- No glow, glass, neon, floating shapes, gradient borders or animated backgrounds.
-
----
 
 ## 2. Product-driven Design Requirements
 
