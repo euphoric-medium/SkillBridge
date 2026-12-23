@@ -4,7 +4,7 @@ import { cx } from "@/lib/cx";
 import styles from "./Button.module.css";
 
 /**
- * variant: "primary" (ink, one per view) | "secondary" | "quiet".
+ * variant: "primary" (ink, one per view) | "secondary" | "quiet" | "danger" | "dangerSolid".
  * While `loading`, the button stays focusable but ignores clicks (aria-disabled),
  * and shows `loadingLabel` with a spinner, so the action can't be sent twice.
  */

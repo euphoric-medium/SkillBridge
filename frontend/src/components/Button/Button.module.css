@@ -74,3 +74,23 @@
     animation: none;
   }
 }
+
+/* Destructive actions only (design doc 9.1): outlined on the page, filled inside the confirmation. */
+.danger {
+  background: var(--color-surface);
+  border-color: var(--color-danger-text);
+  color: var(--color-danger-text);
+}
+
+.danger:hover:not([aria-disabled="true"]):not(:disabled) {
+  background: var(--color-danger-bg);
+}
+
+.dangerSolid {
+  background: var(--color-danger-text);
+  color: var(--color-on-primary);
+}
+
+.dangerSolid:hover:not([aria-disabled="true"]):not(:disabled) {
+  background: var(--color-text);
+}

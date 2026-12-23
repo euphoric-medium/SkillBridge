@@ -1,0 +1,44 @@
+.dialog {
+  width: min(100% - 2 * var(--space-4), 28rem);
+  padding: var(--space-6);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-overlay);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+.title {
+  font-size: var(--font-size-500);
+  overflow-wrap: anywhere;
+}
+
+.body {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-body);
+}
+
+.error {
+  margin-top: var(--space-4);
+}
+
+/* The destructive button sits on the right (design doc 9.11); stacked on narrow screens. */
+.actions {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 479px) {
+  .actions > * {
+    flex: 1 1 100%;
+  }
+}

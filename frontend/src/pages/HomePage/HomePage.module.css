@@ -64,3 +64,13 @@
     padding: var(--space-12) var(--space-8) var(--space-16);
   }
 }
+
+.notice {
+  max-width: var(--prose-max);
+  margin-top: var(--space-6);
+}
+
+/* The upload panel sits between the section rule and the list. */
+.upload {
+  margin: var(--space-5) 0 var(--space-6);
+}

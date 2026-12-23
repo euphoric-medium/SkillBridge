@@ -1,0 +1,120 @@
+.main {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-16);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target);
+  font-size: var(--font-size-300);
+}
+
+.title {
+  max-width: var(--prose-max);
+  margin-top: var(--space-4);
+  font-size: var(--font-size-600);
+  letter-spacing: var(--letter-spacing-tight);
+  overflow-wrap: anywhere;
+}
+
+.text,
+.progress {
+  max-width: var(--prose-max);
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.banner {
+  max-width: var(--prose-max);
+  margin-top: var(--space-5);
+}
+
+.section,
+.danger {
+  max-width: var(--prose-max);
+  margin-top: var(--space-10);
+}
+
+.danger > .text {
+  margin-bottom: var(--space-4);
+}
+
+.sectionTitle {
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-width) solid var(--color-text);
+  font-size: var(--font-size-100);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+/* Same ruled rows as the account details on the dashboard. */
+.row {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.row dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+.figure {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-300);
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  color: var(--color-text-muted);
+}
+
+.state {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  max-width: var(--prose-max);
+  margin-top: var(--space-6);
+}
+
+.spinner {
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+@media (min-width: 480px) {
+  .row {
+    grid-template-columns: 10rem 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding: var(--space-10) var(--space-8) var(--space-16);
+  }
+}

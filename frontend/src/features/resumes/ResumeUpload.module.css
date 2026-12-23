@@ -1,0 +1,47 @@
+/* A bordered drop area (design doc 10.3). Dashed so it reads as a place to put something. */
+.zone {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding: var(--space-6) var(--space-5);
+  border: var(--border-width) dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition:
+    border-color var(--duration-fast) var(--easing-standard),
+    background-color var(--duration-fast) var(--easing-standard);
+}
+
+.dragging {
+  border-color: var(--color-accent);
+  background: var(--color-accent-subtle);
+}
+
+.busy {
+  border-style: solid;
+}
+
+.prompt {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.lead {
+  font-weight: var(--font-weight-medium);
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+.messages:not(:empty) {
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .zone {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+}

@@ -2,7 +2,7 @@
  * The one place that talks to the FastAPI backend.
  *
  * Every call goes through request(): it builds the URL from VITE_API_BASE_URL,
- * sends JSON or form data, adds the Bearer token when given, and turns every
+ * sends JSON, form data or a file upload, adds the Bearer token when given, and turns every
  * failure into an ApiError with a message that is safe to show to the user.
  */
 
@@ -88,10 +88,11 @@ async function readBody(response) {
  * @param {string} [options.method]
  * @param {object} [options.json]   sent as application/json
  * @param {Record<string, string>} [options.form]  sent as application/x-www-form-urlencoded
+ * @param {FormData} [options.formData]  sent as multipart/form-data (file uploads)
  * @param {string} [options.token]  sent as "Authorization: Bearer …"
  * @param {AbortSignal} [options.signal]
  */
-export async function request(path, { method = "GET", json, form, token, signal } = {}) {
+export async function request(path, { method = "GET", json, form, formData, token, signal } = {}) {
   if (!BASE_URL) {
     throw new ApiError({
       status: 0,
@@ -107,6 +108,8 @@ export async function request(path, { method = "GET", json, form, token, signal 
     body = JSON.stringify(json);
   } else if (form !== undefined) {
     body = new URLSearchParams(form); // fetch sets the form content type
+  } else if (formData !== undefined) {
+    body = formData; // fetch sets multipart/form-data with its boundary
   }
   if (token) headers.Authorization = `Bearer ${token}`;
 
