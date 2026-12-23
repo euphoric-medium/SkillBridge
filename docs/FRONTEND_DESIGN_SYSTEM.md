@@ -1,186 +1,150 @@
-# SkillBridge — Frontend Design System
+# SkillBridge frontend design system
 
-| Field | Value |
-|---|---|
-| Version | 0.3 (Draft) |
-| Status | v2 visual system **decided**: Warm Minimalism (Section 16). Revisable on review. |
-| Last updated | 2026-12-23 |
-| Related | [PRD.md](PRD.md) ·(FRONTEND DESIGN STANDARDS) · [frontend/src/styles/tokens.css](../frontend/src/styles/tokens.css) |
+Draft 0.3, last updated 23 December 2026. Product requirements are in [PRD.md](PRD.md); the colour, type and spacing values themselves live in [frontend/src/styles/tokens.css](../frontend/src/styles/tokens.css).
 
-**How to use this document.** Read Sections 1–3 before any frontend task. Build every screen from the tokens (Section 5), the components (Section 9) and the matching page blueprint (Section 10). Run the review checklist (Section 15) before calling any frontend task finished.
+This is the reference for how SkillBridge looks and behaves. Read sections 1 to 3 before building a screen, build it from the tokens (section 5), the components (section 9) and the page blueprint (section 10), and go through the checklist in section 15 before calling it finished. Other project files refer to these section numbers, so keep them stable.
 
----
+## 0. Where things stand
 
-## 0. Current State
+The Vite + React app in `frontend/` has authentication so far: sign in, register, session restore, sign out, and a signed-in account page. Resumes, profile review and matches are designed below but not built yet.
 
-| Item | State |
-|---|---|
-| Frontend code | Vite + React app in `frontend/`: authentication (sign in, register, session restore, sign out) and a signed-in account page. Resumes, profile review and matches are not built yet. |
-| Design tokens | [frontend/src/styles/tokens.css](../frontend/src/styles/tokens.css) is the only copy (the old docs copy was removed). |
-| Previous app | A previous, unrelated app is preserved on git branch `backup/old-app`. It is **not** a basis for this design. |
-| Stack | React + Vite + JavaScript, plain CSS with CSS Modules (no Tailwind). |
+`tokens.css` is the only copy of the design tokens. It uses plain CSS with CSS Modules, no Tailwind. An older, unrelated app is kept on the git branch `backup/old-app`; nothing here is based on it.
 
----
+## 1. The idea: warm minimalism, laid out like a ledger
 
-## 1. Design Concept — Warm Minimalism, built like a ledger
+A student using SkillBridge wants three answers: which jobs fit me, why, and what am I missing. Those answers are evidence and comparisons, so the interface should feel like a careful record rather than a pitch. The look is a warm off-white page, near-black ink, a single clay accent, and typography and spacing doing most of the work. The structure borrows from a well-kept ledger: ruled rows, figures that line up, plain headings, and small notes in the margin saying where a number came from.
 
-SkillBridge answers three questions for an early-career candidate: *Which jobs fit me? Why? What am I missing?* The answers are evidence and comparisons, not inspiration. The visual identity is **Warm Minimalism**: a warm neutral page, near-black ink, one restrained clay accent, strong typography and purposeful whitespace. Its structure is a **well-kept ledger**: ruled rows, aligned figures, clear headings, and marginal notes that cite their source. It should feel like a precise instrument a student trusts, not a marketing page that tries to impress them.
+### 1.1 Signature elements
 
-### 1. Signature elements (what makes it ours)
+Six things make SkillBridge recognisable. They are numbered because other documents refer to them.
 
-These six elements give SkillBridge a recognizable identity. Use them consistently, and do not dilute them with generic patterns.
+**S1, paper and ink.** The page is warm off-white (`--color-bg`) and text is near-black. Primary buttons are ink, not a brand colour. This keeps the product calm and clearly apart from the blue-and-purple SaaS default.
 
-| # | Element | Description | Why |
-|---|---|---|---|
-| S1 | **Paper and ink** | A warm off-white page (`--color-bg`), near-black ink text, and **ink-coloured primary buttons**. No colour fills for primary actions. | Calm, editorial and distinct from the blue/purple SaaS default. |
-| S2 | **One relevance colour** | Clay (`--color-accent`, `#A34E3B`) is reserved for relevance, selection, links and focus. It is never decorative. | Colour carries meaning, so it stays trustworthy. |
-| S3 | **Ruled lists, not card grids** | Jobs, resumes, runs and saved jobs are rows separated by hairline rules. Cards are used only for a selected or detail object. | Scannable and dense; avoids "rounded cards everywhere". |
-| S4 | **Segmented relevance meter** | The score is a tabular numeral, plus a short meter of N equal segments filled in one colour, plus a text category. No gauges, rings or percent-chance framing. | Honest (PRD FR-REC-05). Readable without colour. |
-| S5 | **Evidence by line style** | Skill chips encode evidence type with border style plus a text label: **solid** = Explicit, **dashed** = Inferred, **dashed clay** = Inferred – Accepted, **dotted** = Candidate-added. | A product-specific visual language for D-24; works in greyscale. |
-| S6 | **Marginal notes in mono** | Versions, file hashes, run IDs, timestamps and source attribution are set small in Geist Mono and muted, like notes in a ledger's margin. | Makes reproducibility visible without clutter. |
+**S2, one relevance colour.** Clay (`--color-accent`, `#A34E3B`) is kept for relevance, selection, links and focus. It is never decoration, which is what lets people trust it to mean something.
 
-## 2. Product-driven Design Requirements
+**S3, ruled lists instead of card grids.** Jobs, resumes, runs and saved jobs are rows separated by hairlines. A card appears only for a selected or detail object. Rows are denser and easier to scan than a wall of rounded boxes.
 
-| Surface | PRD requirement | Design response |
+**S4, a segmented relevance meter.** A score is shown as a number, a short meter of equal segments in one colour, and a text category such as "Good match". There are no gauges, rings or "% chance" readouts, because the score measures relevance, not the odds of being hired (PRD FR-REC-05). It also reads correctly without colour.
+
+**S5, evidence shown by line style.** Skill chips show where a skill came from through the border plus a text label: solid for Explicit, dashed for Inferred, dashed clay for Inferred – Accepted, dotted for Candidate-added. It works in greyscale and is specific to this product (PRD D-24).
+
+**S6, margin notes in mono.** Versions, file hashes, run IDs, timestamps and source attribution are set small and muted in Geist Mono, like notes in the margin of a ledger. Reproducibility stays visible without cluttering the page.
+
+## 2. What the product asks of the design
+
+Most design decisions trace back to a requirement in the PRD:
+
+| Surface | PRD requirement | How the design answers it |
 |---|---|---|
-| Recommendations | Ranked list; score and category (FR-REC-01–04) | Ruled rows (S3), right-aligned tabular score and meter (S4). |
-| Score | Not a probability (FR-REC-05) | Help text beside every score: "How closely your profile matches this job's description and skills." |
-| Provisional results | Persistent label and review link (FR-REC-06) | Amber **Provisional** banner pinned above the list. It cannot be dismissed. |
-| Skill evidence | Four types (FR-REV-02, FR-EXP-03) | Evidence chips (S5); Explicit chips link to the resume source. |
-| Skill gaps | Missing required vs missing preferred (FR-GAP-01–02) | An evidence table with separate sections. Neutral tone; no red. |
-| Processing | `uploaded` / `processing` / `extracted` / `failed` (FR-EXT-03) | A StatusBadge with icon plus text; failure shows the reason and the next step. |
-| Unsupported scans | Clear message (FR-EXT-08) | Inline message with a concrete fix ("Export your resume as a text-based PDF, or upload the DOCX"). |
-| Browse | Search plus five filters (FR-BRW) | A filter bar with visible, removable active-filter tokens. On mobile it becomes a filter sheet. |
-| History | Resume Version and Algorithm/Model Version (FR-HIS-01) | Marginal notes in mono (S6). |
-| Active resume | Recommendations depend on the selected resume (FR-REC-09) | A **resume switcher** permanently in the app shell (Section 6.2). |
+| Recommendations | Ranked list with score and category (FR-REC-01–04) | Ruled rows (S3) with a right-aligned score and meter (S4) |
+| Score | Not a probability (FR-REC-05) | Help text next to every score: "How closely your profile matches this job's description and skills." |
+| Provisional results | Persistent label and a review link (FR-REC-06) | An amber Provisional banner above the list that can't be dismissed |
+| Skill evidence | Four evidence types (FR-REV-02, FR-EXP-03) | Evidence chips (S5); Explicit chips link to where the skill appears in the resume |
+| Skill gaps | Missing required vs missing preferred (FR-GAP-01–02) | An evidence table with separate sections, in a neutral tone with no red |
+| Processing | `uploaded` / `processing` / `extracted` / `failed` (FR-EXT-03) | A status badge with icon and text; a failure shows the reason and what to do next |
+| Scanned PDFs | A clear message (FR-EXT-08) | An inline message with a concrete fix: export a text-based PDF, or upload the DOCX |
+| Browse | Search plus five filters (FR-BRW) | A filter bar with active filters shown as removable tokens; a filter sheet on mobile |
+| History | Resume version and algorithm/model version (FR-HIS-01) | Margin notes in mono (S6) |
+| Active resume | Recommendations depend on the selected resume (FR-REC-09) | A resume switcher that is always visible in the app shell (6.2) |
 
----
+## 3. Principles
 
-## 3. Visual Design Principles
-
-1. **Hierarchy order:** size → weight → space → colour. Colour is the last tool.
-2. **Containers only when they group something.** Prefer rules, alignment and whitespace. A bordered panel is allowed for a form, a detail pane or a dialog.
-3. **One accent.** Clay only (S2). Status colours only for status.
-4. **Density by task.** Lists are compact (14 px secondary text, 12 px row padding). Onboarding, empty states and forms breathe.
-5. **Left-aligned.** Centre only short, single-line elements such as empty-state headlines on narrow screens.
-6. **Figures align.** Scores, counts and dates use tabular numerals and right-align in lists.
-7. **Real content first.** Design with realistic data: long job titles, long company names, 0 results, 300 results, a profile with 2 skills or 40 skills.
-
----
+1. Build hierarchy with size first, then weight, then space. Colour comes last.
+2. Only draw a container when it groups something. Rules, alignment and whitespace usually do the job; a bordered panel is fine for a form, a detail pane or a dialog.
+3. One accent. Clay only (S2), and status colours only for status.
+4. Match density to the task. Lists are compact, with 14 px secondary text and 12 px row padding. Onboarding, empty states and forms get more room.
+5. Left-align. Centre only short single lines, such as an empty-state heading on a narrow screen.
+6. Line figures up. Scores, counts and dates use tabular numerals and sit right-aligned in lists.
+7. Design with real content: long job titles, long company names, zero results and three hundred, a profile with two skills and one with forty.
 
 ## 4. Typography
 
-### 4.1 Families (decided)
+### 4.1 Typefaces
 
-| Role | Family | Weights | Source |
-|---|---|---|---|
-| UI and reading | **Geist** (variable) | 400, 500, 600 | Self-hosted via `@fontsource-variable/geist` (SIL OFL). |
-| Marginal notes and data | **Geist Mono** (variable) | 400 | `@fontsource-variable/geist-mono` (SIL OFL). |
+The interface uses Geist (variable, weights 400, 500 and 600) for everything you read, and Geist Mono (400) for margin notes and data. Both are self-hosted through `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` under the SIL Open Font License.
 
-**Rationale:** chosen by the product owner on 2026-12-23 for the Warm Minimalism identity (FD-02, which replaced IBM Plex). Geist is clean and editorial and has a matching mono for figures and IDs. Geist is common on AI-generated sites, so the identity has to come from the palette, ruled layouts, hierarchy and restraint, not from the typeface. Headings at 22 px and above use `--letter-spacing-tight`. Geist has no Devanagari; revisit if Indian-language support is added (PRD OD-31). Fonts use `font-display: swap`; the fallback stack is in the tokens.
+Geist was picked on 23 December 2026 to go with the warm minimal look, replacing IBM Plex (FD-02). It is clean, slightly editorial, and has a matching mono for figures and IDs. It is also very common on AI-generated sites, so the identity has to come from the palette, the ruled layouts and the restraint, not from the typeface. Headings at 22 px and up use `--letter-spacing-tight`. Geist has no Devanagari, which matters if Indian-language support is ever added (PRD OD-31). Fonts load with `font-display: swap`, and the fallback stack is in the tokens.
 
-### 4.2 Scale and usage
+### 4.2 Scale
 
-| Token | Size | Use | Weight | Line height |
+| Token | Size | Used for | Weight | Line height |
 |---|---|---|---|---|
-| `--font-size-800` | 36 px | Public landing headline **only** | 600 | tight |
-| `--font-size-700` | 28 px | Onboarding headings; large score on the detail pane | 600 | tight |
-| `--font-size-600` | 22 px | Page title (one per page) | 600 | tight |
+| `--font-size-800` | 36 px | Public landing headline, and nothing else | 600 | tight |
+| `--font-size-700` | 28 px | Onboarding headings; the large score in the detail pane | 600 | tight |
+| `--font-size-600` | 22 px | Page title, one per page | 600 | tight |
 | `--font-size-500` | 18 px | Section headings; job title in the detail pane | 600 | snug |
-| `--font-size-400` | 16 px | Body; job title in list rows; form inputs | 400 / 500 | body |
-| `--font-size-300` | 14 px | Secondary text: company, location, meta in rows | 400 | snug |
+| `--font-size-400` | 16 px | Body text, job titles in list rows, form inputs | 400 / 500 | body |
+| `--font-size-300` | 14 px | Secondary text in rows: company, location, meta | 400 | snug |
 | `--font-size-200` | 13 px | Chips, table headers, help text, mono notes | 400 / 500 | snug |
-| `--font-size-100` | 12 px | Fine print, timestamps | 400 | snug |
+| `--font-size-100` | 12 px | Fine print and timestamps | 400 | snug |
 
 ### 4.3 Rules
 
-- One `h1` per page, at `--font-size-600`. No display-size headings inside the app.
-- Sentence case everywhere. Uppercase only for tiny section labels (`--font-size-100`, `--letter-spacing-caps`, weight 500).
-- Use `font-variant-numeric: tabular-nums` on scores, counts, dates and pagination.
-- Prose (explanations, help, onboarding) is capped at `--prose-max` (about 70 characters).
-- Do not use weight 700 or above. Do not use italic for emphasis in UI; use weight 500.
+Each page has one `h1`, at `--font-size-600`; there are no display-size headings inside the app. Use sentence case everywhere. The only uppercase is for tiny section labels, at `--font-size-100` with `--letter-spacing-caps` and weight 500. Scores, counts, dates and pagination get `font-variant-numeric: tabular-nums`. Running text (explanations, help, onboarding) stops at `--prose-max`, about 70 characters. Don't go above weight 600, and don't use italics for emphasis in the UI; use weight 500 instead.
 
----
+## 5. Colour and tokens
 
-## 5. Colour System and Design Tokens
+All values are in [tokens.css](../frontend/src/styles/tokens.css). Components only ever use the semantic tokens.
 
-All values are in [tokens.css](../frontend/src/styles/tokens.css). Components use **semantic tokens only**.
+### 5.1 Palette
 
-### 5.1 Palette (decided)
-
-| Semantic token | Value | Use |
+| Semantic token | Value | Used for |
 |---|---|---|
 | `--color-bg` | `#FAF9F6` warm white | Page background |
 | `--color-surface` | `#FFFFFF` | Rows, panels, inputs |
-| `--color-surface-sunken` | `#E9E6DF` | Secondary surfaces: filter bar, table headers, info banners |
+| `--color-surface-sunken` | `#E9E6DF` | Filter bar, table headers, info banners |
 | `--color-text` | `#171717` ink | Primary text |
-| `--color-text-muted` | `#6B665E` | Secondary text (body sizes). Darker than the brief's `#858078`, which fails 4.5:1 |
-| `--color-text-subtle` | `#858078` | Non-essential meta, **large or 13 px+ only** (3.7:1) |
+| `--color-text-muted` | `#6B665E` | Secondary body text. Darker than the brief's `#858078`, which fails 4.5:1 |
+| `--color-text-subtle` | `#858078` | Non-essential meta, only at 13 px or larger (3.7:1) |
 | `--color-border` | `#D8D5CE` | Hairline row rules and panel edges (decorative, 1.4:1) |
-| `--color-border-strong` | `#8F897F` | Input and control boundaries |
-| `--color-primary` / `--color-primary-hover` | `#171717` / `#33312D` | Primary buttons and their hover |
-| `--color-accent` | `#A34E3B` clay | Links, selection, focus, relevance meter |
-| `--color-accent-strong` | `#843D2D` | Accent hover/pressed |
+| `--color-border-strong` | `#8F897F` | Input and control outlines |
+| `--color-primary` / `--color-primary-hover` | `#171717` / `#33312D` | Primary buttons |
+| `--color-accent` | `#A34E3B` clay | Links, selection, focus, the relevance meter |
+| `--color-accent-strong` | `#843D2D` | Accent on hover or press |
 | `--color-accent-subtle` | `#F5EAE5` | Selected row background; text selection |
-| `--color-success-*` | `#E6EFE4` / `#2F5D3A` | Success messages (moss; a status colour, not an accent) |
-| `--color-provisional-*` | `#FBF3DE` / `#5B4300` | Provisional banner |
+| `--color-success-*` | `#E6EFE4` / `#2F5D3A` | Success messages (moss: a status colour, not a second accent) |
+| `--color-provisional-*` | `#FBF3DE` / `#5B4300` | The provisional banner |
 | `--color-warning-*` | `#FAF0D9` / `#7A4F00` | Warnings |
-| `--color-danger-*` | `#FAE8E6` / `#9B2C24` | Errors and destructive actions **only** |
+| `--color-danger-*` | `#FAE8E6` / `#9B2C24` | Errors and destructive actions, nothing else |
 
-### 5.2 Verified contrast (WCAG 2.1 AA)
+### 5.2 Contrast
 
-| Pair | Ratio | Requirement |
+Checked against WCAG 2.1 AA:
+
+| Pair | Ratio | Needs |
 |---|---|---|
-| Ink on page / on white / on secondary surface | 17.0 / 17.9 / 14.4 : 1 | ≥ 4.5 ✓ |
-| Muted text on page / on white | 5.4 / 5.7 : 1 | ≥ 4.5 ✓ |
-| Subtle text on page / on white | 3.7 / 3.9 : 1 | ≥ 3 (large/non-essential only) ✓ |
-| Accent text on page / on white | 5.4 / 5.7 : 1 | ≥ 4.5 ✓ |
-| White on accent / on accent-strong | 5.7 / 7.8 : 1 | ≥ 4.5 ✓ |
-| White on ink button / on ink hover | 17.9 / 13.0 : 1 | ≥ 4.5 ✓ |
-| Strong border on page / on white | 3.3 / 3.5 : 1 | ≥ 3 (UI components) ✓ |
-| Focus ring on page | 5.4 : 1 | ≥ 3 ✓ |
-| Warning, danger, success, provisional text on their backgrounds | 6.3, 6.4, 6.5, 8.4 : 1 | ≥ 4.5 ✓ |
-| Score fill on track | 3.9 : 1 | ≥ 3 ✓ |
+| Ink on page / on white / on sunken surface | 17.0 / 17.9 / 14.4 : 1 | 4.5 |
+| Muted text on page / on white | 5.4 / 5.7 : 1 | 4.5 |
+| Subtle text on page / on white | 3.7 / 3.9 : 1 | 3 (large or non-essential text only) |
+| Accent text on page / on white | 5.4 / 5.7 : 1 | 4.5 |
+| White on accent / on accent-strong | 5.7 / 7.8 : 1 | 4.5 |
+| White on ink button / on ink hover | 17.9 / 13.0 : 1 | 4.5 |
+| Strong border on page / on white | 3.3 / 3.5 : 1 | 3 (UI components) |
+| Focus ring on page | 5.4 : 1 | 3 |
+| Warning, danger, success, provisional text on their backgrounds | 6.3, 6.4, 6.5, 8.4 : 1 | 4.5 |
+| Score fill on track | 3.9 : 1 | 3 |
 
-**Clay and danger red are close in hue** (`#A34E3B` and `#9B2C24`). Errors therefore always carry an icon, a hidden "Error:" label and a tinted background, and links are always underlined. Before the matches page is built, check that a clay relevance meter does not read as "bad match"; the meter may need ink instead.
+Clay and danger red are close in hue (`#A34E3B` against `#9B2C24`). To keep them apart, errors always carry an icon, a hidden "Error:" label and a tinted background, and links are always underlined. One thing to check before the matches page is built: a clay relevance meter might read as "bad match", in which case it should switch to ink.
 
-A mid-tone score fill was rejected because it failed 3:1. The meter therefore uses **one fill colour** and shows the level by segment count.
+A mid-tone score fill was tried and dropped because it failed 3:1, which is why the meter uses one fill colour and shows the level by how many segments are filled.
 
 ### 5.3 Rules
 
-- No gradients. No colour used purely as decoration.
-- Clay never appears on more than one large area per screen (for example the selected row). Everything else uses it as text, lines or small fills.
-- Danger red appears only for errors and destructive actions, never for low scores or missing skills.
-- **Light mode only in the MVP** (FD-04). Semantic tokens keep dark mode possible later.
+No gradients, and no colour used just to decorate. Clay covers at most one large area per screen (the selected row, say); elsewhere it appears as text, lines or small fills. Danger red is for errors and destructive actions only, never for a low score or a missing skill. The MVP is light mode only (FD-04); because components use semantic tokens, a dark mode can be added later without touching them.
 
 ### 5.4 Shape, depth and layers
 
-| Token | Value | Use |
-|---|---|---|
-| `--radius-sm` | 3 px | Buttons, inputs, chips, badges |
-| `--radius-md` | 6 px | Panels, dialogs, detail pane |
-| — | 0 | List rows (rows are ruled, not boxed) |
-| `--shadow-overlay` | soft, 2-layer | Menus, popovers and dialogs **only**. Nothing at rest has a shadow. |
+Buttons, inputs, chips and badges use `--radius-sm` (3 px); panels, dialogs and the detail pane use `--radius-md` (6 px). List rows have no radius at all, since they're ruled rather than boxed. The one pill shape is the 8 px status dot.
 
-Do not use pill shapes (fully rounded) except for the 8 px status dot.
+`--shadow-overlay`, a soft two-layer shadow, is for menus, popovers and dialogs. Nothing sitting on the page has a shadow.
 
----
-
-## 6. Spacing and Layout
+## 6. Spacing and layout
 
 ### 6.1 Spacing
 
-Use a 4 px base and only the `--space-*` tokens. Typical rhythm:
+Spacing is on a 4 px base, using only the `--space-*` tokens. The usual rhythm: chips and badges get `--space-1` vertical and `--space-2` horizontal padding, list rows `--space-3` by `--space-4`, form fields sit `--space-5` apart, and page sections `--space-10` apart. The page gutter grows from `--space-4` on phones to `--space-8` from 1024 px.
 
-| Context | Value |
-|---|---|
-| Inside a chip / badge | `--space-1` vertical, `--space-2` horizontal |
-| List row padding | `--space-3` vertical, `--space-4` horizontal |
-| Between form fields | `--space-5` |
-| Between page sections | `--space-10` |
-| Page gutter | `--space-4` (mobile) → `--space-8` (≥ 1024 px) |
-
-### 6.2 App shell (decided)
+### 6.2 App shell
 
 ```
 ≥ 1024px                                        < 1024px
@@ -200,329 +164,296 @@ Use a 4 px base and only the `--space-*` tokens. Typical rhythm:
 └────────────┴─────────────────────────────┘    └──────────────────────────┘
 ```
 
-- **Sidebar** (`--sidebar-width`) on wide screens, with a plain text wordmark, then the **active resume switcher**, then the navigation. Below 1024 px it becomes a top bar with a menu button and a compact resume switcher.
-- The active resume switcher shows the resume name, the confirmation state and the default marker. Changing it changes what Matches shows (FR-REC-09).
-- The navigation item labels are exactly: **Matches, Browse, Saved, History, Resumes, Account**.
+On wide screens a sidebar (`--sidebar-width`) holds the plain text wordmark, then the active resume switcher, then the navigation. Below 1024 px it collapses into a top bar with a menu button and a compact switcher.
+
+The resume switcher shows the resume's name, whether its profile is confirmed, and whether it's the default. Switching it changes what Matches shows (FR-REC-09). The navigation labels are exactly Matches, Browse, Saved, History, Resumes and Account.
 
 ### 6.3 List and detail
 
-At ≥ 1024 px, Matches, Browse and Saved use a **list + detail split**: the list on the left (minimum 420 px) and the detail pane on the right (`--detail-pane-min`). Selecting a row updates the pane and the URL. Below 1024 px, selecting a row opens a full detail page with a back link.
+From 1024 px, Matches, Browse and Saved split into a list on the left (at least 420 px) and a detail pane on the right (`--detail-pane-min`). Selecting a row updates both the pane and the URL. On narrower screens, selecting a row opens a full detail page with a back link.
 
 ### 6.4 Breakpoints
 
-| Name | Min width | Changes |
+| Name | From | What changes |
 |---|---|---|
-| base | 360 px | Single column; top bar; filter sheet |
-| sm | 480 px | Wider chips row; inline row meta |
+| base | 360 px | Single column, top bar, filter sheet |
+| sm | 480 px | Wider chip row; row meta on one line |
 | md | 768 px | Two-column forms; inline filter bar |
-| lg | 1024 px | Sidebar; list + detail split |
-| xl | 1280 px | More gutter; no further layout change |
+| lg | 1024 px | Sidebar; list and detail split |
+| xl | 1280 px | More gutter, same layout |
 
-Touch targets are at least `--tap-target` (44 px) on touch layouts.
+On touch layouts, every target is at least `--tap-target` (44 px).
 
----
+## 7. Icons
 
-## 7. Iconography (decided)
+Icons come from Phosphor (`@phosphor-icons/react`, MIT), in the Regular weight only. They're 16 px next to 13–14 px text and 20 px in buttons and navigation. Phosphor was chosen for its single consistent weight, because it tree-shakes well, and because it shows up in AI-generated templates less often than Lucide does.
 
-| Item | Decision |
-|---|---|
-| Library | **Phosphor Icons** (`@phosphor-icons/react`, MIT), **Regular** weight only. Dependency to add when scaffolding. |
-| Sizes | 16 px inline with 13–14 px text; 20 px in buttons and navigation. |
-| Rule | Icons accompany text labels. Icon-only buttons are allowed only for universal actions (close, menu, more), and always have an `aria-label`. |
-| Rationale | Consistent single weight, tree-shakeable, and less ubiquitous in AI-generated templates than Lucide. |
+An icon goes with a text label. Icon-only buttons are fine for the universal actions (close, menu, more) and always get an `aria-label`.
 
-Icon meanings stay consistent: `CheckCircle` = Explicit/matched, `Question` = Inferred, `PencilSimple` = Candidate-added, `Warning` = warning, `XCircle` = error, `Bookmark`/`BookmarkSimple` (filled) = save/saved, `ArrowSquareOut` = external link.
-
----
+Keep meanings consistent: `CheckCircle` for Explicit or matched, `Question` for Inferred, `PencilSimple` for Candidate-added, `Warning` for a warning, `XCircle` for an error, `Bookmark` and filled `BookmarkSimple` for save and saved, `ArrowSquareOut` for an external link.
 
 ## 8. Motion
 
-| Rule | Detail |
-|---|---|
-| Purpose | Motion only for cause and effect, continuity or progress. |
-| Durations | `--duration-fast` (120 ms) for hover/press; `--duration-base` (200 ms) for panels, sheets and dialogs. |
-| Properties | `opacity` and `transform` only. |
-| Reduced motion | Tokens collapse to 0 ms under `prefers-reduced-motion: reduce`. Components must not hard-code durations. |
-| Allowed | Detail pane cross-fade; dialog and sheet entrance; save-toggle icon swap; skeleton shimmer (disabled under reduced motion); status badge spinner while `processing`. |
-| Not allowed | Animated score counters, staggered list entrances on every load, scroll-triggered reveals in the app, parallax, cursor effects, animated backgrounds, text-splitting effects inside the app. |
+Motion is there to show cause and effect, continuity or progress, and for nothing else. Hover and press use `--duration-fast` (120 ms); panels, sheets and dialogs use `--duration-base` (200 ms). Only `opacity` and `transform` are animated.
 
----
+Both duration tokens drop to 0 ms under `prefers-reduced-motion: reduce`, so components must never hard-code a duration.
 
-## 9. Core Components
+What's allowed: a cross-fade in the detail pane, dialogs and sheets sliding in, the save icon swapping, a skeleton shimmer (off under reduced motion), and a spinner on the status badge while a resume is processing. What isn't: counting-up scores, staggered list entrances on every load, scroll-triggered reveals, parallax, cursor effects, animated backgrounds, and text-splitting effects.
 
-Build these first, as shared components. Pages are composed from them. Every component uses tokens only, is keyboard-operable, and has its own CSS Module.
+## 9. Core components
+
+These are shared components, built once and reused; pages are put together from them. Each one uses tokens only, works from the keyboard, and has its own CSS Module.
 
 ### 9.1 Button
-| Variant | Look | Use |
-|---|---|---|
-| Primary | Ink fill, white text | One per view: the main action ("Upload resume", "Confirm profile") |
-| Secondary | White fill, strong border, ink text | Other actions |
-| Quiet | No border, accent text, underline on hover | Inline/tertiary ("View source") |
-| Danger | White fill, danger text and border; filled danger in the confirm dialog | Delete |
 
-States: hover (darken via `--color-accent-strong` for quiet, or a 6% ink overlay), focus (2 px `--color-focus` outline, 2 px offset), disabled (muted text, no pointer), loading (inline spinner and the label kept: "Uploading…").
+There are four variants. Primary is an ink fill with white text, used once per view for the main action ("Upload resume", "Confirm profile"). Secondary is white with a strong border and ink text, for everything else. Quiet has no border, accent-coloured text and an underline on hover, for small inline actions like "View source". Danger is white with danger-coloured text and border, filled only inside the confirmation dialog.
+
+On hover, quiet buttons darken to `--color-accent-strong` and the others get a 6% ink overlay. Focus is a 2 px `--color-focus` outline with a 2 px offset. Disabled buttons have muted text and no pointer. While loading, a button shows an inline spinner and keeps its label ("Uploading…").
 
 ### 9.2 FormField
-A label above the control (never a placeholder used as the label), an optional help text below, and an error text below with an icon. The error is linked by `aria-describedby`, and an invalid border uses danger text colour plus the icon.
 
-### 9.3 StatusBadge (resume processing and run status)
-`[icon] Label` in 13 px. `processing` uses a small spinner; `extracted` → "Ready"; `failed` → "Couldn't read file"; `queued`/`running` → "Matching…". The text always carries the meaning.
+The label goes above the control; a placeholder is never the label. Optional help text and the error message sit below, and the error has an icon. The error is tied to the input with `aria-describedby`, and an invalid field shows a danger-coloured border together with the icon.
+
+### 9.3 StatusBadge
+
+Shows resume processing and run status as `[icon] Label` at 13 px. `processing` gets a small spinner, `extracted` reads "Ready", `failed` reads "Couldn't read file", and a run in progress reads "Matching…". The text always carries the meaning, so the icon is a hint, not the message.
 
 ### 9.4 Banner
-A full-width inline block with a 3 px left rule, an icon, a title, body text and an optional action. Variants: **provisional** (amber, persistent: "Results are provisional. Your profile hasn't been confirmed yet. **Review profile**"), info, warning, error. Not dismissible when it reflects a state the user must resolve.
 
-### 9.5 SkillChip (signature S5)
-| Evidence | Border | Leading icon | Visible label/tooltip |
+A full-width inline block with a 3 px rule on the left, an icon, a title, body text and an optional action. It comes in provisional, info, warning and error variants. The provisional one is amber and stays put: "Results are provisional. Your profile hasn't been confirmed yet. Review profile". A banner can't be dismissed while it describes something the user still has to deal with.
+
+### 9.5 SkillChip (S5)
+
+| Evidence | Border | Icon | Label or tooltip |
 |---|---|---|---|
-| Explicit | 1 px solid ink | `CheckCircle` | "From your resume" (links to the source entry) |
-| Inferred | 1 px dashed strong-border | `Question` | "Inferred — not used in scoring until you accept" |
-| Inferred – Accepted | 1 px dashed accent | `CheckCircle` (accent) | "Inferred, accepted by you" |
+| Explicit | 1 px solid ink | `CheckCircle` | "From your resume" (links to where it appears) |
+| Inferred | 1 px dashed strong border | `Question` | "Inferred — not used in scoring until you accept" |
+| Inferred – Accepted | 1 px dashed accent | `CheckCircle` in accent | "Inferred, accepted by you" |
 | Candidate-added | 1 px dotted muted | `PencilSimple` | "Added by you" |
 
-Chips are 13 px, `--radius-sm`, with no fill (white surface). In review mode, Inferred chips show **Accept** and **Reject** buttons. Never encode evidence by colour alone.
+Chips are 13 px with `--radius-sm` and no fill, sitting on white. In review mode, Inferred chips get Accept and Reject buttons. Evidence type is never shown by colour alone.
 
-### 9.6 RelevanceMeter and ScoreDisplay (signature S4)
+### 9.6 RelevanceMeter and ScoreDisplay (S4)
+
 ```
  78   ▮▮▮▯   Good match
 ```
-- The score is a tabular numeral (16 px in rows, 28 px in the detail pane), on a 0–100 scale (PRD FR-REC-03, proposed).
-- The meter has **one segment per category** (the number of categories depends on PRD OD-23). The filled segments use `--color-score-fill` and the empty ones `--color-score-track`. Each segment is 12 × 6 px with 2 px gaps.
-- The category label is text. Proposed labels (pending PRD OD-23): *Strong match · Good match · Partial match · Low match*.
-- An ⓘ help button explains: "How closely your profile matches this job's description and skills. It is not a prediction of being hired."
-- While thresholds are uncalibrated (PRD EV-CAL-05), nothing in the UI claims precision ("highly accurate", "AI-verified").
+
+The score is a tabular number on a 0–100 scale (PRD FR-REC-03, proposed): 16 px in rows, 28 px in the detail pane. The meter has one segment per category; how many categories there are depends on PRD OD-23. Filled segments use `--color-score-fill` and empty ones `--color-score-track`, each 12 × 6 px with 2 px gaps. The category is a text label, provisionally Strong match, Good match, Partial match and Low match, pending OD-23.
+
+An ⓘ button next to the score explains it: "How closely your profile matches this job's description and skills. It is not a prediction of being hired." Until the thresholds are calibrated (PRD EV-CAL-05), nothing in the interface claims precision, so no "highly accurate" and no "AI-verified".
 
 ### 9.7 JobRow
+
 ```
  1  Backend Developer Intern                              78  ▮▮▮▯ Good match
     Northwind Systems · Pune · Internship · Entry level
     ✓ Python  ✓ FastAPI  ✓ PostgreSQL   · 2 required skills missing     [Save]
 ```
-- The rank number (muted, tabular) is shown only in recommendations, not in browse.
-- Title (16 px, 500) → meta line (14 px, muted) → evidence line (up to 3 matched-skill chips, then a missing count) → Save toggle at the end.
-- The selected row has an accent-subtle background and a 3 px accent left rule. Hover has a sunken background.
-- The whole row is one link target. The Save button is a separate focusable control.
 
-### 9.8 EvidenceTable (match explanation)
-A table, not cards. The columns are **Skill · Job needs · Your evidence**. It is grouped into **Required** and **Preferred**, with matched skills first and then missing skills (missing skills show "Not in your profile" in muted text, no red). The Evidence column shows the SkillChip, plus "Project: Inventory API" as a quiet link to the source. The template explanation sentence sits above the table at prose width.
+A row reads top to bottom: title (16 px, weight 500), a muted meta line (14 px), then up to three matched-skill chips with a count of missing ones, and a Save toggle at the end. The muted rank number only appears in recommendations, not in Browse.
+
+The selected row gets the accent-subtle background and a 3 px accent rule on the left; hovering gives the sunken background. The whole row is a single link, and Save is a separate focusable control.
+
+### 9.8 EvidenceTable
+
+The match explanation is a real table, not a set of cards, with the columns Skill, Job needs and Your evidence. It's split into Required and Preferred, matched skills first and missing ones after. A missing skill says "Not in your profile" in muted text, never in red. The evidence column holds the skill chip plus a quiet link to the source, such as "Project: Inventory API". The one-sentence explanation from the template sits above the table at prose width.
 
 ### 9.9 EmptyState
-A left-aligned (centred on mobile) block with a 22 px heading, one sentence and one primary action. No illustration. An optional small icon (24 px, muted). Examples are in Section 11.
+
+A heading at 22 px, one sentence and one primary action, left-aligned (centred on phones). Optionally a small muted icon at 24 px, but no illustration. Examples are in section 11.
 
 ### 9.10 Skeleton
-Grey blocks shaped like the final rows (title bar, meta bar, chip bars). Use them for lists and the detail pane. Inline actions use a spinner instead.
+
+Grey blocks in the shape of the real content (a bar for the title, one for the meta, a few for chips), used for lists and the detail pane. Inline actions use a spinner instead.
 
 ### 9.11 Dialog
-Use it for destructive confirmations (delete resume, delete account) and for choosing a new default resume (PRD FR-RES-14). Focus is trapped, Escape closes it, focus returns to the trigger, and the destructive button sits on the right with an explicit verb ("Delete resume").
+
+Used for destructive confirmations (delete resume, delete account) and for picking a new default resume (PRD FR-RES-14). Focus is trapped inside, Escape closes it, and focus goes back to whatever opened it. The destructive button sits on the right and names the action ("Delete resume").
 
 ### 9.12 FilterBar
-Search input, then filter controls (Category, Company, Location, Experience, Type), then active filters shown as removable tokens with a "Clear all" link. Below 768 px it becomes a "Filters (3)" button that opens a sheet.
+
+A search input, then the five filters (Category, Company, Location, Experience, Type), then the active filters as removable tokens with a "Clear all" link. Below 768 px it shrinks to a "Filters (3)" button that opens a sheet.
 
 ### 9.13 Pagination
-"Showing 21–40 of 312" (tabular) with Previous/Next buttons and page numbers on wide screens.
 
-### 9.14 MarginNote (signature S6)
-Mono, 12–13 px, muted. For example: `resume v3 · a1f9c2e · algo 2026.12-a · emb m1 · 22 Dec 2026, 14:05 IST`.
+"Showing 21–40 of 312" in tabular figures, with Previous and Next, plus page numbers on wide screens.
 
----
+### 9.14 MarginNote (S6)
 
-## 10. Page Blueprints
+Mono at 12–13 px, muted. For example: `resume v3 · a1f9c2e · algo 2026.12-a · emb m1 · 22 Dec 2026, 14:05 IST`.
 
-Each blueprint states the user's question, the layout, the hierarchy (in order of visual weight), the states and the traps to avoid. **The mandatory workflow in CLAUDE.md still applies.** A blueprint is the starting point for the plan, not a substitute for it.
+## 10. Page blueprints
 
-### 10.1 Public entry (sign in / register)
-- **Question:** "What is this, and can I trust it with my resume?"
-- **Layout:** A single page with two columns on wide screens. Left: the wordmark, a 36 px headline stating the product plainly ("See which tech jobs fit your resume, and why."), three short factual lines (upload → review → ranked matches with evidence), and a privacy line linking to how resumes are processed. Right: the sign-in/register form in a bordered panel. A single column on mobile, with the form first.
-- **Avoid:** hero gradients, product screenshots in fake browser frames, testimonials, logo walls, "Trusted by 10,000+ students".
+Each blueprint gives the question the user brings to the page, the layout, what should carry the most visual weight, the states to design, and the traps to avoid. A blueprint is where the plan for a page starts, not a replacement for it: check the page's journey in the PRD, settle the layout and states before building, then test it at all three widths and run the section 15 checklist.
 
-### 10.2 Onboarding (first sign-in)
-- **Question:** "What do I do first?"
-- **Layout:** A three-step static indicator (1 Upload, 2 Review, 3 See matches). Text, not an animated stepper. Below it, the AI-processing disclosure (PRD NFR-PRIV-05) and the upload panel.
-- **States:** uploading → processing (status badge with "You can leave this page; we'll keep working") → ready, which leads to the review screen.
+### 10.1 Sign in and register
+
+The visitor is asking what this is and whether they can trust it with their resume. On wide screens the page has two columns. The left holds the wordmark, a 36 px headline that says plainly what the product does ("See which tech jobs fit your resume, and why."), three short factual lines (upload, review, ranked matches with evidence), and a privacy line linking to how resumes are processed. The right holds the form in a bordered panel. On phones it's one column with the form first.
+
+Leave out hero gradients, screenshots in fake browser frames, testimonials, logo walls and "Trusted by 10,000+ students".
+
+### 10.2 Onboarding
+
+On first sign-in the question is simply what to do first. A static three-step indicator (1 Upload, 2 Review, 3 See matches) sits at the top, as text rather than an animated stepper. Below it comes the note about how resumes are processed by AI (PRD NFR-PRIV-05), then the upload panel. The page moves through uploading, then processing (a status badge with "You can leave this page; we'll keep working"), then ready, which leads into profile review.
 
 ### 10.3 Resumes
-- **Question:** "Which resumes do I have, and what state are they in?"
-- **Layout:** Page title with an **Upload resume** primary button. A ruled list: name, StatusBadge, Default marker, confirmation state, upload date (mono), and an actions menu (Rename, Set as default, Review profile, Generate matches, Delete).
-- **Upload panel:** a bordered drop area stating "PDF or DOCX, up to {limit}". Scanned PDFs get the unsupported message (Section 11).
-- **Empty:** "No resumes yet" plus Upload.
+
+"Which resumes do I have, and what state are they in?" The page title sits next to an Upload resume button. Below is a ruled list showing each resume's name, status badge, default marker, confirmation state and upload date (in mono), with an actions menu: Rename, Set as default, Review profile, Generate matches, Delete.
+
+The upload panel is a bordered drop area that says "PDF or DOCX, up to {limit}". Scanned PDFs get the unsupported-file message from section 11. With no resumes, the page shows "No resumes yet" and an Upload button.
 
 ### 10.4 Profile review
-- **Question:** "Did it read my resume correctly?"
-- **Layout:** A document-like single column at prose-plus width, with sections (Skills, Experience, Projects, Education, Certifications), each with an Edit control. At the top, a summary line ("24 skills · 5 inferred need your review") and an **Inferred skills** tray with Accept/Reject per chip. A sticky footer holds **Save** (secondary) and **Confirm profile** (primary).
-- **States:** unsaved changes (footer note), validation errors per field, confirmed (success banner plus "Matches will update").
-- **Avoid:** dense multi-column forms; hiding inferred skills.
 
-### 10.5 Matches (recommendations) — the home page
-- **Question:** "Which jobs fit me best, and why?"
-- **Layout:** Title "Matches for *{resume name}*" plus a MarginNote with the run info. The provisional banner when applicable. A list + detail split of JobRows (rank, score, meter, category) on the left and the explanation detail pane (10.6) on the right.
-- **States:** loading (skeleton rows); matching in progress (StatusBadge "Matching…" in the header with the previous results dimmed if they exist); no run yet for this resume ("No matches yet for this resume" plus **Generate matches**); run failed (error banner plus Try again); zero results (an explanation that no active jobs are in scope right now).
+"Did it read my resume correctly?" This is a single column at a little over prose width, laid out like a document, with sections for Skills, Experience, Projects, Education and Certifications, each with its own Edit control. At the top, a summary ("24 skills · 5 inferred need your review") and a tray of inferred skills, each with Accept and Reject. A sticky footer holds Save (secondary) and Confirm profile (primary).
 
-### 10.6 Match detail (explanation)
-- **Question:** "Why does this job match, and what am I missing?"
-- **Hierarchy:** job title (18 px) → company/meta → ScoreDisplay (28 px) with help → the template explanation sentence → EvidenceTable → actions (**Apply on source site** ↗ as primary, Save as secondary) → MarginNote with the Resume Version, versions and source attribution.
-- **Avoid:** a radar chart of skills, gauges, "You're a great fit!" copy.
+Design for unsaved changes (a note in the footer), validation errors per field, and the confirmed state (a success banner saying matches will update). Avoid dense multi-column forms, and never tuck inferred skills out of sight.
+
+### 10.5 Matches, the home page
+
+"Which jobs fit me best, and why?" The title reads "Matches for {resume name}", with a margin note giving the run details. The provisional banner appears when it applies. Then comes the list and detail split: job rows with rank, score, meter and category on the left, the explanation (10.6) on the right.
+
+The states: skeleton rows while loading; "Matching…" in the header while a run is in progress, with any previous results dimmed; "No matches yet for this resume" with a Generate matches button when there's no run; an error banner with Try again when a run fails; and, for zero results, an explanation that no active jobs are in scope right now.
+
+### 10.6 Match detail
+
+"Why does this job match, and what am I missing?" Top to bottom: the job title (18 px), company and meta, the score display (28 px) with its help button, the explanation sentence, the evidence table, the actions (Apply on source site as primary, Save as secondary), and finally a margin note with the resume version, the algorithm and model versions, and the job's source.
+
+No radar charts of skills, no gauges, no "You're a great fit!".
 
 ### 10.7 Browse
-- **Question:** "What jobs exist, regardless of my profile?"
-- **Layout:** FilterBar, then a ruled list (no rank, no score unless PRD FR-BRW-12 is built), with list + detail on wide screens. Pagination.
-- **Empty:** "No jobs match these filters", plus **Clear filters**.
+
+"What jobs exist, whatever my profile says?" The filter bar, then a ruled list without rank or score (unless PRD FR-BRW-12 gets built), with list and detail on wide screens, and pagination. If nothing matches: "No jobs match these filters" and a Clear filters button.
 
 ### 10.8 Saved
-- **Question:** "What did I bookmark?"
-- **Layout:** A ruled list, newest first. Inactive jobs keep their row with a muted "No longer active" badge, and their Apply link is disabled, with an explanation.
-- **Empty:** "Nothing saved yet. Save jobs from Matches or Browse."
+
+"What did I bookmark?" A ruled list, newest first. A job that's no longer active keeps its row with a muted "No longer active" badge, and its Apply link is disabled with a short explanation. When the list is empty: "Nothing saved yet. Save jobs from Matches or Browse."
 
 ### 10.9 History
-- **Question:** "What did matching show me before?"
-- **Layout:** A ruled list of runs. Each shows the date (tabular), resume name, confirmed/provisional, result count, and a MarginNote with the versions. Opening a run shows a read-only Matches view with the banner "Viewing a past run from {date}".
+
+"What did matching show me before?" A ruled list of past runs, each with its date, the resume used, whether it was confirmed or provisional, the number of results, and a margin note with the versions. Opening a run shows a read-only Matches view under the banner "Viewing a past run from {date}".
 
 ### 10.10 Account
-- **Question:** "Manage my details and data."
-- **Layout:** A single column: display name (editable), email (read-only), then a separated **Delete account** section with a danger button and a confirmation dialog that lists what will be deleted.
 
----
+For managing your details and data. One column: an editable display name, the email (read-only), and then, set apart, a Delete account section with a danger button and a confirmation dialog that lists exactly what will be deleted.
 
-## 11. Content and Voice
+## 11. Writing for the interface
 
-**Voice:** plain, specific, calm. Like a helpful senior student, not a hype machine. Use second person ("your resume"), present tense, short sentences, and real numbers.
+Write plainly and specifically, in a calm tone, the way a helpful senior student would explain something. Use "you" and "your resume", the present tense, short sentences and real numbers.
 
-**Banned phrases (generic AI and SaaS copy):** "Unlock your potential", "Supercharge", "Revolutionize", "Seamless", "Effortless", "Elevate", "Next-gen", "AI-powered magic", "Your dream job awaits", "Land your dream job", "Smart matching that just works", and any emoji in UI copy.
+Some phrases are generic AI and SaaS copy and don't belong anywhere in the product: "Unlock your potential", "Supercharge", "Revolutionize", "Seamless", "Effortless", "Elevate", "Next-gen", "AI-powered magic", "Your dream job awaits", "Land your dream job", "Smart matching that just works". No emoji in interface text either.
 
-**Do not overclaim:** never "accurate", "guaranteed" or "chance of getting hired". Say "match", "relevance" and "evidence".
+Don't overclaim. The product never says "accurate", "guaranteed" or "chance of getting hired"; it talks about matches, relevance and evidence.
 
 | Situation | Copy |
 |---|---|
 | Score help | "How closely your profile matches this job's description and skills. It is not a prediction of being hired." |
-| Provisional banner | "These results are provisional. Your profile hasn't been confirmed yet. **Review profile**" |
+| Provisional banner | "These results are provisional. Your profile hasn't been confirmed yet. Review profile" |
 | Processing | "Reading your resume… This usually takes a short while. You can leave this page." |
-| Unsupported scan | "We couldn't find any text in this file. It looks like a scanned image. Upload a text-based PDF or the DOCX version." |
-| No matches yet | "No matches yet for this resume. **Generate matches**" |
-| Inferred skill | "We think you know **Git** because your projects mention GitHub workflows. Accept it to use it in matching." |
+| Scanned PDF | "We couldn't find any text in this file. It looks like a scanned image. Upload a text-based PDF or the DOCX version." |
+| No matches yet | "No matches yet for this resume. Generate matches" |
+| Inferred skill | "We think you know Git because your projects mention GitHub workflows. Accept it to use it in matching." |
 | Missing skill | "Not in your profile" (never "You lack…") |
 | Delete resume | "Delete "SDE resume"? The file and its extracted profile will be removed." |
-| Empty saved | "Nothing saved yet. Save jobs from Matches or Browse to find them here." |
+| Nothing saved | "Nothing saved yet. Save jobs from Matches or Browse to find them here." |
 
-**Sample data for development:** use realistic Indian locations (Bengaluru, Pune, Hyderabad, Chennai, Gurugram, Remote (India-eligible)) and **fictional** company names. Do not add fields the PRD does not define, such as salary or stipend.
+Sample data for development should use real Indian locations (Bengaluru, Pune, Hyderabad, Chennai, Gurugram, and Remote for roles open to candidates in India) and made-up company names. Don't invent fields the PRD doesn't define, such as salary or stipend.
 
----
+## 12. Accessibility and responsive design
 
-## 12. Accessibility and Responsive Design
+Baseline accessibility is required for the MVP (PRD NFR-UX-02–06); a full WCAG 2.1 AA audit can come later.
 
-Baseline accessibility is **Essential** for the MVP (PRD NFR-UX-02–06). A full WCAG 2.1 AA audit is Deferrable.
+Every essential journey has to work from the keyboard alone, with the focus ring (2 px `--color-focus`, 2 px offset) visible throughout. Never remove `outline` without putting something in its place. Reach for semantic HTML first: `button`, `a`, `nav`, `main`, a real `table` for the evidence table, and headings in order. Every control has a `<label>`, and errors are linked with `aria-describedby`.
 
-- Every Essential journey is completable by keyboard, with the focus ring (2 px `--color-focus`, 2 px offset) visible everywhere. Never remove `outline` without a replacement.
-- Use semantic HTML first: `button`, `a`, `nav`, `main`, `table` for the EvidenceTable, and headings in order.
-- Every form control has a `<label>`. Errors use `aria-describedby`.
-- Evidence types, categories and statuses always have text (signatures S4 and S5).
-- Contrast pairs are as verified in Section 5.2. Do not introduce new pairs without checking them.
-- External links say "(opens in a new tab)" to screen readers and show the `ArrowSquareOut` icon.
-- Respect reduced motion (Section 8).
-- Test at 360 px, 768 px and 1280 px.
+Evidence types, categories and statuses always have text (S4, S5). Stick to the contrast pairs checked in 5.2, and check any new pair before using it. External links tell screen readers "(opens in a new tab)" and show the `ArrowSquareOut` icon. Reduced motion is respected as described in section 8. Test every screen at 360, 768 and 1280 px.
 
----
+## 13. React Bits
 
-## 13. React Bits — Integration and Usage
+### 13.1 How it's connected
 
-### 13.1 Connection (configured)
+React Bits is wired up as a component registry, not installed as a package. `frontend/components.json` points `@react-bits` at `https://reactbits.dev/r/{name}.json`, and `.mcp.json` at the repository root starts the `shadcn` MCP server with `cmd /c "cd /d frontend && npx -y shadcn@4.24.1 mcp"`. From the command line, `npx shadcn@4.24.1 search`, `view` and `add @react-bits/<Name>-JS-CSS -c frontend` do the same jobs.
 
-| Piece | Location |
-|---|---|
-| Registry | `frontend/components.json` → `"@react-bits": "https://reactbits.dev/r/{name}.json"` |
-| MCP server | `.mcp.json` (repo root) → `shadcn` via `cmd /c "cd /d frontend && npx -y shadcn@4.24.1 mcp"`. Tools: `search_items_in_registries`, `view_items_in_registries`, `list_items_in_registries`, `get_item_examples_from_registries`, `get_add_command_for_items`, `get_project_registries`, `get_audit_checklist`. |
-| CLI | `npx shadcn@4.24.1 search / view / add @react-bits/<Name>-JS-CSS -c frontend` (use `add` only after the Vite app exists). |
+The `cd /d frontend` is there because the MCP server reads `components.json` from the folder it starts in and ignored `--cwd` when tested; `cmd /c` is needed for `npx` on Windows. Stay on the pinned `shadcn@4.24.1` even though the tool suggests `@latest`.
 
-**Why `cd /d frontend`:** the MCP server reads `components.json` from its start directory and ignored `--cwd` in testing. `cmd /c` is required for `npx` on native Windows. Start Claude Code from the repository root. Use the pinned `shadcn@4.24.1`, even though the tool output suggests `@latest`.
+### 13.2 What was evaluated
 
-### 13.2 Evaluation for SkillBridge (checked 2026-12-22)
+Checked on 22 December 2026:
 
 | Component (JS-CSS) | Dependencies | Verdict |
 |---|---|---|
-| FadeContent | `gsap` | **Not for MVP.** A CSS opacity transition achieves the same effect without adding an animation library. |
-| AnimatedContent | `gsap` | **Not for MVP.** Scroll reveals are not allowed in the app (Section 8). |
-| CountUp | `motion` | **Rejected.** Animated scores add drama to a relevance number (S4, Section 8). |
-| Stepper | `@hugeicons/react`, `@hugeicons/core-free-icons` | **Not for MVP.** Onboarding uses a static three-step indicator. It would also add a second icon library. |
-| AnimatedList | `@hugeicons/*` | **Rejected.** Spring-in rows on every load are a generic effect. |
-| GradualBlur | none | **Rejected.** Decorative blur. |
-| ClickSpark, Magnet | none | **Rejected.** Click and cursor gimmicks. |
-| Backgrounds, cursor effects, glow/neon components | various | **Rejected** by the design standards. |
+| FadeContent | `gsap` | Not for the MVP: a CSS opacity transition does the same without an animation library |
+| AnimatedContent | `gsap` | Not for the MVP: scroll reveals aren't allowed in the app (section 8) |
+| CountUp | `motion` | Rejected: an animated score turns a relevance number into a show (S4, section 8) |
+| Stepper | `@hugeicons/react`, `@hugeicons/core-free-icons` | Not for the MVP: onboarding uses a static indicator, and this would bring a second icon set |
+| AnimatedList | `@hugeicons/*` | Rejected: rows springing in on every load is a generic effect |
+| GradualBlur | none | Rejected: decorative blur |
+| ClickSpark, Magnet | none | Rejected: click and cursor gimmicks |
+| Backgrounds, cursor effects, glow and neon components | various | Rejected under the design standards |
 
-**Conclusion:** the MVP adopts **no React Bits components by default**. The product's character comes from typography, layout and the signature elements, not from effects. React Bits stays connected for specific future needs, such as a public landing page after the MVP, where one restrained component might be justified. Any adoption follows the rules in 13.3.
+So the MVP uses no React Bits components. The character of the product comes from its typography, layout and signature elements, not from effects. The registry stays connected in case a specific need turns up later, a public landing page after the MVP being the likeliest, where one restrained component might earn its place.
 
-### 13.3 Adoption rules
-1. Start from a specific interaction need, not from browsing.
-2. `view` the source and its dependencies. Any **new** npm dependency needs approval. Prefer components without dependencies, and prefer plain CSS when the result is equivalent.
-3. The component must pass the CLAUDE.md "do not use" list and Section 8 after customization.
-4. Restyle it with tokens, add reduced-motion handling, and check keyboard and screen-reader behaviour.
-5. Record the component, variant and reason in the task summary.
+### 13.3 Adopting a component
 
-**License:** MIT + Commons Clause. You may use it in SkillBridge, including commercially, but you may not sell or redistribute the components themselves. Keep the attribution in the copied files.
+Start from a specific interaction you need, not from browsing the catalogue. View the component's source and dependencies first; any new npm dependency needs approval, and a dependency-free component or plain CSS wins when the result is the same. After customising, it still has to pass the checklist in section 15 and the motion rules in section 8. Restyle it with tokens, add reduced-motion handling, check it with the keyboard and a screen reader, and note the component, variant and reason in the task summary.
 
----
+React Bits is licensed MIT plus Commons Clause. SkillBridge can use the components, commercially too, but must not sell or redistribute the components themselves. Keep the attribution in any copied file.
 
-## 14. CSS Architecture (decided)
+## 14. CSS architecture
 
-| Item | Decision |
-|---|---|
-| Global CSS | `styles/tokens.css` (tokens), `styles/base.css` (reset, element defaults, focus ring, font faces). Imported once in `main.jsx`. |
-| Component CSS | **CSS Modules** (`Button.module.css`), which Vite supports natively with no dependency. |
-| Naming | Component folders: `components/Button/Button.jsx` + `Button.module.css`. Pages in `pages/`. |
-| Values | Only tokens inside modules. No raw hex, px font sizes or ad-hoc spacing (exception: 1 px borders). |
-| Path alias | `@/` → `frontend/src` in `vite.config.js` and `jsconfig.json` (matches `components.json`). |
-| Not allowed | Tailwind, CSS-in-JS libraries, UI kits (MUI, Chakra, Ant) without approval. |
+Two global stylesheets are imported once in `main.jsx`: `styles/tokens.css` for the tokens and `styles/base.css` for the reset, element defaults, focus ring and font faces. Everything else is a CSS Module next to its component (`components/Button/Button.jsx` with `Button.module.css`), which Vite handles natively. Pages live in `pages/`.
 
----
+Modules only use tokens: no raw hex values, pixel font sizes or one-off spacing, apart from 1 px borders. The `@/` alias points at `frontend/src` in both `vite.config.js` and `jsconfig.json`, matching `components.json`. Tailwind, CSS-in-JS libraries and UI kits such as MUI, Chakra or Ant need approval before they come anywhere near the project.
 
-## 15. Anti-generic Review Checklist
+## 15. Anti-generic review checklist
 
-Run this before declaring **any** frontend task complete. Every item must be "yes" or explicitly justified in the task summary.
+Go through this before calling any frontend task finished. Each item should be a yes; where it isn't, say why in the task summary.
 
-**Identity**
-- [ ] Uses only semantic tokens. No raw hex values, px font sizes or ad-hoc spacing.
-- [ ] Primary actions are ink buttons. Clay is used only for relevance, selection, links and focus.
+Identity:
+- [ ] Only semantic tokens are used: no raw hex values, pixel font sizes or one-off spacing.
+- [ ] Primary actions are ink buttons, and clay appears only for relevance, selection, links and focus.
 - [ ] No gradients, glow, glass, neon, blobs, illustrations or decorative shadows.
-- [ ] Lists are ruled rows. Cards appear only for a selected/detail object or a form panel.
-- [ ] Scores use S4 (numeral + segmented meter + text label + help). No gauges, rings or "% chance".
-- [ ] Evidence chips use S5 line styles plus text labels.
-- [ ] Versions, hashes and timestamps use the MarginNote style (S6).
+- [ ] Lists are ruled rows; cards appear only for a selected or detail object, or a form panel.
+- [ ] Scores follow S4 (number, segmented meter, text label, help), with no gauges, rings or "% chance".
+- [ ] Evidence chips follow S5: line style plus a text label.
+- [ ] Versions, hashes and timestamps are margin notes (S6).
 
-**Hierarchy and typography**
-- [ ] One `h1` per page at `--font-size-600`. No display sizes inside the app.
-- [ ] Sentence case. Tabular numerals for figures. Prose capped at `--prose-max`.
+Hierarchy and type:
+- [ ] One `h1` per page at `--font-size-600`, and no display sizes inside the app.
+- [ ] Sentence case, tabular figures, prose capped at `--prose-max`.
 
-**States**
-- [ ] Loading (skeleton), empty, error and success states exist for every data view.
-- [ ] Copy follows Section 11, with no banned phrases and no overclaiming.
+States:
+- [ ] Every data view has loading (skeleton), empty, error and success states.
+- [ ] Copy follows section 11: none of the banned phrases, no overclaiming.
 
-**Accessibility and responsiveness**
-- [ ] Keyboard-only pass completed; focus ring visible.
-- [ ] Labels on all inputs; meaning never conveyed by colour alone.
-- [ ] Checked at 360 px, 768 px and 1280 px.
+Accessibility and layout:
+- [ ] Tested with the keyboard alone, with the focus ring visible.
+- [ ] Every input is labelled, and nothing relies on colour alone.
+- [ ] Checked at 360, 768 and 1280 px.
 - [ ] Motion uses the duration tokens and respects reduced motion.
 
-**Engineering**
+Engineering:
 - [ ] No new dependency without a stated reason and approval.
-- [ ] Shared components reused. No duplicate one-off variants.
-- [ ] Realistic sample data, including long strings and zero or many results.
+- [ ] Shared components are reused rather than copied into one-off variants.
+- [ ] Tested with realistic data, including long strings and zero or many results.
 
----
+## 16. Decisions
 
-## 16. Decisions Log
-
-| ID | Decision | Status | Rationale |
+| ID | Decision | Status | Why |
 |---|---|---|---|
-| FD-01 | Palette: Warm Minimalism neutrals (`#FAF9F6`, `#171717`, `#858078`, `#D8D5CE`, `#E9E6DF`), ink primary, a single clay accent `#A34E3B`, muted status colours (Section 5) | **Decided v2** (2026-12-23, replaced bridge green) | Product owner's brief. Two adjustments for AA: muted body text `#6B665E` and control borders `#8F897F`. |
-| FD-02 | Fonts: Geist + Geist Mono (variable), self-hosted | **Decided v2** (2026-12-23, replaced IBM Plex) | Product owner's choice. No Devanagari: revisit with OD-31. |
-| FD-03 | Type scale (8 steps, 12–36 px) and 4 px spacing scale | **Decided v1** | Section 4.2, 6.1. |
-| FD-04 | Light mode only in MVP | **Decided v1** | Scope. Semantic tokens allow dark mode later. |
-| FD-05 | Radius 3 px / 6 px; borders over shadows; shadows for overlays only | **Decided v1** | Avoids soft-card SaaS look. |
-| FD-06 | Icons: Phosphor Regular | **Decided v1** | Section 7. |
-| FD-07 | CSS Modules + global tokens/base | **Decided v1** | No dependency; scoped styles. |
-| FD-08 | App shell: sidebar ≥ 1024 px with active resume switcher; top bar below | **Decided v1** | The resume context drives the product (FR-REC-09). |
-| FD-09 | Score category labels | **Proposed** | "Strong / Good / Partial / Low match"; needs PRD OD-23. |
-| FD-10 | `@/` alias → `frontend/src` | **Decided v1** | Set when scaffolding. |
-| FD-11 | Logo | **Interim** | Text wordmark "SkillBridge" in Geist 600, ink, until a logo is designed. |
-| FD-12 | React Bits: no components adopted for MVP by default | **Decided v1** | Section 13.2. |
-| FD-13 | Design concept: Warm Minimalism with the ledger structure and signatures S1–S6 | **Decided v2** | Section 1. |
-| FD-14 | Auth token in `sessionStorage`, Bearer header, no cookies | **Decided** (2026-12-23) | Survives reload, cleared with the tab, no CSRF exposure. HttpOnly cookies would need backend changes; revisit before production. |
-| FD-15 | Routing: `react-router`; tests: Vitest + Testing Library + jsdom | **Decided** (2026-12-23) | Protected routes; component tests without a browser. |
+| FD-01 | Warm minimal palette (`#FAF9F6`, `#171717`, `#858078`, `#D8D5CE`, `#E9E6DF`), ink primary buttons, a single clay accent `#A34E3B`, muted status colours (section 5) | Decided 23 Dec 2026, replacing the earlier green palette | The product owner's brief, with two changes to pass AA: muted body text `#6B665E` and control borders `#8F897F` |
+| FD-02 | Geist and Geist Mono (variable), self-hosted | Decided 23 Dec 2026, replacing IBM Plex | The product owner's choice. No Devanagari, so revisit with OD-31 |
+| FD-03 | An 8-step type scale (12–36 px) and a 4 px spacing scale | Decided | Sections 4.2 and 6.1 |
+| FD-04 | Light mode only in the MVP | Decided | Scope; semantic tokens leave room for dark mode |
+| FD-05 | 3 px and 6 px radii; borders rather than shadows; shadows only on overlays | Decided | Keeps away from the soft-card SaaS look |
+| FD-06 | Phosphor icons, Regular weight | Decided | Section 7 |
+| FD-07 | CSS Modules plus global tokens and base styles | Decided | No dependency, and styles stay scoped |
+| FD-08 | Sidebar with the resume switcher from 1024 px, top bar below | Decided | Everything depends on which resume is active (FR-REC-09) |
+| FD-09 | Score categories: Strong, Good, Partial, Low match | Proposed | Waiting on PRD OD-23 |
+| FD-10 | `@/` alias for `frontend/src` | Decided | Set up with the Vite app |
+| FD-11 | Logo | Interim | A text wordmark, "SkillBridge" in Geist 600 in ink, until there's a real logo |
+| FD-12 | No React Bits components in the MVP | Decided | Section 13.2 |
+| FD-13 | Warm minimalism with the ledger structure and signatures S1–S6 | Decided | Section 1 |
+| FD-14 | Auth token in `sessionStorage`, sent as a Bearer header, no cookies | Decided 23 Dec 2026 | Survives a reload, disappears with the tab, and leaves nothing for CSRF to use. HttpOnly cookies would need backend changes; worth revisiting before production |
+| FD-15 | `react-router` for routing; Vitest, Testing Library and jsdom for tests | Decided 23 Dec 2026 | Protected routes, and component tests without a browser |
 
-Approved dependencies: runtime `react`, `react-dom`, `react-router`, `@phosphor-icons/react`, `@fontsource-variable/geist`, `@fontsource-variable/geist-mono`; development `vite`, `@vitejs/plugin-react`, `vitest`, `@testing-library/react`, `jsdom`. All are pinned to exact versions in `frontend/package.json`.
+The approved dependencies are `react`, `react-dom`, `react-router`, `@phosphor-icons/react`, `@fontsource-variable/geist` and `@fontsource-variable/geist-mono` at runtime, and `vite`, `@vitejs/plugin-react`, `vitest`, `@testing-library/react` and `jsdom` for development. All of them are pinned to exact versions in `frontend/package.json`.

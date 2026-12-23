@@ -1,8 +1,8 @@
 # Deploying SkillBridge
 
-This guide sets up SkillBridge on one Linux server as a **demo deployment**. Candidates can register, upload a resume, review and confirm their profile, and match it against the **20 sample job listings**. Each listing is flagged `is_sample`, and the API reports that flag.
+This guide puts SkillBridge on a single Linux server as a demo. People can register, upload a resume, review and confirm their profile, and match it against the 20 sample job listings, each of which the API flags as `is_sample`.
 
-Read it once from start to finish before starting.
+It's worth reading the whole thing once before you start.
 
 ## 1. Choose the environment
 
@@ -11,24 +11,16 @@ Read it once from start to finish before starting.
 | `APP_ENV` | Startup safety checks | Sample job listings |
 |---|---|---|
 | `development`, `test` | only that `APP_ENV` and `LOG_LEVEL` are known values | shown; `seed` loads them |
-| **`staging`** (this guide) | **all of them** (section 4) | **shown; `seed` loads them** |
+| `staging` (this guide) | all of them (section 4) | shown; `seed` loads them |
 | `production` | all of them | hidden everywhere, matching included; `seed` refuses to run |
 
 There is no way to load real job listings yet. Under `production` the catalogue is empty, so every matching run returns no results. Use `staging` until a real job source exists.
 
 ## 2. What you need
 
-- **A Linux x86_64 server.** The lock file pins the CPU-only PyTorch build for Linux; there is no GPU code.
-- **Python 3.14.** The tested version is in `backend/.python-version`.
-- **PostgreSQL**, version 18 in development; on the same server or managed.
-- **A domain name and a TLS certificate.**
-- **A reverse proxy:** nginx or Caddy.
-- **Node.js** for building the frontend: 24 in development. It's needed only at build time, on any machine.
-- **Memory.** Each API worker loads its own copy of the embedding model. Measure one worker's memory after its first matching run, then choose the worker count from that.
-- **Disk space:**
-  - about 90 MB for the model weights;
-  - a few GB for the Python packages;
-  - room for uploaded resumes, at up to 5 MB each.
+You need a Linux x86_64 server with Python 3.14 (the tested version is in `backend/.python-version`) and PostgreSQL, either on the same machine or managed; development uses version 18. There's no GPU code, and the lock file installs the CPU-only build of PyTorch. You'll also need a domain name with a TLS certificate, and nginx or Caddy as a reverse proxy. Node.js (24 in development) is only needed to build the frontend, and that can happen on any machine.
+
+Memory is the number to watch. Each API worker loads its own copy of the embedding model, so measure one worker after its first matching run and pick the worker count from that. For disk, allow about 90 MB for the model weights, a few GB for the Python packages, and room for uploaded resumes at up to 5 MB each.
 
 ## 3. One-time setup
 
@@ -44,7 +36,7 @@ sudo chown -R skillbridge: /opt/skillbridge /var/lib/skillbridge
 sudo chmod 700 /var/lib/skillbridge/resumes   # resumes are personal data
 ```
 
-Put the repository in `/opt/skillbridge/app`, then install the backend from the **lock file**, not from `requirements.txt`:
+Put the repository in `/opt/skillbridge/app`, then install the backend from the lock file rather than `requirements.txt`:
 
 ```sh
 cd /opt/skillbridge/app/backend
@@ -63,7 +55,7 @@ CREATE ROLE skillbridge LOGIN PASSWORD '<a long random password>';
 CREATE DATABASE skillbridge_db OWNER skillbridge;
 ```
 
-**Never run the test suite against this database.** The tests use whatever `DATABASE_URL` is set to.
+Never run the test suite against this database: the tests use whatever `DATABASE_URL` is set to.
 
 ## 4. Settings
 
@@ -103,7 +95,7 @@ The download command always fetches the model, even when `EMBEDDING_ALLOW_DOWNLO
 Every start runs three steps, in this order:
 
 1. `python -m alembic upgrade head`: applies any new migrations.
-2. `python -m app.recovery`: a restart stops any resume being read and any matching run in progress. This command marks them failed, with a message telling the candidate what to do. It must run **only while no API process is running**, because while the API runs those states mean work in progress. Running it before the API starts guarantees that.
+2. `python -m app.recovery`: a restart stops any resume being read and any matching run in progress. This command marks them failed, with a message telling the candidate what to do. It must only run while no API process is running, because while the API runs those states mean work in progress. Running it before the API starts guarantees that.
 3. `uvicorn`, listening on `127.0.0.1` only, behind the proxy.
 
 An example systemd unit, `/etc/systemd/system/skillbridge-api.service`:
@@ -139,14 +131,15 @@ sudo systemctl enable --now skillbridge-api
 journalctl -u skillbridge-api -f      # logs
 ```
 
-- **Workers:** choose the count from memory (section 2). Every worker loads the model separately.
-- **Background work:** resume reading runs as a background task inside the worker that received the upload. Matching runs inside the request.
-- **Slow first match:** the first match on each worker loads PyTorch and the model, which took about 40 seconds on the development machine. Later runs take a few seconds. Make one matching run after each deploy, or set the proxy timeout above (section 7) to allow for it.
-- **Logs** go to the journal: timestamp, level, module, message. They never include resume text.
+Choose the number of workers from memory (section 2), since each one loads the model separately. Resume reading runs as a background task inside whichever worker received the upload, and matching runs inside the request itself.
+
+The first match on each worker is slow because it has to load PyTorch and the model; on the development machine that took about 40 seconds, and later runs take a few seconds. Either make one matching run after each deploy, or keep the proxy timeout in section 7 long enough to cover it.
+
+Logs go to the journal with a timestamp, level and module on each line. They never contain resume text.
 
 ## 7. Reverse proxy and frontend
 
-The proxy handles HTTPS and the protections the app doesn't have yet, and serves the frontend. Serve the frontend and the API from the **same domain**, with the API under `/api/`.
+The proxy handles HTTPS and the protections the app doesn't have yet, and serves the frontend. Serve the frontend and the API from the same domain, with the API under `/api/`.
 
 Build the frontend with the site's own address. It is public: never put secrets in it.
 
@@ -158,12 +151,12 @@ VITE_API_BASE_URL=https://<your domain> npm run build     # output: frontend/dis
 
 Copy `frontend/dist/` to the server, for example to `/var/www/skillbridge`.
 
-The proxy **must** do these four things:
+Four things are not optional:
 
-1. **HTTPS only:** redirect HTTP to HTTPS. Sign-in tokens and passwords must never travel unencrypted.
-2. **Limit the request body to about 6 MB.** The app checks the 5 MB limit only after the whole upload has been received.
-3. **Rate-limit** `POST /api/v1/auth/login`, `POST /api/v1/auth/register`, `POST /api/v1/resumes` and `POST /api/v1/matches`. Each sign-in attempt costs about 64 MB of memory for password hashing, and each match costs seconds of CPU.
-4. **Never serve** `RESUME_STORAGE_DIR` or the code folder.
+1. HTTPS only, with plain HTTP redirected. Sign-in tokens and passwords must never travel unencrypted.
+2. A request body limit of about 6 MB. The app only checks its 5 MB limit after the whole upload has arrived.
+3. Rate limits on `POST /api/v1/auth/login`, `POST /api/v1/auth/register`, `POST /api/v1/resumes` and `POST /api/v1/matches`. Each sign-in attempt uses about 64 MB of memory for password hashing, and each match takes seconds of CPU.
+4. `RESUME_STORAGE_DIR` and the code folder are never served.
 
 An example nginx server block. Adjust it, and test it with `nginx -t`:
 
@@ -231,7 +224,7 @@ Then, in a browser on `https://<your domain>`, go through the whole journey with
 
 ## 9. Backups
 
-Back up **the database and the resume folder together**, from the same point in time. Each resume row refers to a file in the folder, so restoring one without the other breaks them. For example, every night:
+Back up the database and the resume folder together, from the same point in time. Each resume row refers to a file in the folder, so restoring one without the other breaks them. For example, every night:
 
 ```sh
 pg_dump --format=custom skillbridge_db > /backups/skillbridge-$(date +%F).dump
@@ -261,8 +254,10 @@ A test fails if the two files disagree.
 
 ## 11. Known limits of this deployment
 
-- **One server.** Resumes live on its local disk, and every worker keeps its own model.
-- **Sessions:** no sign-out on the server side and no refresh tokens. A token stays valid until it expires (30 minutes).
-- **Resume reading** runs inside the API process.
-- **Orphaned files:** deleting a resume in the app removes its file too. There's no account-deletion endpoint yet, and removing a user or resume directly in the database leaves the files behind.
-- **Licence:** PyMuPDF (PDF reading) is AGPL-3.0. Running SkillBridge as a public web service obliges you to offer its users the source code.
+This setup is for one server: resumes live on its local disk and every worker holds its own copy of the model. Resume reading also happens inside the API process rather than in a separate worker.
+
+Sessions can't be ended on the server, and there are no refresh tokens, so a token stays valid until it expires after 30 minutes.
+
+Deleting a resume in the app removes its file as well. There's no way to delete an account yet, though, and removing a user or a resume directly in the database leaves the files behind.
+
+PDF reading uses PyMuPDF, which is AGPL-3.0. Running SkillBridge as a public web service means offering its source code to the people who use it.
