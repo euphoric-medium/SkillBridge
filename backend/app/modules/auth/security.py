@@ -10,12 +10,10 @@ import jwt
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError, VerifyMismatchError
 
-from app.core.config import get_settings
+from app.core.config import MIN_SECRET_KEY_LENGTH, get_settings
 
 # argon2-cffi's defaults follow the RFC 9106 recommended (Argon2id) profile.
 _hasher = PasswordHasher()
-
-MIN_SECRET_KEY_LENGTH = 32
 
 
 # ---------- Passwords ----------

@@ -30,6 +30,7 @@ class FailureCode:
     PASSWORD_PROTECTED = "password_protected"
     UNSUPPORTED_NO_TEXT = "unsupported_no_text"   # PRD FR-EXT-08
     PROCESSING_ERROR = "processing_error"         # unexpected bug; details only in logs
+    INTERRUPTED = "processing_interrupted"        # the server restarted mid-way (app.recovery)
 
 
 class ExtractionFailure(Exception):

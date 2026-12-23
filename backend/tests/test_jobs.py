@@ -239,6 +239,14 @@ def test_sample_jobs_hidden_in_production(client, auth, add_job, monkeypatch):
     assert client.get(f"/api/v1/jobs/{sample.id}", headers=auth).status_code == 404
 
 
+def test_sample_jobs_shown_in_a_staging_demo(client, auth, add_job, monkeypatch):
+    """A demo deployment runs as APP_ENV=staging: the labelled sample listings stay visible."""
+    sample = add_job(title="Sample Role", is_sample=True)
+    monkeypatch.setattr(service, "get_settings", lambda: SimpleNamespace(app_env="staging"))
+    assert titles(client.get("/api/v1/jobs", headers=auth)) == ["Sample Role"]
+    assert client.get(f"/api/v1/jobs/{sample.id}", headers=auth).json()["is_sample"] is True
+
+
 def test_sample_flag_is_shown(client, auth, add_job):
     job = add_job(is_sample=True)
     assert client.get(f"/api/v1/jobs/{job.id}", headers=auth).json()["is_sample"] is True
