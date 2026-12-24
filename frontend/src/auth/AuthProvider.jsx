@@ -15,7 +15,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 import { fetchCurrentUser, logIn, registerAccount } from "@/api/auth";
 import { ApiError, SERVER_MESSAGE, setUnauthorizedHandler } from "@/api/client";
-import { EXPIRY_MARGIN_MS, clearSession, isExpired, loadSession, saveSession } from "@/auth/tokenStorage";
+import { EXPIRY_MARGIN_MS, clearSession, isExpired, loadSession, readStoredSession, saveSession } from "@/auth/tokenStorage";
 
 export const END_REASON = { EXPIRED: "expired", SIGNED_OUT: "signedOut", REGISTERED: "registered" };
 
@@ -32,13 +32,22 @@ const AuthContext = createContext(null);
 const MAX_TIMER_MS = 2_147_483_647; // largest delay setTimeout accepts
 
 function initialState() {
-  const session = loadSession();
-  return { status: session ? "restoring" : "signedOut", session, user: null, endReason: null, error: null };
+  // Only reads: React may call this twice (StrictMode), and both calls must see the
+  // same stored data. Expired or malformed data is removed by an effect below.
+  const { session, expired } = readStoredSession(Date.now(), { clear: false });
+  // A token whose time ran out while the tab was closed or asleep still ended a session.
+  const endReason = expired ? END_REASON.EXPIRED : null;
+  return { status: session ? "restoring" : "signedOut", session, user: null, endReason, error: null };
 }
 
 export function AuthProvider({ children }) {
   const [state, setState] = useState(initialState);
   const [recheck, setRecheck] = useState(0);
+
+  // Remove an expired or malformed stored session (a valid one is kept).
+  useEffect(() => {
+    loadSession();
+  }, []);
 
   const endSession = useCallback((reason) => {
     clearSession();

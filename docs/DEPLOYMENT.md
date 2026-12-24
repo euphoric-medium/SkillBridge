@@ -6,11 +6,11 @@ It's worth reading the whole thing once before you start.
 
 ## 1. Choose the environment
 
-`APP_ENV` decides two things:
+`APP_ENV` decides two things. It has no default: if it isn't set, the app refuses to start rather than run as `development` and skip the checks.
 
 | `APP_ENV` | Startup safety checks | Sample job listings |
 |---|---|---|
-| `development`, `test` | only that `APP_ENV` and `LOG_LEVEL` are known values | shown; `seed` loads them |
+| `development`, `test` | the basic ones: known `APP_ENV` and `LOG_LEVEL`, an HMAC `JWT_ALGORITHM`, a token lifetime of 1 to 1440 minutes, a readable `DATABASE_URL` (and under `test`, one whose name ends in `_test`) | shown; `seed` loads them |
 | `staging` (this guide) | all of them (section 4) | shown; `seed` loads them |
 | `production` | all of them | hidden everywhere, matching included; `seed` refuses to run |
 
@@ -55,28 +55,31 @@ CREATE ROLE skillbridge LOGIN PASSWORD '<a long random password>';
 CREATE DATABASE skillbridge_db OWNER skillbridge;
 ```
 
-Never run the test suite against this database: the tests use whatever `DATABASE_URL` is set to.
+Don't install the test requirements on the server, and don't give this database a name ending in `_test`: deployments refuse one. The test suite never reads `DATABASE_URL`. It only uses `TEST_DATABASE_URL`, whose database name must end in `_test`, and it won't start when `APP_ENV` is `staging` or `production`.
 
 ## 4. Settings
 
-Settings are environment variables. Keep them in one file that only root can read, for example `/etc/skillbridge/backend.env` with permissions `600 root:root`. systemd reads it and passes the values to the app. Don't put a `.env` file in the code folder on the server, and never commit one.
+Settings are environment variables. Keep them in one file that only root can read, for example `/etc/skillbridge/backend.env` with permissions `600 root:root`. systemd reads it and passes the values to the app. There must be no `backend/.env` on the server: the app would read it alongside the real settings, so under `staging` and `production` it refuses to start when one exists.
 
 | Setting | Value for this deployment | Notes |
 |---|---|---|
-| `APP_ENV` | `staging` | See section 1. Unknown values stop the app. |
+| `APP_ENV` | `staging` | See section 1. Missing or unknown values stop the app. |
 | `SECRET_KEY` | 64+ random characters | Generate with `python3 -c "import secrets; print(secrets.token_urlsafe(64))"`. Under 32 characters stops the app. Changing it signs everyone out. |
-| `DATABASE_URL` | `postgresql+psycopg://skillbridge:<password>@localhost:5432/skillbridge_db` | URL-encode special characters in the password. Database on another machine: add `?sslmode=require`. Not set stops the app. |
+| `DATABASE_URL` | `postgresql+psycopg://skillbridge:<password>@localhost:5432/skillbridge_db` | URL-encode special characters in the password. Database on another machine: add `?sslmode=require`. Not set, or a name ending in `_test`, stops the app. |
 | `CORS_ORIGINS` | `https://<your domain>` | The site's own `https://` origin. `*`, `http://` or localhost stops the app. |
 | `EMBEDDING_ALLOW_DOWNLOAD` | `false` | `true` stops the app. Download the model in section 5. |
-| `RESUME_STORAGE_DIR` | `/var/lib/skillbridge/resumes` | Outside the code folder, and never served by the web server. |
+| `RESUME_STORAGE_DIR` | `/var/lib/skillbridge/resumes` | Never served by the web server. Not set, a relative path, a folder inside the repository, or one other users can read (anything but `chmod 700`) stops the app. |
 | `EMBEDDING_CACHE_DIR` | `/var/lib/skillbridge/models` | |
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`. |
-| `ACCESS_TOKEN_EXPIRE_MINUTES` | `30` | There is no refresh token, so users sign in again after this long. |
-| `RESUME_MAX_SIZE_MB` | `5` | Keep the proxy's body limit (section 7) slightly above this. |
+| `JWT_ALGORITHM` | `HS256` | `HS384` and `HS512` are also accepted; anything else stops the app. |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | `30` | There is no refresh token, so users sign in again after this long. Outside 1 to 1440 stops the app. |
+| `RESUME_MAX_SIZE_MB` | `5` | The app refuses any request body over this plus 1 MB as it arrives. Keep the proxy's limit (section 7) the same. |
 
 `backend/.env.example` lists every setting with comments.
 
 When a check fails, the app refuses to start and lists every problem. The message never contains `SECRET_KEY` or the database password.
+
+Under `staging` and `production` the app also connects to the database at startup and refuses to start unless every migration has been applied, and it turns off the interactive API docs (`/docs`, `/redoc`, `/openapi.json`).
 
 ## 5. Before the first start
 
@@ -94,7 +97,7 @@ The download command always fetches the model, even when `EMBEDDING_ALLOW_DOWNLO
 
 Every start runs three steps, in this order:
 
-1. `python -m alembic upgrade head`: applies any new migrations.
+1. `python -m alembic upgrade head`: applies any new migrations. If this is skipped or fails, the API itself won't start (section 4).
 2. `python -m app.recovery`: a restart stops any resume being read and any matching run in progress. This command marks them failed, with a message telling the candidate what to do. It must only run while no API process is running, because while the API runs those states mean work in progress. Running it before the API starts guarantees that.
 3. `uvicorn`, listening on `127.0.0.1` only, behind the proxy.
 
@@ -154,7 +157,7 @@ Copy `frontend/dist/` to the server, for example to `/var/www/skillbridge`.
 Four things are not optional:
 
 1. HTTPS only, with plain HTTP redirected. Sign-in tokens and passwords must never travel unencrypted.
-2. A request body limit of about 6 MB. The app only checks its 5 MB limit after the whole upload has arrived.
+2. A request body limit of about 6 MB. The app has the same limit and stops a larger body as it arrives, but the proxy should refuse it before it ever reaches the app.
 3. Rate limits on `POST /api/v1/auth/login`, `POST /api/v1/auth/register`, `POST /api/v1/resumes` and `POST /api/v1/matches`. Each sign-in attempt uses about 64 MB of memory for password hashing, and each match takes seconds of CPU.
 4. `RESUME_STORAGE_DIR` and the code folder are never served.
 
@@ -163,6 +166,7 @@ An example nginx server block. Adjust it, and test it with `nginx -t`:
 ```nginx
 limit_req_zone $binary_remote_addr zone=sb_auth:10m  rate=10r/m;
 limit_req_zone $binary_remote_addr zone=sb_heavy:10m rate=6r/m;
+limit_req_status 429;   # "too many requests", not nginx's default 503
 
 server {
     listen 443 ssl;
@@ -203,7 +207,9 @@ server {
 server { listen 80; server_name <your domain>; return 301 https://$host$request_uri; }
 ```
 
-The API docs at `/docs` and `/openapi.json` are not under `/api/`, so this configuration doesn't expose them.
+The API docs at `/docs` and `/openapi.json` are not under `/api/`, so this configuration doesn't expose them, and the app turns them off when deployed anyway.
+
+The app has no rate limiting of its own. It runs several workers that don't share memory, so any limit it kept would only count per worker. The limits above are the only ones.
 
 ## 8. Checking it works
 
@@ -213,6 +219,14 @@ On the server:
 curl -s http://127.0.0.1:8000/health      # {"status":"ok"}: the process is running
 curl -s http://127.0.0.1:8000/health/db   # {"status":"ok","database":"connected"}; 503 if not
 ```
+
+From any other machine, check what the proxy actually does. Section 7 describes the configuration, but this tries each part against the live site:
+
+```sh
+python backend/tools/check_deployment.py https://<your domain>
+```
+
+It checks the certificate, that plain HTTP redirects to HTTPS, the HSTS and `nosniff` headers, that the API answers under `/api/`, that a 7 MB upload is refused, that repeated sign-in attempts are rate limited, and that the API docs, `.env` files, the code and the resume folder aren't served. It needs only Python, creates nothing, and exits with 1 if anything fails. The rate-limit check makes about 25 failed sign-ins, so signing in from that address may be blocked for a minute afterwards; add `--skip-rate-limit` to leave it out.
 
 Then, in a browser on `https://<your domain>`, go through the whole journey with a made-up candidate:
 

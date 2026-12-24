@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { StrictMode } from "react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
@@ -124,12 +125,69 @@ describe("after a reload", () => {
     expect(sessionStorage.getItem(KEY)).toBeNull();
   });
 
-  it("does not use an expired token at all", async () => {
+  it("does not use an expired token at all, but says the session ended", async () => {
     const fetchMock = fakeBackend({});
     saveSession({ accessToken: "old", expiresAt: Date.now() - 1 });
     renderApp("/");
     expect(await signInHeading()).toBeTruthy();
     expect(fetchMock).not.toHaveBeenCalled();
+    expect(screen.getByText("Your session has ended. Sign in again to continue.")).toBeTruthy();
+    expect(sessionStorage.getItem(KEY)).toBeNull();
+  });
+
+  it("says the session ended under StrictMode too, where the initial state is computed twice", async () => {
+    fakeBackend({});
+    saveSession({ accessToken: "old", expiresAt: Date.now() - 1 });
+    render(
+      <StrictMode>
+        <MemoryRouter initialEntries={["/jobs"]}>
+          <AuthProvider>
+            <AppRoutes />
+          </AuthProvider>
+        </MemoryRouter>
+      </StrictMode>,
+    );
+    expect(await screen.findByText("Your session has ended. Sign in again to continue.")).toBeTruthy();
+    expect(sessionStorage.getItem(KEY)).toBeNull();
+  });
+
+  it("says the session ended when a rejected token is found on the sign-in page itself", async () => {
+    fakeBackend({ "GET /users/me": () => json(401, { detail: "Could not validate credentials." }) });
+    saveSession({ accessToken: "revoked", expiresAt: Date.now() + 60_000 });
+    renderApp("/sign-in");
+    expect(await screen.findByText("Your session has ended. Sign in again to continue.")).toBeTruthy();
+    expect(sessionStorage.getItem(KEY)).toBeNull();
+  });
+
+  it("keeps the notice for a token that expired on the register page until sign-in", async () => {
+    fakeBackend({});
+    saveSession({ accessToken: "old", expiresAt: Date.now() - 1 });
+    renderApp("/register");
+    await screen.findByRole("heading", { level: 2, name: "Create your account" });
+    expect(screen.queryByText(/Your session has ended/)).toBeNull(); // the register page stays as it is
+    fireEvent.click(screen.getByRole("link", { name: "Sign in" }));
+    expect(await screen.findByText("Your session has ended. Sign in again to continue.")).toBeTruthy();
+  });
+
+  it("shows no notice when nothing was stored, or only unreadable data", async () => {
+    fakeBackend({});
+    sessionStorage.setItem(KEY, "not json");
+    renderApp("/sign-in");
+    expect(await signInHeading()).toBeTruthy();
+    expect(screen.queryByRole("status")).toBeNull();
+    expect(screen.queryByText(/Your session has ended/)).toBeNull();
+  });
+
+  it("clears the notice once the person signs in again", async () => {
+    fakeBackend({ "POST /auth/login": okLogin(), "GET /users/me": okMe });
+    saveSession({ accessToken: "old", expiresAt: Date.now() - 1 });
+    const { unmount } = renderApp("/sign-in");
+    await signInThroughForm();
+    expect(await home()).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(await screen.findByText("You've signed out.")).toBeTruthy();
+    expect(screen.queryByText(/Your session has ended/)).toBeNull();
+    unmount();
   });
 
   it("offers a retry when the session can't be checked", async () => {

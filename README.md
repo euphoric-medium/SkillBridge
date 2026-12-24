@@ -58,12 +58,22 @@ It runs on http://localhost:5173, which is the origin the backend allows by defa
 
 ## Tests
 
+The backend tests need a PostgreSQL database of their own, separate from the one the app uses. Its name has to end in `_test`. As a PostgreSQL superuser:
+
+```sql
+CREATE ROLE skillbridge_test LOGIN PASSWORD '<another password>';
+CREATE DATABASE skillbridge_test OWNER skillbridge_test;
+REVOKE CONNECT ON DATABASE skillbridge_test FROM PUBLIC;
+```
+
+Then add `TEST_DATABASE_URL` to `backend/.env` (see `.env.example`). A separate role means the tests' credentials can't open your development database even by mistake.
+
 ```sh
-cd backend && .venv/bin/python -m pytest       # uses the database in .env
+cd backend && .venv/bin/python -m pytest
 cd frontend && npm test
 ```
 
-The backend tests run against your real PostgreSQL database. Each test runs inside a transaction that's rolled back afterwards, so nothing is left behind. Even so, don't point them at a database you care about.
+pytest brings the test database up to the latest migration itself, and every test is rolled back, so it stays empty between runs. It never reads `DATABASE_URL`. It won't start at all if `APP_ENV` is `staging` or `production`, if the test database's name doesn't end in `_test`, or if it's the same database as `DATABASE_URL`. Without `TEST_DATABASE_URL`, the tests that need a database are skipped.
 
 To rerun the matching evaluation and write a report to `backend/evaluation/reports/`:
 

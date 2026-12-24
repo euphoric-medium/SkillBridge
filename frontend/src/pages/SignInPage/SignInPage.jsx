@@ -21,9 +21,11 @@ const NOTICES = {
 
 export default function SignInPage() {
   useDocumentTitle("Sign in");
-  const { signIn } = useAuth();
+  const { signIn, endReason } = useAuth();
   const location = useLocation();
-  const notice = NOTICES[location.state?.reason];
+  // The redirect's reason first; otherwise a session that ended on this page itself
+  // (a stored token found here and rejected, or already expired).
+  const notice = NOTICES[location.state?.reason ?? endReason];
 
   const [values, setValues] = useState({ email: location.state?.email ?? "", password: "" });
   const [errors, setErrors] = useState({});

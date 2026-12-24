@@ -9,6 +9,7 @@ from sqlalchemy import select, update
 
 from app import main as app_main
 from app import recovery
+from app.core import config
 from app.core.config import (
     BACKEND_DIR,
     ConfigurationError,
@@ -26,6 +27,21 @@ from tests.test_matching import catalogue, confirm, fake_model, start, storage_d
 # Look like real secrets so a leak would be visible; they are fixed test values.
 SECRET = "test-secret-key-that-is-long-enough-0123456789"
 DB_PASSWORD = "not-a-real-password-42"
+# Outside the repository, like /var/lib/skillbridge/resumes. Never created.
+STORAGE_DIR = str(Path(BACKEND_DIR.anchor) / "srv" / "skillbridge-resumes")
+
+
+@pytest.fixture(autouse=True)
+def no_env_file(monkeypatch, tmp_path):
+    """The real backend/.env must not make every deployment check fail here."""
+    monkeypatch.setattr(config, "ENV_FILE", tmp_path / ".env")
+    return tmp_path / ".env"
+
+
+@pytest.fixture(autouse=True)
+def schema_is_current(monkeypatch):
+    """create_app checks migrations when deployed; these settings name no real database."""
+    monkeypatch.setattr(app_main, "check_database_schema", lambda: None)
 
 
 def deployed(**overrides) -> Settings:
@@ -36,6 +52,7 @@ def deployed(**overrides) -> Settings:
         "database_url": f"postgresql+psycopg://app:{DB_PASSWORD}@db.internal:5432/skillbridge",
         "cors_origins": "https://skillbridge.example",
         "embedding_allow_download": False,
+        "resume_storage_dir": STORAGE_DIR,
         **overrides,
     }
     return Settings(_env_file=None, **values)
@@ -73,11 +90,20 @@ def test_unsafe_deployment_settings_are_refused(overrides, expected):
         check_settings(deployed(**overrides))
 
 
-@pytest.mark.parametrize("app_env", ["prod", "Production", ""])
+@pytest.mark.parametrize("app_env", ["prod", "Production"])
 def test_unknown_app_env_is_refused_even_outside_deployments(app_env):
     """A typo must not silently run as a non-production app (and show sample jobs)."""
     with pytest.raises(ConfigurationError, match="APP_ENV must be one of"):
         check_settings(Settings(_env_file=None, app_env=app_env))
+
+
+def test_a_missing_app_env_is_refused_not_treated_as_development(monkeypatch):
+    monkeypatch.delenv("APP_ENV", raising=False)
+    assert Settings(_env_file=None).app_env == ""
+    with pytest.raises(ConfigurationError, match="APP_ENV is not set"):
+        check_settings(Settings(_env_file=None))
+    with pytest.raises(ConfigurationError, match="APP_ENV is not set"):
+        check_settings(Settings(_env_file=None, app_env=""))
 
 
 def test_unknown_log_level_is_refused():

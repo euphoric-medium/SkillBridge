@@ -5,14 +5,21 @@ os.environ directly. Nothing secret has a default value.
 """
 
 import logging
+import os
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy.engine import make_url
+from sqlalchemy.exc import ArgumentError
 
 # backend/ folder, so .env is found no matter where the app is started from.
 BACKEND_DIR = Path(__file__).resolve().parents[2]
+# The repository (backend/, frontend/, docs/). Resumes must be stored outside it.
+REPO_DIR = BACKEND_DIR.parent
+# Read in development and tests only. A deployment refuses to start if it exists.
+ENV_FILE = BACKEND_DIR / ".env"
 
 # APP_ENV values. "staging" and "production" are deployments: the app refuses to
 # start there unless the settings are safe (see check_settings). Only "production"
@@ -21,19 +28,25 @@ APP_ENVIRONMENTS = ("development", "test", "staging", "production")
 DEPLOYED_ENVIRONMENTS = ("staging", "production")
 
 MIN_SECRET_KEY_LENGTH = 32
+JWT_ALGORITHMS = ("HS256", "HS384", "HS512")
+MAX_TOKEN_MINUTES = 24 * 60
+# Test databases are recognised by name: tests use only these, deployments never.
+TEST_DATABASE_SUFFIX = "_test"
 LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 _LOCAL_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0", "::1"}
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=BACKEND_DIR / ".env",
+        env_file=ENV_FILE,
         env_file_encoding="utf-8",
         extra="ignore",
     )
 
     app_name: str = "SkillBridge API"
-    app_env: str = "development"  # one of APP_ENVIRONMENTS
+    # One of APP_ENVIRONMENTS. No default: a missing APP_ENV must never mean
+    # "development", which skips every deployment check.
+    app_env: str = ""
     log_level: str = "INFO"       # one of LOG_LEVELS
 
     # Comma-separated string, e.g. "http://localhost:5173,http://127.0.0.1:5173"
@@ -41,6 +54,8 @@ class Settings(BaseSettings):
 
     # Empty means "no database configured yet".
     database_url: str = ""
+    # Used only by the test suite (tests/conftest.py), never by the app.
+    test_database_url: str = ""
 
     # --- Authentication (JWT) ---
     # Signs the access tokens. Must be long and random, and kept only in .env.
@@ -97,20 +112,69 @@ class ConfigurationError(Exception):
     """The settings are unsafe or invalid. The message never contains a secret value."""
 
 
+def database_name(url: str) -> str | None:
+    """The database name in a connection URL, or None if the URL can't be read."""
+    try:
+        return make_url(url).database
+    except ArgumentError:
+        return None
+
+
+def is_test_database(url: str) -> bool:
+    name = database_name(url)
+    return bool(name) and name.endswith(TEST_DATABASE_SUFFIX)
+
+
+def _is_inside(path: Path, folder: Path) -> bool:
+    return path == folder or folder in path.parents
+
+
+def _storage_problems(settings: Settings) -> list[str]:
+    if not settings.resume_storage_dir:
+        return ["RESUME_STORAGE_DIR is not set: give an absolute path outside the code folder."]
+    folder = Path(settings.resume_storage_dir)
+    if not folder.is_absolute():
+        return ["RESUME_STORAGE_DIR must be an absolute path."]
+    folder = folder.resolve()
+    if _is_inside(folder, REPO_DIR.resolve()):
+        return ["RESUME_STORAGE_DIR is inside the code folder: resumes must be stored outside it."]
+    # On Linux the folder must be private to the app's user (chmod 700).
+    if os.name == "posix" and folder.is_dir() and folder.stat().st_mode & 0o077:
+        return ["RESUME_STORAGE_DIR can be read by other users: run chmod 700 on it."]
+    return []
+
+
 def settings_problems(settings: Settings) -> list[str]:
     """Everything wrong with these settings, as messages safe to log (no secret values)."""
     problems: list[str] = []
-    if settings.app_env not in APP_ENVIRONMENTS:
+    if not settings.app_env:
+        problems.append(f"APP_ENV is not set: set it to one of {', '.join(APP_ENVIRONMENTS)}.")
+    elif settings.app_env not in APP_ENVIRONMENTS:
         problems.append(f"APP_ENV must be one of {', '.join(APP_ENVIRONMENTS)} (got {settings.app_env!r}).")
     if settings.log_level.upper() not in LOG_LEVELS:
         problems.append(f"LOG_LEVEL must be one of {', '.join(LOG_LEVELS)} (got {settings.log_level!r}).")
+    if settings.jwt_algorithm not in JWT_ALGORITHMS:
+        problems.append(f"JWT_ALGORITHM must be one of {', '.join(JWT_ALGORITHMS)} (got {settings.jwt_algorithm!r}).")
+    if not 1 <= settings.access_token_expire_minutes <= MAX_TOKEN_MINUTES:
+        problems.append(f"ACCESS_TOKEN_EXPIRE_MINUTES must be between 1 and {MAX_TOKEN_MINUTES}.")
+    if settings.database_url and database_name(settings.database_url) is None:
+        problems.append("DATABASE_URL is not a valid database URL.")
+    if settings.app_env == "test" and settings.database_url and not is_test_database(settings.database_url):
+        problems.append(f"APP_ENV=test needs a database whose name ends in {TEST_DATABASE_SUFFIX!r}.")
     if not settings.is_deployed:
         return problems
+
+    if ENV_FILE.exists():
+        problems.append(f"{ENV_FILE.name} exists in the backend folder: deployments take settings "
+                        "from the environment only. Remove the file.")
 
     if len(settings.secret_key) < MIN_SECRET_KEY_LENGTH:
         problems.append(f"SECRET_KEY is missing or shorter than {MIN_SECRET_KEY_LENGTH} characters.")
     if not settings.database_url:
         problems.append("DATABASE_URL is not set.")
+    elif is_test_database(settings.database_url):
+        problems.append(f"DATABASE_URL points at a test database (name ends in {TEST_DATABASE_SUFFIX!r}).")
+    problems.extend(_storage_problems(settings))
     origins = settings.cors_origin_list
     if not origins:
         problems.append("CORS_ORIGINS is empty: list the frontend's https:// origin.")

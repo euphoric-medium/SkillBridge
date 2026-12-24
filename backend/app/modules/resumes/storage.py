@@ -18,7 +18,8 @@ _STORAGE_KEY_PATTERN = re.compile(r"^[0-9a-f]{32}\.(pdf|docx)$")
 
 def storage_root() -> Path:
     root = get_settings().resume_storage_path
-    root.mkdir(parents=True, exist_ok=True)
+    # Private to the app user (on Linux) when the app creates it; never shared.
+    root.mkdir(mode=0o700, parents=True, exist_ok=True)
     return root
 
 

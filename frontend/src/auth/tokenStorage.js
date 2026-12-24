@@ -34,23 +34,30 @@ export function isExpired(expiresAt, now = Date.now()) {
   return now >= expiresAt - EXPIRY_MARGIN_MS;
 }
 
-/** The stored session, or null when missing, malformed or expired (which also clears it). */
-export function loadSession(now = Date.now()) {
+/**
+ * The stored session, or null when missing, malformed or expired (which also clears it,
+ * unless `clear` is false). `expired` is true when a well-formed session was found but
+ * its time was up, so the app can still tell the person their session ended.
+ */
+export function readStoredSession(now = Date.now(), { clear = true } = {}) {
   let session;
   try {
     session = JSON.parse(sessionStorage.getItem(KEY) ?? "null");
   } catch {
     session = null;
   }
-  const valid =
+  const wellFormed =
     session &&
     typeof session.accessToken === "string" &&
     session.accessToken.length > 0 &&
-    Number.isFinite(session.expiresAt) &&
-    !isExpired(session.expiresAt, now);
-  if (!valid) {
-    clearSession(); // drops malformed or expired data; harmless when nothing is stored
-    return null;
+    Number.isFinite(session.expiresAt);
+  if (!wellFormed || isExpired(session.expiresAt, now)) {
+    if (clear) clearSession(); // drops malformed or expired data; harmless when nothing is stored
+    return { session: null, expired: Boolean(wellFormed) };
   }
-  return { accessToken: session.accessToken, expiresAt: session.expiresAt };
+  return { session: { accessToken: session.accessToken, expiresAt: session.expiresAt }, expired: false };
+}
+
+export function loadSession(now = Date.now()) {
+  return readStoredSession(now).session;
 }
