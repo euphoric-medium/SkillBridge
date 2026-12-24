@@ -153,7 +153,8 @@ def test_parsed_requires_authentication(client, make_user):
 def test_deleting_resume_deletes_its_profile_revision(client, db, make_user):
     headers = make_user("delete.parse@example.com")
     resume_id = upload(client, headers, "ravi.pdf", files.text_pdf())["id"]
-    assert db.execute(text("SELECT count(*) FROM profile_revisions")).scalar() == 1
+    count = text("SELECT count(*) FROM profile_revisions WHERE resume_id = :id")
+    assert db.execute(count, {"id": resume_id}).scalar() == 1
 
     assert client.delete(f"{RESUMES}/{resume_id}", headers=headers).status_code == 204
-    assert db.execute(text("SELECT count(*) FROM profile_revisions")).scalar() == 0
+    assert db.execute(count, {"id": resume_id}).scalar() == 0

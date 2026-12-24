@@ -10,6 +10,7 @@ from contextlib import contextmanager
 
 import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm import Session
 
@@ -33,6 +34,9 @@ def db():
         expire_on_commit=False,
     )
     app.dependency_overrides[get_db] = lambda: session
+    # The tests share the development database, which may already hold real
+    # resumes. Tests that look at whole tables leave these out.
+    session.info["existing_resume_ids"] = set(session.execute(text("SELECT id FROM resumes")).scalars())
 
     # Background resume processing normally opens its own session; in tests it
     # must use this one, or it couldn't see the not-yet-committed test data.

@@ -65,7 +65,10 @@ def upload(client, headers, name, data, content_type="application/octet-stream")
 
 
 def resume_rows(db):
-    return db.execute(text("SELECT * FROM resumes")).mappings().all()
+    """The resumes this test created (rows already in the database are left out)."""
+    existing = db.info.get("existing_resume_ids", set())
+    return [row for row in db.execute(text("SELECT * FROM resumes ORDER BY created_at")).mappings().all()
+            if row["id"] not in existing]
 
 
 # ---------- Upload ----------

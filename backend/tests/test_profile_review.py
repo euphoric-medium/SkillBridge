@@ -123,7 +123,8 @@ def test_saving_without_changes_creates_no_revision(client, owner, resume_id):
 def test_editing_creates_new_revision_and_keeps_the_original(client, db, owner, resume_id, storage_dir):
     before = db.execute(text("SELECT sha256, storage_key, extracted_text FROM resumes WHERE id=:id"),
                         {"id": resume_id}).mappings().one()
-    original_rev1 = db.execute(text("SELECT data FROM profile_revisions WHERE revision_number=1")).scalar()
+    first_revision_data = text("SELECT data FROM profile_revisions WHERE resume_id=:id AND revision_number=1")
+    original_rev1 = db.execute(first_revision_data, {"id": resume_id}).scalar()
     out = get_profile(client, owner, resume_id)
     payload = as_update(out)
     payload["education"][0]["score"] = "CGPA: 8.7/10"  # the candidate corrects their CGPA
@@ -142,7 +143,7 @@ def test_editing_creates_new_revision_and_keeps_the_original(client, db, owner, 
     # Revision 1 (the original extraction) is unchanged and still readable.
     rev1 = client.get(url(resume_id, "/revisions/1"), headers=owner).json()
     assert rev1["profile"]["education"][0]["score"] == "CGPA: 8.6/10" and rev1["is_latest"] is False
-    assert db.execute(text("SELECT data FROM profile_revisions WHERE revision_number=1")).scalar() == original_rev1
+    assert db.execute(first_revision_data, {"id": resume_id}).scalar() == original_rev1
     # The original file and extracted text are untouched.
     after = db.execute(text("SELECT sha256, storage_key, extracted_text FROM resumes WHERE id=:id"),
                        {"id": resume_id}).mappings().one()
@@ -406,4 +407,4 @@ def test_deleting_the_resume_deletes_its_revisions(client, db, owner, resume_id)
     payload["summary"] = "x"
     save(client, owner, resume_id, payload)
     assert client.delete(f"{RESUMES}/{resume_id}", headers=owner).status_code == 204
-    assert db.execute(text("SELECT count(*) FROM profile_revisions")).scalar() == 0
+    assert db.execute(text("SELECT count(*) FROM profile_revisions WHERE resume_id=:id"), {"id": resume_id}).scalar() == 0
