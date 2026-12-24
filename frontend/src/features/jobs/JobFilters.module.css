@@ -1,0 +1,129 @@
+/* The filter bar (design doc 10.7): search first, then the filters on a quiet sunken band. */
+.filters {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.searchRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-3);
+}
+
+.search {
+  flex: 1 1 18rem;
+}
+
+/* Lines the button up with the input, below the field's label. */
+.submit {
+  margin-top: calc(var(--font-size-300) * var(--line-height-snug) + var(--space-2));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-sunken);
+}
+
+.select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.control {
+  min-height: var(--tap-target);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-400);
+}
+
+.control:hover {
+  border-color: var(--color-text-muted);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  font-size: var(--font-size-300);
+}
+
+.check input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.clear {
+  justify-self: start;
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  /* The checkbox sits level with the inputs, not with their labels. */
+  .check {
+    margin-top: calc(var(--font-size-300) * var(--line-height-snug) + var(--space-2));
+  }
+}
+
+/* Phones: the Filters toggle; from 768 px the filters are always shown and the toggle is not. */
+.toggle {
+  justify-self: start;
+}
+
+@media (max-width: 767px) {
+  .searchRow {
+    flex-wrap: nowrap;
+  }
+
+  .search {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .submit {
+    flex: none;
+    padding-inline: var(--space-4);
+  }
+
+  .folded {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .toggle {
+    display: none;
+  }
+}

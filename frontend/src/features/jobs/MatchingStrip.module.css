@@ -1,0 +1,47 @@
+/* A ruled note above the catalogue, not a card: one line of status, one of explanation. */
+.strip {
+  padding: var(--space-3) 0 var(--space-4);
+  border-top: var(--border-width) solid var(--color-text);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+}
+
+.readyIcon {
+  color: var(--color-success-text);
+}
+
+.text {
+  max-width: var(--prose-max);
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.text a {
+  font-weight: var(--font-weight-medium);
+}
+
+.file {
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.retry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}

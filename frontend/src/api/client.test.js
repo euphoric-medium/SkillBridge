@@ -67,6 +67,14 @@ describe("request", () => {
     await expect(request("/x")).rejects.toMatchObject({ status: 502, message: SERVER_MESSAGE });
   });
 
+  it("reports a request cancelled while its body arrives as a cancellation, not as an empty success", async () => {
+    const aborted = Object.assign(new Error("The operation was aborted."), { name: "AbortError" });
+    const response = new Response("{}", { status: 200, headers: { "content-type": "application/json" } });
+    response.json = () => Promise.reject(aborted);
+    vi.stubGlobal("fetch", vi.fn(async () => response));
+    await expect(request("/jobs")).rejects.toMatchObject({ name: "AbortError" });
+  });
+
   it("reports an unreachable backend as a network error", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
     await expect(request("/x")).rejects.toMatchObject({ status: 0, kind: "network", message: NETWORK_MESSAGE });

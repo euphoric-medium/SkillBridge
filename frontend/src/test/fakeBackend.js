@@ -14,14 +14,15 @@ export function json(status, body) {
 
 /**
  * Replaces fetch with a fake FastAPI. `routes` maps "METHOD /path" (without
- * /api/v1) to a function (init) => Response | Promise<Response>.
+ * /api/v1) to a function (init, url) => Response | Promise<Response>; `url` is a
+ * URL, for handlers that read the query string.
  */
 export function fakeBackend(routes) {
   const fetchMock = vi.fn(async (url, init = {}) => {
     const { pathname } = new URL(url);
     const key = `${init.method ?? "GET"} ${pathname.replace(/^\/api\/v1/, "")}`;
     const handler = routes[key];
-    return handler ? handler(init) : json(404, { detail: "Not Found" });
+    return handler ? handler(init, new URL(url)) : json(404, { detail: "Not Found" });
   });
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;

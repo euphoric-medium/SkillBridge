@@ -83,7 +83,9 @@ async function readBody(response) {
   if (!type.includes("application/json")) return null;
   try {
     return await response.json();
-  } catch {
+  } catch (error) {
+    // Cancelled while the body was arriving: that is a cancellation, not an empty answer.
+    if (error?.name === "AbortError") throw error;
     return null;
   }
 }

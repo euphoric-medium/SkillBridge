@@ -61,3 +61,48 @@
     padding: var(--space-4) var(--space-8);
   }
 }
+
+/* Main sections. On phones they take their own row under the wordmark. */
+.nav {
+  order: 3;
+  display: flex;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.navLink:hover {
+  color: var(--color-text);
+}
+
+/* The current section: ink text and an ink underline, so it isn't shown by colour alone. */
+.navLink[aria-current="page"] {
+  border-bottom-color: var(--color-text);
+  color: var(--color-text);
+}
+
+@media (max-width: 767px) {
+  .inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .nav {
+    order: 0;
+    width: auto;
+    margin-right: auto;
+    margin-left: var(--space-8);
+  }
+}
