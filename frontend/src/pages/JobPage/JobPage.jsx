@@ -190,8 +190,11 @@ export default function JobPage() {
   useDocumentTitle(status === "ready" ? `${job.title} · ${job.company_name}` : status === "notFound" ? "Job not found" : "Job");
 
   // Back to the same search, filters and page (kept in the list's URL); only our own "?…" strings are trusted.
+  // Opened from the matches: go back there instead (only our own "/matches…" paths are trusted).
   const from = location.state?.from;
-  const back = typeof from === "string" && from.startsWith("?") ? `/jobs${from}` : "/jobs";
+  const fromMatches = location.state?.fromMatches;
+  const toMatches = typeof fromMatches === "string" && fromMatches.startsWith("/matches") ? fromMatches : null;
+  const back = toMatches ?? (typeof from === "string" && from.startsWith("?") ? `/jobs${from}` : "/jobs");
 
   return (
     <>
@@ -199,7 +202,7 @@ export default function JobPage() {
       <main className={styles.main}>
         <Link to={back} className={styles.back}>
           <ArrowLeft size={16} aria-hidden="true" />
-          Back to jobs
+          {toMatches ? "Back to your matches" : "Back to jobs"}
         </Link>
 
         {status === "loading" && (

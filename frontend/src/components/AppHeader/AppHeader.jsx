@@ -18,6 +18,9 @@ export function AppHeader() {
           <NavLink to="/" end className={styles.navLink}>
             Dashboard
           </NavLink>
+          <NavLink to="/matches" className={styles.navLink}>
+            Matches
+          </NavLink>
           <NavLink to="/jobs" className={styles.navLink}>
             Jobs
           </NavLink>

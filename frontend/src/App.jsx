@@ -5,6 +5,7 @@ import { ProtectedRoute, PublicOnlyRoute } from "@/auth/routes";
 import HomePage from "@/pages/HomePage/HomePage";
 import JobPage from "@/pages/JobPage/JobPage";
 import JobsPage from "@/pages/JobsPage/JobsPage";
+import MatchesPage from "@/pages/MatchesPage/MatchesPage";
 import NotFoundPage from "@/pages/NotFoundPage/NotFoundPage";
 import ProfilePage from "@/pages/ProfilePage/ProfilePage";
 import RegisterPage from "@/pages/RegisterPage/RegisterPage";
@@ -24,6 +25,8 @@ export function AppRoutes() {
         <Route path="/resumes/:resumeId/profile" element={<ProfilePage />} />
         <Route path="/jobs" element={<JobsPage />} />
         <Route path="/jobs/:jobId" element={<JobPage />} />
+        <Route path="/matches" element={<MatchesPage />} />
+        <Route path="/matches/:runId" element={<MatchesPage />} />
       </Route>
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

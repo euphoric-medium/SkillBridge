@@ -1,0 +1,349 @@
+/* Ranked results: ruled rows (S3), the score on the right like a figure in a ledger. */
+.row {
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+}
+
+.rank {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-300);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-snug);
+}
+
+.main {
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.meta {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+.company {
+  color: var(--color-text);
+}
+
+.tags:empty {
+  display: none;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.sample,
+.closed {
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+  line-height: 1.6;
+}
+
+.closed {
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.skillLine {
+  margin-top: var(--space-3);
+}
+
+.skillCount {
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.skillList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-1);
+  font-size: var(--font-size-300);
+  list-style: none;
+}
+
+.skillList li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.has svg {
+  color: var(--color-success-text);
+}
+
+/* Missing skills are muted text, never red (design doc 10.6). */
+.missing {
+  color: var(--color-text-muted);
+}
+
+.side {
+  grid-column: 2;
+}
+
+.score {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.scoreLine {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+/* 16 px in rows (design doc 9.6); a number to read, not a display. */
+.scoreNumber {
+  font-size: var(--font-size-400);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+}
+
+.scoreOf {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreLabel {
+  margin-left: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+.info {
+  display: inline-grid;
+  place-items: center;
+  align-self: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.info:hover {
+  background: var(--color-surface-sunken);
+  color: var(--color-text);
+}
+
+.help {
+  max-width: 22rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.components {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-200);
+  font-variant-numeric: tabular-nums;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-target);
+  margin: var(--space-2) 0 0 calc(2rem + var(--space-3));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------- Explanation ---------- */
+
+.explanation {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 var(--space-2) calc(2rem + var(--space-3));
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-border);
+}
+
+.statement {
+  max-width: var(--prose-max);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-body);
+}
+
+.parts {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--font-size-300);
+}
+
+.parts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+.parts dt {
+  min-width: 10rem;
+  color: var(--color-text-muted);
+}
+
+.parts dd {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-200);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A real table (design doc 10.6). It scrolls by itself on narrow screens, never the page. */
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 32rem;
+  border-collapse: collapse;
+  font-size: var(--font-size-300);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  border-bottom-color: var(--color-text);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+  font-weight: var(--font-weight-medium);
+}
+
+.table tbody th {
+  font-weight: var(--font-weight-medium);
+}
+
+.rowSkill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.missingRow th,
+.missingRow td {
+  color: var(--color-text-muted);
+}
+
+.notInProfile {
+  color: var(--color-text-muted);
+}
+
+.evidence {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.provenance {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.quote {
+  margin: 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.section,
+.entries {
+  color: var(--color-text-muted);
+}
+
+.uncounted {
+  max-width: var(--prose-max);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+@media (min-width: 768px) {
+  .head {
+    grid-template-columns: 2rem minmax(0, 1fr) 13rem;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .side {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    text-align: right;
+  }
+
+  .scoreLine {
+    justify-content: flex-end;
+  }
+
+  .help {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 479px) {
+  .toggle,
+  .explanation {
+    margin-left: 0;
+  }
+
+  .explanation {
+    padding-left: var(--space-3);
+  }
+}

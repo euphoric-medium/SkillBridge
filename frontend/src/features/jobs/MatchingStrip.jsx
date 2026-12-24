@@ -8,8 +8,8 @@ import styles from "./MatchingStrip.module.css";
 
 /**
  * Where the candidate stands for matching: matching uses a confirmed profile only.
- * The action itself (POST /matches) arrives with the results page; until then this
- * says which profile it will use, or what to do first.
+ * It says which profile matching will use and links to the matches page (where runs
+ * are started), or says what to do first.
  */
 function readiness(resumes) {
   // The list comes newest first.
@@ -22,8 +22,7 @@ function readiness(resumes) {
   return { kind: "upload" };
 }
 
-/** `onList`: shown above the catalogue (true) or under one job (false); only the wording differs. */
-export function MatchingStrip({ onList = false }) {
+export function MatchingStrip() {
   const { token } = useAuth();
   const [state, setState] = useState({ status: "loading", resumes: [] });
 
@@ -84,8 +83,9 @@ export function MatchingStrip({ onList = false }) {
       </h2>
       {kind === "ready" && (
         <p className={styles.text}>
-          Matching will use your confirmed profile from <span className={styles.file}>{resume.original_filename}</span>.
-          Ranked matches with the reasons behind them are coming soon{onList ? "; for now, browse every job below" : ""}.{" "}
+          Matching will use your confirmed profile from <span className={styles.file}>{resume.original_filename}</span>.{" "}
+          <Link to="/matches">Find my matches</Link> to see these jobs ranked for you, with the reasons behind each one.
+          {" · "}
           <Link to={`/resumes/${resume.id}/profile`}>Edit profile</Link>
         </p>
       )}

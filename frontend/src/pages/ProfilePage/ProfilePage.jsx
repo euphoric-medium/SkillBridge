@@ -77,7 +77,7 @@ function StateBanner({ confirmed, dirty }) {
     return (
       <Banner tone="success" className={styles.banner}>
         Profile confirmed. Matching will use this version. You can still edit it; any change you save will need
-        confirming again.
+        confirming again. <Link to="/matches">Find my matches</Link>
       </Banner>
     );
   }

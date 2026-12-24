@@ -94,7 +94,7 @@ export default function JobsPage() {
         </p>
 
         <div className={styles.strip}>
-          <MatchingStrip onList />
+          <MatchingStrip />
         </div>
 
         <div className={styles.filters}>
