@@ -1,8 +1,8 @@
-import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import { Link } from "react-router";
 
 import { Banner } from "@/components/Banner/Banner";
 import { Button } from "@/components/Button/Button";
+import { Pagination } from "@/components/Pagination/Pagination";
 import { categoryLabel, employmentLabel, experienceLabel, hasFilters, placeLabel, postedLabel } from "./jobDisplay";
 import styles from "./JobList.module.css";
 
@@ -42,25 +42,6 @@ function JobRow({ job, from }) {
         )}
       </div>
     </li>
-  );
-}
-
-/** Previous / Page n of m / Next. Hidden when everything fits on one page. */
-function Pagination({ page, pages, onPage }) {
-  if (pages <= 1) return null;
-  return (
-    <nav className={styles.pagination} aria-label="Pages of results">
-      <Button variant="secondary" icon={CaretLeft} disabled={page <= 1} onClick={() => onPage(page - 1)}>
-        Previous
-      </Button>
-      <p className={styles.pageNote} aria-live="polite">
-        Page {page} of {pages}
-      </p>
-      <Button variant="secondary" disabled={page >= pages} onClick={() => onPage(page + 1)} className={styles.next}>
-        Next
-        <CaretRight size={20} aria-hidden="true" />
-      </Button>
-    </nav>
   );
 }
 

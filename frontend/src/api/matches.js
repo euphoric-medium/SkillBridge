@@ -33,7 +33,11 @@ export function getMatchRun(token, runId, page = 1, signal) {
   return request(`/matches/${encodeURIComponent(runId)}?${params}`, { token, signal });
 }
 
-/** GET /matches: your runs, newest first (used here only to find the latest one). */
-export function listMatchRuns(token, signal) {
-  return request("/matches?page_size=20", { token, signal });
+export const HISTORY_PAGE_SIZE = 20;
+
+/** GET /matches: one page of your runs, newest first, without their results. */
+export function listMatchRuns(token, signal, page = 1) {
+  const params = new URLSearchParams({ page_size: String(HISTORY_PAGE_SIZE) });
+  if (page > 1) params.set("page", String(page));
+  return request(`/matches?${params}`, { token, signal });
 }

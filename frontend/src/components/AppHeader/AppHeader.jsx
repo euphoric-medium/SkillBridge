@@ -24,6 +24,9 @@ export function AppHeader() {
           <NavLink to="/jobs" className={styles.navLink}>
             Jobs
           </NavLink>
+          <NavLink to="/history" className={styles.navLink}>
+            History
+          </NavLink>
         </nav>
         <div className={styles.account}>
           <p className={styles.who}>

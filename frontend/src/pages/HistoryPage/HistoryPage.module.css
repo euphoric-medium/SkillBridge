@@ -1,0 +1,79 @@
+.main {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4) var(--space-16);
+}
+
+.title {
+  font-size: var(--font-size-600);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.intro,
+.text {
+  max-width: var(--prose-max);
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.runs {
+  margin-top: var(--space-8);
+}
+
+.runsTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-500);
+  font-variant-numeric: tabular-nums;
+}
+
+.runsTitle:focus {
+  outline: none;
+}
+
+.runsTitle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.range {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-regular);
+}
+
+.empty {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.subTitle {
+  font-size: var(--font-size-500);
+}
+
+.state {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  max-width: var(--prose-max);
+  margin-top: var(--space-6);
+}
+
+.skeleton {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.barRow {
+  display: block;
+  height: var(--space-16);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-sunken);
+}
+
+@media (min-width: 1024px) {
+  .main {
+    padding-top: var(--space-10);
+  }
+}

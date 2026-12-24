@@ -10,16 +10,6 @@
   overflow-wrap: anywhere;
 }
 
-/* Margin note (S6): versions and the run time. */
-.note {
-  margin-top: var(--space-2);
-  color: var(--color-text-muted);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-100);
-  line-height: var(--line-height-snug);
-  overflow-wrap: anywhere;
-}
-
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -75,102 +65,12 @@
   font-size: var(--font-size-500);
 }
 
-.results {
-  margin-top: var(--space-8);
-  transition: opacity var(--duration-base) var(--easing-standard);
-}
-
-/* Older results while a new run is being made (design doc 10.5). */
-.dimmed {
-  opacity: 0.45;
-}
-
-.resultsTitle {
-  font-size: var(--font-size-500);
-  font-variant-numeric: tabular-nums;
-}
-
-.range {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-300);
-  font-weight: var(--font-weight-regular);
-}
-
-.meaning {
-  max-width: var(--prose-max);
-  margin-top: var(--space-1);
-  padding-bottom: var(--space-3);
-  border-bottom: var(--border-width) solid var(--color-text);
-  color: var(--color-text-muted);
-  font-size: var(--font-size-300);
-}
-
-.list {
-  list-style: none;
-}
-
-.empty {
-  margin-top: var(--space-8);
-  padding-top: var(--space-4);
-  border-top: var(--border-width) solid var(--color-border);
-}
-
-.emptyTitle {
-  margin-bottom: var(--space-2);
-  font-size: var(--font-size-500);
-}
-
-.pagination {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-}
-
-.pageNote {
-  color: var(--color-text-muted);
-  font-size: var(--font-size-300);
-  font-variant-numeric: tabular-nums;
-}
-
 .state {
   display: grid;
   gap: var(--space-3);
   justify-items: start;
   max-width: var(--prose-max);
   margin-top: var(--space-6);
-}
-
-.skeleton {
-  display: grid;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-}
-
-.barTitle,
-.barMeta,
-.barRow {
-  display: block;
-  height: var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-sunken);
-}
-
-.barTitle {
-  width: min(18rem, 70%);
-  height: var(--space-5);
-}
-
-.barMeta {
-  width: min(12rem, 45%);
-  margin-bottom: var(--space-6);
-}
-
-.barRow {
-  width: 100%;
-  height: var(--space-16);
 }
 
 @media (min-width: 1024px) {

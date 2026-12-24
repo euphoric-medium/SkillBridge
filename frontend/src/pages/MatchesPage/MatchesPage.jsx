@@ -1,4 +1,3 @@
-import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 import { useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 
@@ -7,24 +6,11 @@ import { AppHeader } from "@/components/AppHeader/AppHeader";
 import { Banner } from "@/components/Banner/Banner";
 import { Button } from "@/components/Button/Button";
 import { MatchAction } from "@/features/matches/MatchAction";
-import { MatchRow } from "@/features/matches/MatchRow";
-import { SCORE_HELP } from "@/features/matches/matchDisplay";
+import { RunNote, RunResults, RunSkeleton } from "@/features/matches/RunResults";
 import { useMatches } from "@/features/matches/useMatches";
 import { formatDateTime } from "@/features/resumes/resumeDisplay";
-import { cx } from "@/lib/cx";
 import { useDocumentTitle } from "@/lib/useDocumentTitle";
 import styles from "./MatchesPage.module.css";
-
-/** Versions and timestamps of a run, as a margin note (S6). */
-function RunNote({ run }) {
-  return (
-    <p className={styles.note}>
-      profile revision {run.profile_revision_number} · file {run.resume_file_hash_prefix} · {run.embedding_model_version} ·{" "}
-      {run.ranking_algorithm_version} · {run.skills_algorithm_version} ·{" "}
-      <time dateTime={run.completed_at ?? run.created_at}>{formatDateTime(run.completed_at ?? run.created_at)}</time>
-    </p>
-  );
-}
 
 /** Notes about the run: provisional, out of date, or a newer run that failed or is unfinished. */
 function RunNotices({ run, current, newer, onReload }) {
@@ -72,88 +58,6 @@ function RunNotices({ run, current, newer, onReload }) {
   return notices;
 }
 
-function Pagination({ page, pages, onPage }) {
-  if (pages <= 1) return null;
-  return (
-    <nav className={styles.pagination} aria-label="Pages of results">
-      <Button variant="secondary" icon={CaretLeft} disabled={page <= 1} onClick={() => onPage(page - 1)}>
-        Previous
-      </Button>
-      <p className={styles.pageNote} aria-live="polite">
-        Page {page} of {pages}
-      </p>
-      <Button variant="secondary" disabled={page >= pages} onClick={() => onPage(page + 1)}>
-        Next
-        <CaretRight size={20} aria-hidden="true" />
-      </Button>
-    </nav>
-  );
-}
-
-function Skeleton() {
-  return (
-    <div aria-busy="true">
-      <span className="visually-hidden" role="status">
-        Loading your matches…
-      </span>
-      <div className={styles.skeleton} aria-hidden="true">
-        <span className={styles.barTitle} />
-        <span className={styles.barMeta} />
-        {[0, 1, 2].map((key) => (
-          <span key={key} className={styles.barRow} />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Results({ run, page, onPage, dimmed }) {
-  const { results } = run;
-  const from = `/matches/${run.id}${page > 1 ? `?page=${page}` : ""}`;
-  if (run.status !== RUN_STATUS.COMPLETED) {
-    return (
-      <p className={styles.text}>
-        {run.status === RUN_STATUS.FAILED
-          ? `This run failed${run.failure_message ? `: ${run.failure_message}` : "."} No results were saved.`
-          : "This run hasn't finished yet, so it has no results to show."}
-      </p>
-    );
-  }
-  if (results.total === 0) {
-    return (
-      <div className={styles.empty}>
-        <h3 className={styles.emptyTitle}>No jobs were ranked</h3>
-        <p className={styles.text}>
-          There were no open listings in scope when this run was made. <Link to="/jobs">Browse jobs</Link> to see
-          what&rsquo;s open now.
-        </p>
-      </div>
-    );
-  }
-  const first = (results.page - 1) * results.page_size + 1;
-  return (
-    <section className={cx(styles.results, dimmed && styles.dimmed)} aria-labelledby="results-heading" aria-busy={dimmed || undefined}>
-      <h2 id="results-heading" className={styles.resultsTitle}>
-        {results.total} {results.total === 1 ? "job" : "jobs"} ranked
-        {results.pages > 1 && (
-          <span className={styles.range}>
-            {" "}
-            · showing {first}–{first + results.items.length - 1}
-          </span>
-        )}
-      </h2>
-      <p className={styles.meaning}>{SCORE_HELP}</p>
-      {/* Exactly the backend's order: ranks are never re-sorted here. */}
-      <ol className={styles.list} aria-label="Ranked jobs">
-        {results.items.map((result) => (
-          <MatchRow key={`${result.rank}-${result.job.id}`} result={result} resumeId={run.resume_id} from={from} />
-        ))}
-      </ol>
-      <Pagination page={results.page} pages={results.pages} onPage={onPage} />
-    </section>
-  );
-}
-
 /** /matches (the latest run) and /matches/:runId (one run): ranked jobs and why they match. */
 export default function MatchesPage() {
   const { runId } = useParams();
@@ -182,7 +86,7 @@ export default function MatchesPage() {
           </p>
         </header>
 
-        {status === "loading" && <Skeleton />}
+        {status === "loading" && <RunSkeleton label="Loading your matches…" />}
 
         {status === "notFound" && (
           <>
@@ -227,8 +131,9 @@ export default function MatchesPage() {
             </section>
 
             {run && (
-              <Results
+              <RunResults
                 run={run}
+                path={`/matches/${run.id}`}
                 page={page}
                 dimmed={busy}
                 onPage={(next) => {
