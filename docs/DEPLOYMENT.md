@@ -18,9 +18,9 @@ There is no way to load real job listings yet. Under `production` the catalogue 
 
 ## 2. What you need
 
-You need a Linux x86_64 server with Python 3.14 (the tested version is in `backend/.python-version`) and PostgreSQL, either on the same machine or managed; development uses version 18. There's no GPU code, and the lock file installs the CPU-only build of PyTorch. You'll also need a domain name with a TLS certificate, and nginx or Caddy as a reverse proxy. Node.js (24 in development) is only needed to build the frontend, and that can happen on any machine.
+You need a Linux x86_64 server with Python 3.14 (the tested version is in `backend/.python-version`) and PostgreSQL, either on the same machine or managed; development uses version 18. There's no GPU code: the embedding model runs on ONNX Runtime on the CPU, and PyTorch isn't installed. You'll also need a domain name with a TLS certificate, and nginx or Caddy as a reverse proxy. Node.js (24 in development) is only needed to build the frontend, and that can happen on any machine.
 
-Memory is the number to watch. Each API worker loads its own copy of the embedding model, so measure one worker after its first matching run and pick the worker count from that. For disk, allow about 90 MB for the model weights, a few GB for the Python packages, and room for uploaded resumes at up to 5 MB each.
+Memory is the number to watch. Each API worker loads its own copy of the embedding model. On the development machine one worker sits at about 270 MB once the model is loaded and peaks at about 340 MB during a matching run, so a 512 MB server can run one worker. Measure your own after the first match before adding more. For disk, allow about 90 MB for the model files, about 350 MB for the Python packages, and room for uploaded resumes at up to 5 MB each.
 
 ## 3. One-time setup
 
@@ -44,7 +44,7 @@ python3.14 -m venv .venv
 .venv/bin/pip install -r requirements.lock
 ```
 
-The lock file pins every package at the version the tests ran with. It also points pip at PyTorch's CPU index, so the server gets `torch==…+cpu` and not the CUDA build, which adds gigabytes of `nvidia-*` packages. One package can't be pinned from the Windows development machine: `uvloop`, which is Linux-only. pip installs a current version of it.
+The lock file pins every package at the version the tests ran with. One package can't be pinned from the Windows development machine: `uvloop`, which is Linux-only. pip installs a current version of it.
 
 ### Database
 
@@ -70,6 +70,7 @@ Settings are environment variables. Keep them in one file that only root can rea
 | `EMBEDDING_ALLOW_DOWNLOAD` | `false` | `true` stops the app. Download the model in section 5. |
 | `RESUME_STORAGE_DIR` | `/var/lib/skillbridge/resumes` | Never served by the web server. Not set, a relative path, a folder inside the repository, or one other users can read (anything but `chmod 700`) stops the app. |
 | `EMBEDDING_CACHE_DIR` | `/var/lib/skillbridge/models` | |
+| `EMBEDDING_THREADS` | `1` | CPU threads for the model. `0` lets ONNX Runtime use every core, which only helps on a machine the app has to itself. |
 | `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` or `CRITICAL`. |
 | `JWT_ALGORITHM` | `HS256` | `HS384` and `HS512` are also accepted; anything else stops the app. |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `30` | There is no refresh token, so users sign in again after this long. Outside 1 to 1440 stops the app. |
@@ -136,7 +137,7 @@ journalctl -u skillbridge-api -f      # logs
 
 Choose the number of workers from memory (section 2), since each one loads the model separately. Resume reading runs as a background task inside whichever worker received the upload, and matching runs inside the request itself.
 
-The first match on each worker is slow because it has to load PyTorch and the model; on the development machine that took about 40 seconds, and later runs take a few seconds. Either make one matching run after each deploy, or keep the proxy timeout in section 7 long enough to cover it.
+The first match on each worker also loads the model, which takes about a second on the development machine (longer on a slow CPU). A matching run over the 20 sample jobs then takes a few seconds.
 
 Logs go to the journal with a timestamp, level and module on each line. They never contain resume text.
 

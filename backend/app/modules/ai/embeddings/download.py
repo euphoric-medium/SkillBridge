@@ -12,7 +12,7 @@ from dataclasses import replace
 
 from app.modules.ai.embeddings.base import EmbeddingModelUnavailableError
 from app.modules.ai.embeddings.config import EmbeddingModelConfig
-from app.modules.ai.embeddings.sentence_transformer import SentenceTransformerEmbedder
+from app.modules.ai.embeddings.onnx_embedder import OnnxEmbedder
 
 
 def main() -> int:
@@ -20,7 +20,7 @@ def main() -> int:
     for noisy in ("httpx", "httpx2", "huggingface_hub"):
         logging.getLogger(noisy).setLevel(logging.WARNING)  # one line per HTTP request otherwise
     config = replace(EmbeddingModelConfig.from_settings(), allow_download=True)  # explicit request
-    embedder = SentenceTransformerEmbedder(config)
+    embedder = OnnxEmbedder(config)
     try:
         dimension = embedder.encode(["Python developer with SQL experience"]).shape[1]
     except EmbeddingModelUnavailableError as error:

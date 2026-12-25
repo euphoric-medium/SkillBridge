@@ -1,6 +1,6 @@
 """The embedding adapter interface (PRD NFR-MNT-02) and its errors.
 
-Business code depends only on `Embedder`, never on sentence-transformers
+Business code depends only on `Embedder`, never on the model runtime
 directly, so the model or library can be swapped without touching callers.
 """
 

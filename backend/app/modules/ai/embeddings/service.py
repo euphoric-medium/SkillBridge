@@ -16,7 +16,7 @@ import numpy as np
 
 from app.modules.ai.embeddings.base import Embedder, EmbeddingInputError
 from app.modules.ai.embeddings.config import EmbeddingModelConfig
-from app.modules.ai.embeddings.sentence_transformer import SentenceTransformerEmbedder
+from app.modules.ai.embeddings.onnx_embedder import OnnxEmbedder
 from app.modules.ai.embeddings.text import (
     JOB_TEXT_VERSION,
     RESUME_TEXT_VERSION,
@@ -114,4 +114,4 @@ def _validated(texts: Sequence[str]) -> list[str]:
 @lru_cache
 def get_embedding_service() -> EmbeddingService:
     """The one shared service (and model) for this process."""
-    return EmbeddingService(SentenceTransformerEmbedder(EmbeddingModelConfig.from_settings()))
+    return EmbeddingService(OnnxEmbedder(EmbeddingModelConfig.from_settings()))

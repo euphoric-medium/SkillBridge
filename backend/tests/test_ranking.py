@@ -12,7 +12,7 @@ from pydantic import ValidationError
 
 from app.modules.ai.embeddings.base import EmbeddingModelUnavailableError
 from app.modules.ai.embeddings.config import EmbeddingModelConfig
-from app.modules.ai.embeddings.sentence_transformer import DOWNLOAD_COMMAND, SentenceTransformerEmbedder
+from app.modules.ai.embeddings.onnx_embedder import DOWNLOAD_COMMAND, OnnxEmbedder
 from app.modules.ai.embeddings.service import Embedding, EmbeddingService
 from app.modules.ai.ranking.service import (
     HYBRID_ALGORITHM_VERSION,
@@ -283,7 +283,7 @@ def test_score_job_rejects_embeddings_from_different_models():
 
 @pytest.fixture(scope="module")
 def real():
-    embedder = SentenceTransformerEmbedder(replace(EmbeddingModelConfig.from_settings(), allow_download=False))
+    embedder = OnnxEmbedder(replace(EmbeddingModelConfig.from_settings(), allow_download=False))
     try:
         embedder.encode(["warm up"])
     except EmbeddingModelUnavailableError:

@@ -9,7 +9,7 @@ import pytest
 
 from app.modules.ai.embeddings.base import EmbeddingModelUnavailableError
 from app.modules.ai.embeddings.config import EmbeddingModelConfig
-from app.modules.ai.embeddings.sentence_transformer import DOWNLOAD_COMMAND, SentenceTransformerEmbedder
+from app.modules.ai.embeddings.onnx_embedder import DOWNLOAD_COMMAND, OnnxEmbedder
 from app.modules.ai.embeddings.service import Embedding, EmbeddingService
 from app.modules.ai.similarity.service import (
     SemanticSimilarity,
@@ -189,7 +189,7 @@ def test_compare_embeddings_requires_embedding_objects(bad):
 
 @pytest.fixture(scope="module")
 def real():
-    embedder = SentenceTransformerEmbedder(replace(EmbeddingModelConfig.from_settings(), allow_download=False))
+    embedder = OnnxEmbedder(replace(EmbeddingModelConfig.from_settings(), allow_download=False))
     try:
         embedder.encode(["warm up"])
     except EmbeddingModelUnavailableError:

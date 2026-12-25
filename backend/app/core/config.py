@@ -10,6 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import ArgumentError
@@ -77,10 +78,12 @@ class Settings(BaseSettings):
     embedding_dimension: int = 384
     # Where downloaded model weights are kept. Empty means backend/storage/models.
     embedding_cache_dir: str = ""
-    embedding_device: str = "cpu"
+    # CPU threads for the model. 0 lets ONNX Runtime choose; 1 suits a small shared server.
+    embedding_threads: int = Field(default=0, ge=0)
     # Allow a one-time download of the weights when they are not in the cache yet.
     embedding_allow_download: bool = True
-    embedding_batch_size: int = 32
+    # Texts per model call. Small batches use less memory and, on CPU, are no slower.
+    embedding_batch_size: int = Field(default=8, ge=1)
 
     @property
     def embedding_cache_path(self) -> Path:

@@ -21,16 +21,10 @@ from pathlib import Path
 from packaging.markers import default_environment
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
-from packaging.version import Version
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 REQUIREMENTS = BACKEND_DIR / "requirements.txt"
 LOCK = BACKEND_DIR / "requirements.lock"
-
-# On Linux, the torch package on PyPI is the CUDA build (gigabytes of nvidia-* and triton
-# packages). The CPU-only build, "+cpu", comes from PyTorch's own index and needs none of them.
-TORCH_CPU_INDEX = "https://download.pytorch.org/whl/cpu"
-TORCH = "torch"
 
 HERE = dict(default_environment())
 LINUX = {**HERE, "sys_platform": "linux", "platform_system": "Linux", "os_name": "posix",
@@ -70,8 +64,6 @@ def resolve(environment: dict) -> tuple[dict[str, str], set[str]]:
         versions[name] = dist.version
         for line in dist.requires or []:
             child = Requirement(line)
-            if environment is LINUX and name == TORCH and child.marker is not None:
-                continue  # the CUDA packages: the +cpu build doesn't need them
             if _applies(child, extras, environment):
                 pending.append((child, set(child.extras)))
     return versions, missing
@@ -86,11 +78,7 @@ def lock_lines() -> list[str]:
     lines = []
     for name in sorted(here):
         version = here[name]
-        if name == TORCH and HERE["platform_system"] != "Linux":
-            cpu = version if Version(version).local else f"{version}+cpu"
-            lines.append(f'{name}=={cpu} ; platform_system == "Linux"')
-            lines.append(f'{name}=={version} ; platform_system != "Linux"')
-        elif name in linux:
+        if name in linux:
             lines.append(f"{name}=={version}")
         else:
             lines.append(f'{name}=={version} ; platform_system == "{platform}"')
@@ -103,13 +91,13 @@ def lock_lines() -> list[str]:
     if linux_only:
         header.append(f"# Needed on Linux but not pinned (not installed where this was generated): "
                       f"{', '.join(sorted(linux_only))}.")
-    return [*header, f"--extra-index-url {TORCH_CPU_INDEX}", *lines]
+    return [*header, *lines]
 
 
 def main() -> int:
     lines = lock_lines()
     LOCK.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"Wrote {LOCK.name}: {sum(not line.startswith(('#', '--')) for line in lines)} pins.")
+    print(f"Wrote {LOCK.name}: {sum(not line.startswith('#') for line in lines)} pins.")
     return 0
 
 

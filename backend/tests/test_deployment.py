@@ -226,9 +226,11 @@ def test_lock_file_agrees_with_requirements_txt():
         assert locked.get(name) == version.strip(), f"{name}: regenerate requirements.lock"
 
 
-def test_lock_file_pins_the_cpu_only_torch_on_linux():
+def test_lock_file_has_no_pytorch():
+    """The model runs on ONNX Runtime: PyTorch and its CUDA packages would only add memory and disk."""
     text = (BACKEND_DIR / "requirements.lock").read_text(encoding="utf-8")
-    assert "--extra-index-url https://download.pytorch.org/whl/cpu" in text
-    assert '+cpu ; platform_system == "Linux"' in text
+    pinned = {line.split("==")[0] for line in text.splitlines() if "==" in line}
+    assert not pinned & {"torch", "sentence-transformers", "transformers"}
+    assert "--extra-index-url" not in text
     assert "nvidia" not in text and "triton" not in text
     assert (BACKEND_DIR / ".python-version").read_text(encoding="utf-8").strip() == "3.14"

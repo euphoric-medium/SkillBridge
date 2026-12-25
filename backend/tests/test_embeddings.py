@@ -19,10 +19,13 @@ from app.modules.ai.embeddings.base import (
     EmbeddingOutputError,
 )
 from app.modules.ai.embeddings.config import EmbeddingModelConfig
-from app.modules.ai.embeddings.sentence_transformer import (
+from app.modules.ai.embeddings import onnx_embedder
+from app.modules.ai.embeddings.onnx_embedder import (
     DOWNLOAD_COMMAND,
-    SentenceTransformerEmbedder,
-    load_sentence_transformer,
+    LENGTH_FILE,
+    POOLING_FILE,
+    OnnxEmbedder,
+    load_onnx_model,
 )
 from app.modules.ai.embeddings.service import (
     MAX_BATCH,
@@ -51,31 +54,28 @@ DIM = 384
 # ---------- fakes (no model weights needed) ----------
 
 class FakeModel:
-    """Stands in for a SentenceTransformer: deterministic unit vectors, word "tokens"."""
+    """Stands in for the ONNX model: deterministic unit vectors, word "tokens"."""
 
-    max_seq_length = 256
+    max_tokens = 256
 
     def __init__(self, dimension=DIM, output=None):
-        self._dimension = dimension
+        self.dimension = dimension
         self._output = output
 
-    def get_embedding_dimension(self):
-        return self._dimension
-
-    def encode(self, texts, **kwargs):
+    def embed(self, texts):
         if self._output is not None:
             return self._output
-        rows = [np.random.default_rng(abs(hash(t)) % 2**32).standard_normal(self._dimension) for t in texts]
+        rows = [np.random.default_rng(abs(hash(t)) % 2**32).standard_normal(self.dimension) for t in texts]
         rows = np.array(rows, dtype=np.float32)
         return rows / np.linalg.norm(rows, axis=1, keepdims=True)
 
-    def tokenizer(self, text, add_special_tokens=True):
-        return {"input_ids": text.split()}
+    def count_tokens(self, text):
+        return len(text.split())
 
 
 def fake_service(model=None, **config_changes) -> EmbeddingService:
     config = replace(CONFIG, **config_changes)
-    return EmbeddingService(SentenceTransformerEmbedder(config, loader=lambda c, local: model or FakeModel()))
+    return EmbeddingService(OnnxEmbedder(config, loader=lambda c, local: model or FakeModel()))
 
 
 def value(text):
@@ -187,7 +187,7 @@ def test_model_loads_lazily_and_only_once_across_threads():
         time.sleep(0.2)
         return FakeModel()
 
-    embedder = SentenceTransformerEmbedder(CONFIG, loader=slow_loader)
+    embedder = OnnxEmbedder(CONFIG, loader=slow_loader)
     assert not embedder.is_loaded and calls == []  # creating the service loads nothing
     threads = [threading.Thread(target=embedder.encode, args=(["text"],)) for _ in range(8)]
     for t in threads:
@@ -207,7 +207,7 @@ def test_downloads_once_when_not_cached():
             raise OSError("not in cache")
         return FakeModel()
 
-    embedder = SentenceTransformerEmbedder(replace(CONFIG, allow_download=True), loader=loader)
+    embedder = OnnxEmbedder(replace(CONFIG, allow_download=True), loader=loader)
     embedder.encode(["a"])
     embedder.encode(["b"])
     assert calls == [True, False]  # cache miss, then one download; never again
@@ -217,7 +217,7 @@ def test_download_failure_is_reported():
     def loader(config, local_only):
         raise OSError("network unreachable")
 
-    embedder = SentenceTransformerEmbedder(replace(CONFIG, allow_download=True), loader=loader)
+    embedder = OnnxEmbedder(replace(CONFIG, allow_download=True), loader=loader)
     with pytest.raises(EmbeddingModelUnavailableError, match="Could not download"):
         embedder.encode(["a"])
 
@@ -226,9 +226,44 @@ def test_no_download_when_disabled(tmp_path):
     """Real loader, empty cache, downloads off: fails fast with instructions, fetches nothing."""
     config = replace(CONFIG, cache_dir=tmp_path / "models", allow_download=False)
     with pytest.raises(EmbeddingModelUnavailableError) as error:
-        SentenceTransformerEmbedder(config).encode(["a"])
+        OnnxEmbedder(config).encode(["a"])
     assert DOWNLOAD_COMMAND in str(error.value)
     assert not any(p.is_file() for p in (tmp_path / "models").rglob("*"))
+
+
+def test_unusable_model_files_are_not_downloaded_again():
+    """A model that loads but is wrong (e.g. unexpected pooling) fails at once, with no download."""
+    calls = []
+
+    def loader(config, local_only):
+        calls.append(local_only)
+        raise EmbeddingModelUnavailableError("does not use mean pooling")
+
+    with pytest.raises(EmbeddingModelUnavailableError, match="mean pooling"):
+        OnnxEmbedder(replace(CONFIG, allow_download=True), loader=loader).encode(["a"])
+    assert calls == [True]
+
+
+def test_model_without_mean_pooling_rejected(tmp_path, monkeypatch):
+    (tmp_path / "pooling.json").write_text('{"pooling_mode_cls_token": true}', encoding="utf-8")
+    (tmp_path / "length.json").write_text('{"max_seq_length": 256}', encoding="utf-8")
+    files = {POOLING_FILE: tmp_path / "pooling.json", LENGTH_FILE: tmp_path / "length.json"}
+    monkeypatch.setattr(onnx_embedder, "_model_files", lambda config, local_only: files)
+    with pytest.raises(EmbeddingModelUnavailableError, match="mean pooling"):
+        load_onnx_model(CONFIG, True)
+
+
+def test_texts_are_embedded_in_batches_of_the_configured_size():
+    sizes = []
+
+    class CountingModel(FakeModel):
+        def embed(self, texts):
+            sizes.append(len(texts))
+            return super().embed(texts)
+
+    vectors = fake_service(CountingModel(), batch_size=2).embed_texts(["a", "b", "c", "d", "e"])
+    assert sizes == [2, 2, 1]
+    assert vectors.shape == (5, DIM)
 
 
 def test_wrong_model_dimension_rejected():
@@ -254,7 +289,7 @@ def test_shared_service_is_a_single_instance():
 def test_model_version_documents_name_and_revision():
     assert CONFIG.model_name == "sentence-transformers/all-MiniLM-L6-v2"
     assert CONFIG.dimension == DIM
-    assert CONFIG.model_version == f"all-MiniLM-L6-v2@{CONFIG.revision[:12]}"
+    assert CONFIG.model_version == f"all-MiniLM-L6-v2@{CONFIG.revision[:12]}+onnx"
 
 
 # ---------- real model ----------
@@ -262,7 +297,7 @@ def test_model_version_documents_name_and_revision():
 @pytest.fixture(scope="module")
 def real():
     config = replace(CONFIG, allow_download=False)  # tests never download
-    embedder = SentenceTransformerEmbedder(config)
+    embedder = OnnxEmbedder(config)
     try:
         embedder.encode(["warm up"])
     except EmbeddingModelUnavailableError:
@@ -289,7 +324,7 @@ def test_real_output_is_consistent(real):
 
 
 def test_real_output_matches_after_reloading_model(real):
-    reloaded = SentenceTransformerEmbedder(replace(CONFIG, allow_download=False))
+    reloaded = OnnxEmbedder(replace(CONFIG, allow_download=False))
     text = ["Machine learning intern with PyTorch"]
     assert np.allclose(reloaded.encode(text), real.embed_texts(text), atol=1e-5)
 
@@ -323,9 +358,9 @@ def test_real_model_is_reused_not_reloaded(real):
 
     def counting_loader(config, local_only):
         calls.append(local_only)
-        return load_sentence_transformer(config, local_only)
+        return load_onnx_model(config, local_only)
 
-    embedder = SentenceTransformerEmbedder(replace(CONFIG, allow_download=False), loader=counting_loader)
+    embedder = OnnxEmbedder(replace(CONFIG, allow_download=False), loader=counting_loader)
     for text in ["one", "two", "three"]:
         embedder.encode([text])
     embedder.count_tokens("four")

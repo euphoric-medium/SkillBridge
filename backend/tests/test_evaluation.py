@@ -182,6 +182,7 @@ def test_reports_are_written_without_timestamps(fake_results, tmp_path):
 
 
 # Baseline from `python -m evaluation.run` (dataset dev-eval-1, model all-MiniLM-L6-v2@1110a243fdf4).
+# The ONNX runtime reproduces it: its vectors match the earlier PyTorch ones to about 1e-7.
 # The generated reports are not committed; a change here must be deliberate and explained.
 BASELINE_FINGERPRINT = "5c080371403f005c7dd891377fdf059c9e7adbdd145456d945a4d26c26a377a8"
 BASELINE = {
@@ -197,7 +198,7 @@ def test_dataset_matches_the_baseline():
 
 def test_real_model_reproduces_the_baseline(real):  # noqa: F811
     results = evaluate(real)
-    assert results["versions"]["embedding_model_version"] == "all-MiniLM-L6-v2@1110a243fdf4"
+    assert results["versions"]["embedding_model_version"] == "all-MiniLM-L6-v2@1110a243fdf4+onnx"
     for approach in APPROACHES:
         for metric, value in BASELINE[approach].items():
             assert results["averages"][approach][metric] == pytest.approx(value, abs=1e-3), (approach, metric)

@@ -14,7 +14,7 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 from app.core.config import get_settings
 from app.modules.ai.embeddings.base import EmbeddingModelUnavailableError
 from app.modules.ai.embeddings.config import EmbeddingModelConfig
-from app.modules.ai.embeddings.sentence_transformer import SentenceTransformerEmbedder
+from app.modules.ai.embeddings.onnx_embedder import OnnxEmbedder
 from app.modules.ai.embeddings.service import EmbeddingService
 from app.modules.ai.ranking.service import HYBRID_ALGORITHM_VERSION
 from app.modules.ai.skill_matching.service import SKILLS_ALGORITHM_VERSION
@@ -42,7 +42,7 @@ def storage_dir(tmp_path, monkeypatch):
 
 
 def fake_embeddings(model=None) -> EmbeddingService:
-    return EmbeddingService(SentenceTransformerEmbedder(CONFIG, loader=lambda c, local: model or FakeModel()))
+    return EmbeddingService(OnnxEmbedder(CONFIG, loader=lambda c, local: model or FakeModel()))
 
 
 @pytest.fixture(autouse=True)
@@ -295,7 +295,7 @@ def test_results_pagination(client, owner, resume_id, three_jobs):
 # ---------- failures ----------
 
 class BrokenModel(FakeModel):
-    def encode(self, texts, **kwargs):
+    def embed(self, texts):
         raise RuntimeError("internal detail: tensor exploded")
 
 
@@ -303,7 +303,7 @@ def test_model_unavailable_marks_run_failed(client, db, owner, resume_id, three_
     def unavailable(config, local_only):
         raise EmbeddingModelUnavailableError("not cached")
 
-    broken = EmbeddingService(SentenceTransformerEmbedder(replace(CONFIG, allow_download=False), loader=unavailable))
+    broken = EmbeddingService(OnnxEmbedder(replace(CONFIG, allow_download=False), loader=unavailable))
     monkeypatch.setattr(matching_service, "get_embedding_service", lambda: broken)
     response = start(client, owner, resume_id)
     assert response.status_code == 503
@@ -426,7 +426,7 @@ def test_deleting_the_resume_deletes_its_runs(client, db, owner, resume_id, thre
 # ---------- with the real model ----------
 
 def test_real_model_ranks_related_job_first(client, owner, resume_id, catalogue, monkeypatch):
-    embedder = SentenceTransformerEmbedder(replace(CONFIG, allow_download=False))
+    embedder = OnnxEmbedder(replace(CONFIG, allow_download=False))
     try:
         embedder.encode(["warm up"])
     except EmbeddingModelUnavailableError:
