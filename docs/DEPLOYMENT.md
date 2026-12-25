@@ -4,6 +4,8 @@ This guide puts SkillBridge on a single Linux server as a demo. People can regis
 
 It's worth reading the whole thing once before you start.
 
+For a free demo without a server of your own, section 12 covers Render and Neon instead.
+
 ## 1. Choose the environment
 
 `APP_ENV` decides two things. It has no default: if it isn't set, the app refuses to start rather than run as `development` and skip the checks.
@@ -291,3 +293,50 @@ Sessions can't be ended on the server, and there are no refresh tokens, so a tok
 Deleting a resume in the app removes its file as well. There's no way to delete an account yet, though, and removing a user or a resume directly in the database leaves the files behind.
 
 PDF reading uses PyMuPDF, which is AGPL-3.0. Running SkillBridge as a public web service means offering its source code to the people who use it.
+
+## 12. Free hosting on Render and Neon
+
+This is the setup the demo runs on. Everything is on free plans, and none of them asked for a payment card. It works for showing the app to people, but read the limits at the end first.
+
+**Database: Neon.** Create a project in the region closest to Render's (Singapore for India), then a role and a database for the app. Use the direct connection string, not the pooled one, with `?sslmode=require`. Cap the compute at 0.25 CU so the free monthly hours last. Load the sample jobs once from your own machine with `APP_ENV=staging` and that `DATABASE_URL`.
+
+**API: a Render web service** (free, same region), with root directory `backend`:
+
+- Build command: `pip install -r requirements.lock && python -m app.modules.ai.embeddings.download`
+- Start command: `python -m alembic upgrade head && python -m app.recovery && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --proxy-headers --forwarded-allow-ips '*'`
+- Health check path: `/health`
+
+Free web services have no pre-deploy step, which is why migrations and recovery run in the start command. Settings, on top of section 4:
+
+| Setting | Value |
+|---|---|
+| `PYTHON_VERSION` | `3.14` |
+| `APP_ENV` | `staging` |
+| `CORS_ORIGINS` | the static site's `https://…onrender.com` address |
+| `EMBEDDING_ALLOW_DOWNLOAD` | `false` (the build command downloads the model) |
+| `EMBEDDING_THREADS` | `1` |
+| `RESUME_STORAGE_DIR` | `/tmp/skillbridge-resumes` (see the limits below) |
+| `CLIENT_IP_HEADER` | `CF-Connecting-IP` |
+| `TRUSTED_PROXY_HOPS` | `1` |
+
+Render runs behind Cloudflare, and its own proxies add a varying number of Cloudflare addresses to `X-Forwarded-For`, so the client's address has to come from `CF-Connecting-IP`. Cloudflare refuses requests that bring their own. Without that setting the rate limits count per Cloudflare address, not per person.
+
+**Frontend: a Render static site**, with root directory `frontend`:
+
+- Build command: `npm ci && npm run build`; publish directory `dist`
+- Settings: `NODE_VERSION=24` and `VITE_API_BASE_URL` set to the API's address
+- A rewrite from `/*` to `/index.html`, so reloading a page like `/matches/…` works
+- Headers on `/*`: `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' <API address>; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`, plus `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and `Permissions-Policy: camera=(), microphone=(), geolocation=()`
+- A header on `/assets/*`: `Cache-Control: public, max-age=31536000, immutable`. The file names there change with every build. Don't add a `Cache-Control` header on `/*` as well: it overrides this one.
+
+Render adds its own HSTS header, and header changes only take effect after the next deploy. Then check both from outside:
+
+```sh
+python backend/tools/check_deployment.py https://<site>.onrender.com --api-url https://<api>.onrender.com
+```
+
+**Limits.**
+- The free API sleeps after 15 minutes without requests. The next request wakes it, which takes about a minute; the site itself loads at once.
+- `/tmp` is wiped whenever the API restarts, redeploys or sleeps, and uploaded resume files go with it. Extracted profiles and match results are in the database and stay. Keep resume files somewhere persistent before this is more than a demo.
+- The instance has 512 MB of memory. One matching run peaks at about 300 MB, and every sign-in needs about 64 MB for password hashing, so a burst of simultaneous sign-ins can still run it out of memory.
+- Rate-limit counters live in memory and start again after every restart.
