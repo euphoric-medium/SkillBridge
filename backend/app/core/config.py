@@ -90,6 +90,10 @@ class Settings(BaseSettings):
     # Proxies in front of the app that append to X-Forwarded-For: 1 behind one
     # proxy (nginx, Render). 0 ignores the header and uses the connection's address.
     trusted_proxy_hops: int = Field(default=0, ge=0, le=5)
+    # A header that the edge in front of the app always sets to the client's address and
+    # overwrites if a client sends it, e.g. CF-Connecting-IP behind Cloudflare (Render).
+    # Used instead of X-Forwarded-For when present. Empty: not used.
+    client_ip_header: str = Field(default="", pattern=r"^[A-Za-z0-9-]*$")
     # Sign-in and registration, per client address: `burst` at once, then `per_minute`.
     rate_limit_auth_per_minute: int = Field(default=10, ge=1)
     rate_limit_auth_burst: int = Field(default=6, ge=1)

@@ -76,6 +76,7 @@ Settings are environment variables. Keep them in one file that only root can rea
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | `30` | There is no refresh token, so users sign in again after this long. Outside 1 to 1440 stops the app. |
 | `RESUME_MAX_SIZE_MB` | `5` | The app refuses any request body over this plus 1 MB as it arrives. Keep the proxy's limit (section 7) the same. |
 | `TRUSTED_PROXY_HOPS` | `1` | How many proxies in front of the app add to `X-Forwarded-For`; the app reads the client's address from that end of the header. 1 behind nginx. Too high, and a client can pick its own address and escape the rate limits; `check_deployment.py` catches that. |
+| `CLIENT_IP_HEADER` | empty | Behind nginx, leave it empty. On a host behind Cloudflare, such as Render, set `CF-Connecting-IP`: Cloudflare writes it, and the number of `X-Forwarded-For` entries there isn't fixed. Never name a header the client can set itself. |
 | `RATE_LIMIT_ENABLED` | `true` | The app's own rate limits (section 7). |
 | `RATE_LIMIT_AUTH_PER_MINUTE`, `RATE_LIMIT_AUTH_BURST` | `10`, `6` | Sign-in and registration, per address: 6 at once, then 10 a minute. Raise them if a whole class signs in from one college network. |
 | `RATE_LIMIT_HEAVY_PER_MINUTE`, `RATE_LIMIT_HEAVY_BURST` | `6`, `4` | Resume uploads and matching runs, per signed-in user. |
@@ -238,7 +239,7 @@ It checks:
 - the certificate, and that plain HTTP redirects to HTTPS;
 - the site's HSTS and `nosniff` headers, and the API's own security headers;
 - that the API answers, and that a 7 MB upload is refused;
-- that repeated sign-ins and matching requests get 429, and that an invented `X-Forwarded-For` address doesn't get round the sign-in limit;
+- that repeated sign-ins and matching requests get 429, and that claiming another address in `X-Forwarded-For` or `CF-Connecting-IP` doesn't get round either limit;
 - that the API docs, `.env` files, the code and the resume folder aren't served.
 
 It needs only Python, creates nothing, and exits with 1 if anything fails. The rate-limit checks make up to 25 failed sign-ins and 15 matching requests without a token, so that address may be blocked from signing in and matching for a minute afterwards; add `--skip-rate-limit` to leave them out.

@@ -32,7 +32,8 @@ TIMEOUT = 30
 OVERSIZED_BYTES = 7 * 1024 * 1024        # above the app's 5 MB limit and the proxy's ~6 MB
 RATE_LIMIT_ATTEMPTS = 25
 MATCH_LIMIT_ATTEMPTS = 15
-INVENTED_ADDRESS = "198.51.100.23"  # documentation range: never a real client
+INVENTED_ADDRESSES = ("198.51.100.23", "198.51.100.24", "198.51.100.25")  # documentation range
+DISGUISE_HEADERS = ("X-Forwarded-For", "CF-Connecting-IP")  # what a client could try to pass off as its address
 PRIVATE_PATHS = ("/.env", "/backend/.env", "/storage/resumes/", "/backend/storage/resumes/", "/resumes/",
                  "/backend/app/main.py", "/.git/config")
 DOCS_PATHS = ("/docs", "/redoc", "/openapi.json", "/api/docs", "/api/openapi.json")
@@ -154,28 +155,40 @@ def _limited(statuses: list[int], what: str) -> tuple[bool, str]:
     return False, f"{len(statuses)} {what}, none limited"
 
 
+def _disguise_detail(base: str, path: str, body: bytes, headers: dict, detail: str) -> tuple[bool, str]:
+    """Once limited, requests claiming other addresses must stay limited.
+
+    Three tries, each with a different invented address in every header a client might use to
+    pass one off. The counter refills over time, so one of them may get through honestly; two
+    or more getting through means the app believed the invented address.
+    """
+    answers = [request(base, "POST", path, body=body,
+                       headers={**headers, **{name: address for name in DISGUISE_HEADERS}}).status
+               for address in INVENTED_ADDRESSES]
+    escaped = sum(status != 429 for status in answers)
+    if escaped >= 2:
+        return False, (f"{detail}, but {escaped} of {len(answers)} requests claiming another address got through: "
+                       "the app believes a client-written address (TRUSTED_PROXY_HOPS or CLIENT_IP_HEADER)")
+    return True, f"{detail}; invented addresses are still limited"
+
+
 def check_rate_limit(base: str) -> Result:
-    """Sign-in is limited, and inventing an X-Forwarded-For address doesn't get round it."""
+    """Sign-in is limited, and inventing a forwarded address doesn't get round it."""
+    path = "/api/v1/auth/login"
     form = urlencode({"username": "rate-limit-check@example.invalid", "password": "not-a-real-password"}).encode()
     headers = {"Content-Type": "application/x-www-form-urlencoded"}
-    statuses = _until_limited(base, "/api/v1/auth/login", form, headers, RATE_LIMIT_ATTEMPTS)
-    ok, detail = _limited(statuses, "sign-in attempts")
-    if not ok:
-        return Result("Sign-in rate limit", False, detail)
-    disguised = request(base, "POST", "/api/v1/auth/login", body=form,
-                        headers={**headers, "X-Forwarded-For": INVENTED_ADDRESS}).status
-    if disguised != 429:
-        return Result("Sign-in rate limit", False,
-                      f"{detail}, but an invented X-Forwarded-For address answered {disguised}: "
-                      "the app trusts too many forwarded addresses (TRUSTED_PROXY_HOPS)")
-    return Result("Sign-in rate limit", True, f"{detail}; an invented X-Forwarded-For address is still limited")
+    ok, detail = _limited(_until_limited(base, path, form, headers, RATE_LIMIT_ATTEMPTS), "sign-in attempts")
+    if ok:
+        ok, detail = _disguise_detail(base, path, form, headers, detail)
+    return Result("Sign-in rate limit", ok, detail)
 
 
 def check_match_rate_limit(base: str) -> Result:
     """Matching runs are limited too. Without a token they are counted by address and answer 401 until then."""
-    statuses = _until_limited(base, "/api/v1/matches", b"{}", {"Content-Type": "application/json"},
-                              MATCH_LIMIT_ATTEMPTS)
-    ok, detail = _limited(statuses, "matching requests")
+    path, body, headers = "/api/v1/matches", b"{}", {"Content-Type": "application/json"}
+    ok, detail = _limited(_until_limited(base, path, body, headers, MATCH_LIMIT_ATTEMPTS), "matching requests")
+    if ok:
+        ok, detail = _disguise_detail(base, path, body, headers, detail)
     return Result("Matching rate limit", ok, detail)
 
 

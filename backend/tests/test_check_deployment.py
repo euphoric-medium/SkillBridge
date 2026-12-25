@@ -125,8 +125,9 @@ def serve(test_database, monkeypatch):
     monkeypatch.setattr(settings, "rate_limit_enabled", True)
     servers = []
 
-    def _serve(trusted_proxy_hops: int, uvicorn_trusts_forwarded: bool) -> str:
+    def _serve(trusted_proxy_hops: int, uvicorn_trusts_forwarded: bool, client_ip_header: str = "") -> str:
         monkeypatch.setattr(settings, "trusted_proxy_hops", trusted_proxy_hops)
+        monkeypatch.setattr(settings, "client_ip_header", client_ip_header)
         limiter.reset()
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", 0))
@@ -156,9 +157,11 @@ def test_the_real_app_passes_the_api_checks(serve):
         assert result.ok, (result.name, result.detail)
 
 
-@pytest.mark.parametrize("hops, uvicorn_trusts", [(1, False), (0, True)],
-                         ids=["one hop too many", "uvicorn trusts every forwarded address"])
-def test_trusting_a_client_written_address_is_caught(serve, hops, uvicorn_trusts):
-    # No proxy in front, yet the client's own X-Forwarded-For decides its address.
-    result = cd.check_rate_limit(serve(trusted_proxy_hops=hops, uvicorn_trusts_forwarded=uvicorn_trusts))
-    assert not result.ok and "TRUSTED_PROXY_HOPS" in result.detail
+@pytest.mark.parametrize("hops, uvicorn_trusts, header", [(1, False, ""), (0, True, ""), (0, False, "CF-Connecting-IP")],
+                         ids=["one hop too many", "uvicorn trusts every forwarded address",
+                              "an edge header with no edge in front"])
+@pytest.mark.parametrize("check", [cd.check_rate_limit, cd.check_match_rate_limit])
+def test_trusting_a_client_written_address_is_caught(serve, check, hops, uvicorn_trusts, header):
+    # No proxy in front, yet a header the client wrote itself decides its address.
+    result = check(serve(trusted_proxy_hops=hops, uvicorn_trusts_forwarded=uvicorn_trusts, client_ip_header=header))
+    assert not result.ok and "CLIENT_IP_HEADER" in result.detail

@@ -47,6 +47,41 @@ def test_a_request_that_skipped_our_proxies_uses_the_connection_address():
     assert client_ip(scope("198.51.100.7", "203.0.113.1"), 2) == "198.51.100.7"
 
 
+def edge(*pairs: tuple[str, str], peer="10.0.0.2") -> dict:
+    return {"client": (peer, 1234), "headers": [(name.encode(), value.encode()) for name, value in pairs]}
+
+
+def test_the_edge_header_is_used_when_set():
+    request = edge(("cf-connecting-ip", "203.0.113.1"), ("x-forwarded-for", "1.1.1.1, 203.0.113.1, 172.70.1.1"))
+    assert client_ip(request, 1, "CF-Connecting-IP") == "203.0.113.1"
+    assert client_ip(request, 1) == "172.70.1.1"  # without it, the Cloudflare address at the end
+
+
+def test_without_the_edge_header_forwarded_for_is_used():
+    assert client_ip(edge(("x-forwarded-for", "203.0.113.1")), 1, "CF-Connecting-IP") == "203.0.113.1"
+    assert client_ip(edge(("cf-connecting-ip", "garbage"), ("x-forwarded-for", "203.0.113.1")), 1,
+                      "CF-Connecting-IP") == "203.0.113.1"
+
+
+def test_only_a_valid_header_name_can_be_configured():
+    from pydantic import ValidationError
+
+    from app.core.config import Settings
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None, client_ip_header="X-Real-IP: 1.2.3.4")
+    assert Settings(_env_file=None, client_ip_header="CF-Connecting-IP").client_ip_header == "CF-Connecting-IP"
+
+
+def test_inventing_an_edge_header_does_not_get_around_the_limit_behind_the_edge(client, limits_on, monkeypatch):
+    """Cloudflare overwrites CF-Connecting-IP, so the value the app sees is always the real one."""
+    monkeypatch.setattr(get_settings(), "client_ip_header", "CF-Connecting-IP")
+    real = {"CF-Connecting-IP": "203.0.113.1", "X-Forwarded-For": "198.51.100.9, 203.0.113.1, 172.70.1.1"}
+    statuses = [client.post(LOGIN, data=BAD_LOGIN, headers={**real, "X-Forwarded-For": f"198.51.100.{n}, 203.0.113.1, "
+                                                                                     f"172.70.1.{n}"}).status_code
+                for n in range(5)]
+    assert statuses == [401, 401, 401, 429, 429]  # Cloudflare's varying addresses don't give new counters
+
+
 def test_addresses_are_normalised():
     assert client_ip(scope("10.0.0.2", "2001:DB8::0001"), 1) == "2001:db8::1"
     assert client_ip(scope("10.0.0.2", " 203.0.113.1 ,"), 1) == "203.0.113.1"

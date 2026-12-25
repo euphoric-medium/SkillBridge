@@ -13,12 +13,17 @@ more every 60 / `per_minute` seconds. Counters live in this process's memory, so
 with several workers each worker counts separately; one worker is the normal
 setup on a small host.
 
-The client address comes from the trusted end of X-Forwarded-For. Every proxy
-appends the address it received the request from, so the last
-TRUSTED_PROXY_HOPS entries were written by proxies we trust and anything to the
-left of them came from the client and could be invented. With
-TRUSTED_PROXY_HOPS=0 the header is ignored and the connection's own address is
-used.
+The client address comes from, in order:
+1. CLIENT_IP_HEADER, when set and present: a header the edge in front of the app
+   writes itself, such as Cloudflare's CF-Connecting-IP. Render runs behind
+   Cloudflare, and its own proxies then add a varying number of Cloudflare
+   addresses to X-Forwarded-For, so no fixed hop count finds the client there.
+2. The trusted end of X-Forwarded-For. Every proxy appends the address it
+   received the request from, so the last TRUSTED_PROXY_HOPS entries were
+   written by proxies we trust and anything to the left of them came from the
+   client and could be invented.
+3. The connection's own address, with TRUSTED_PROXY_HOPS=0 or when the request
+   didn't come through all of those proxies.
 """
 
 import json
@@ -60,8 +65,16 @@ def limits(rule: Rule, settings: Settings) -> tuple[int, int]:
     return settings.rate_limit_heavy_per_minute, settings.rate_limit_heavy_burst
 
 
-def client_ip(scope: dict, trusted_hops: int) -> str:
-    """The client's address, read from the end of X-Forwarded-For written by our own proxies."""
+def client_ip(scope: dict, trusted_hops: int, header: str = "") -> str:
+    """The client's address, from a header our edge writes or the end of X-Forwarded-For."""
+    if header:
+        name = header.lower().encode("latin-1")
+        values = [value for key, value in scope.get("headers", []) if key == name]
+        if values:
+            try:
+                return str(ip_address(values[-1].decode("latin-1").strip()))
+            except ValueError:
+                pass  # not an address: fall back to X-Forwarded-For
     peer = (scope.get("client") or ("unknown",))[0]
     if trusted_hops <= 0:
         return peer
@@ -139,7 +152,7 @@ class RateLimitMiddleware:
             return
 
         user = user_id(scope) if rule.per_user else None
-        client = f"user:{user}" if user else f"ip:{client_ip(scope, settings.trusted_proxy_hops)}"
+        client = f"user:{user}" if user else f"ip:{client_ip(scope, settings.trusted_proxy_hops, settings.client_ip_header)}"
         wait = self.limiter.hit(f"{rule.name}:{client}", *limits(rule, settings))
         if not wait:
             await self.app(scope, receive, send)
