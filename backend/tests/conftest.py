@@ -58,8 +58,18 @@ from sqlalchemy.exc import OperationalError  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
 
 from app.core.database import DatabaseNotConfiguredError, get_db, get_engine  # noqa: E402
+from app.core.rate_limit import limiter  # noqa: E402
 from app.main import app  # noqa: E402
 from app.modules.resumes import processing  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def no_rate_limits(monkeypatch):
+    """Tests sign in far more often than people do: limits are off unless a test turns them on."""
+    monkeypatch.setattr(get_settings(), "rate_limit_enabled", False)
+    limiter.reset()
+    yield
+    limiter.reset()
 
 
 @pytest.fixture(scope="session")

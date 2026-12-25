@@ -85,6 +85,18 @@ class Settings(BaseSettings):
     # Texts per model call. Small batches use less memory and, on CPU, are no slower.
     embedding_batch_size: int = Field(default=8, ge=1)
 
+    # --- Rate limits (app/core/rate_limit.py) ---
+    rate_limit_enabled: bool = True
+    # Proxies in front of the app that append to X-Forwarded-For: 1 behind one
+    # proxy (nginx, Render). 0 ignores the header and uses the connection's address.
+    trusted_proxy_hops: int = Field(default=0, ge=0, le=5)
+    # Sign-in and registration, per client address: `burst` at once, then `per_minute`.
+    rate_limit_auth_per_minute: int = Field(default=10, ge=1)
+    rate_limit_auth_burst: int = Field(default=6, ge=1)
+    # Resume uploads and matching runs, per signed-in user.
+    rate_limit_heavy_per_minute: int = Field(default=6, ge=1)
+    rate_limit_heavy_burst: int = Field(default=4, ge=1)
+
     @property
     def embedding_cache_path(self) -> Path:
         if self.embedding_cache_dir:

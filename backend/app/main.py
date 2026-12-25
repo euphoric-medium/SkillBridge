@@ -12,6 +12,8 @@ from app.core.config import check_settings, get_settings
 from app.core.limits import MULTIPART_OVERHEAD_BYTES, BodySizeLimitMiddleware
 from app.core.logging_config import configure_logging
 from app.core.migrations import check_database_schema
+from app.core.rate_limit import RateLimitMiddleware
+from app.core.security_headers import SecurityHeadersMiddleware
 
 
 def create_app() -> FastAPI:
@@ -33,6 +35,10 @@ def create_app() -> FastAPI:
         message=f"The file is larger than the {settings.resume_max_size_mb} MB limit.",
     )
 
+    # Too many sign-ins, uploads or matches from one client get a 429 before the
+    # body is read. Also inside CORS, so the browser can read the 429.
+    app.add_middleware(RateLimitMiddleware)
+
     # Allow the React (Vite) frontend to call the API from the browser.
     app.add_middleware(
         CORSMiddleware,
@@ -41,6 +47,9 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    # Outermost, so every response gets the headers, including 413, 429 and CORS answers.
+    app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_deployed)
 
     app.include_router(api_router)
     return app

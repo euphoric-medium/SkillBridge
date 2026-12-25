@@ -1,15 +1,22 @@
 """Check a running deployment from the outside, the way a browser reaches it.
 
-The proxy is responsible for HTTPS, the upload limit and rate limiting (see
-docs/DEPLOYMENT.md, section 7). Writing them in a config file doesn't prove
-they work, so this script tries each one against the live site.
+HTTPS, security headers, the upload limit and rate limiting are set up partly
+in the proxy and partly in the app (see docs/DEPLOYMENT.md). Writing them in a
+config file doesn't prove they work, so this script tries each one against the
+live site.
 
     python tools/check_deployment.py https://skillbridge.example.org
+    python tools/check_deployment.py https://skillbridge.example.org --api-url https://api.example.org
+    python tools/check_deployment.py --api-url https://api.example.org      # the API alone
     python tools/check_deployment.py https://skillbridge.example.org --skip-rate-limit
 
-It creates nothing: the oversized upload and the sign-in attempts have no
-valid token or account. The rate-limit check makes about 25 failed sign-in
-attempts, so it can lock you out of signing in from this address for a minute.
+The first form is for a site that serves the React app and the API from one
+address. With --api-url the API is checked at its own address.
+
+It creates nothing: the oversized upload, the sign-in attempts and the matching
+requests have no valid token or account. The rate-limit checks make up to 25
+failed sign-in attempts and up to 15 matching requests, so this address can't
+sign in or match for about a minute afterwards.
 Exit code 0 when every check passes, 1 otherwise. Standard library only.
 """
 
@@ -24,6 +31,8 @@ from urllib.parse import urlencode, urlsplit
 TIMEOUT = 30
 OVERSIZED_BYTES = 7 * 1024 * 1024        # above the app's 5 MB limit and the proxy's ~6 MB
 RATE_LIMIT_ATTEMPTS = 25
+MATCH_LIMIT_ATTEMPTS = 15
+INVENTED_ADDRESS = "198.51.100.23"  # documentation range: never a real client
 PRIVATE_PATHS = ("/.env", "/backend/.env", "/storage/resumes/", "/backend/storage/resumes/", "/resumes/",
                  "/backend/app/main.py", "/.git/config")
 DOCS_PATHS = ("/docs", "/redoc", "/openapi.json", "/api/docs", "/api/openapi.json")
@@ -64,10 +73,14 @@ def check_tls(base: str) -> Result:
     try:
         response = request(base, "GET", "/")
     except ssl.SSLError as error:
-        return Result("HTTPS certificate", False, f"TLS failed: {error.reason or error}")
+        return Result(f"HTTPS certificate ({host(base)})", False, f"TLS failed: {error.reason or error}")
     except OSError as error:
-        return Result("HTTPS certificate", False, f"cannot connect: {error}")
-    return Result("HTTPS certificate", response.status == 200, f"GET / answered {response.status}")
+        return Result(f"HTTPS certificate ({host(base)})", False, f"cannot connect: {error}")
+    return Result(f"HTTPS certificate ({host(base)})", response.status < 500, f"GET / answered {response.status}")
+
+
+def host(base: str) -> str:
+    return urlsplit(base).hostname or base
 
 
 def check_http_redirect(base: str) -> Result:
@@ -75,10 +88,10 @@ def check_http_redirect(base: str) -> Result:
     try:
         response = request(f"http://{host}", "GET", "/api/v1/jobs")
     except OSError:
-        return Result("HTTP redirects to HTTPS", True, "port 80 is closed: nothing is served over plain HTTP")
+        return Result(f"HTTP redirects to HTTPS ({host})", True, "port 80 is closed: nothing is served over plain HTTP")
     location = response.headers.get("location", "")
     ok = response.status in (301, 302, 307, 308) and location.startswith(f"https://{host}")
-    return Result("HTTP redirects to HTTPS", ok, f"{response.status} -> {location or 'no Location header'}")
+    return Result(f"HTTP redirects to HTTPS ({host})", ok, f"{response.status} -> {location or 'no Location header'}")
 
 
 def check_headers(base: str) -> Result:
@@ -90,6 +103,20 @@ def check_headers(base: str) -> Result:
     if response.headers.get("x-content-type-options", "").lower() != "nosniff":
         missing.append("X-Content-Type-Options: nosniff")
     return Result("Security headers", not missing, "missing: " + ", ".join(missing) if missing else "present")
+
+
+def check_api_headers(base: str) -> Result:
+    """The headers the app adds to its own answers (app/core/security_headers.py)."""
+    response = request(base, "GET", "/api/v1/users/me")
+    expected = {"x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "cache-control": "no-store"}
+    missing = [f"{name}: {value}" for name, value in expected.items()
+               if response.headers.get(name, "").lower() != value]
+    if "default-src 'none'" not in response.headers.get("content-security-policy", ""):
+        missing.append("Content-Security-Policy: default-src 'none'")
+    if urlsplit(base).scheme == "https" and "max-age=" not in response.headers.get("strict-transport-security", ""):
+        missing.append("Strict-Transport-Security")
+    return Result("API security headers", not missing,
+                  "missing: " + ", ".join(missing) if missing else f"present on a {response.status} answer")
 
 
 def check_api_reachable(base: str) -> Result:
@@ -110,18 +137,46 @@ def check_upload_limit(base: str) -> Result:
                   f"a 7 MB upload answered {response.status} (expected 413)")
 
 
+def _until_limited(base: str, path: str, body: bytes, headers: dict, attempts: int) -> list[int]:
+    statuses = []
+    for _ in range(attempts):
+        statuses.append(request(base, "POST", path, body=body, headers=headers).status)
+        if statuses[-1] in (429, 503):
+            break
+    return statuses
+
+
+def _limited(statuses: list[int], what: str) -> tuple[bool, str]:
+    if statuses[-1] == 429:
+        return True, f"limited after {len(statuses)} {what} (429)"
+    if statuses[-1] == 503:  # nginx limit_req, unless limit_req_status is set
+        return False, f"answered 503 after {len(statuses)} {what}: the limit should answer 429"
+    return False, f"{len(statuses)} {what}, none limited"
+
+
 def check_rate_limit(base: str) -> Result:
+    """Sign-in is limited, and inventing an X-Forwarded-For address doesn't get round it."""
     form = urlencode({"username": "rate-limit-check@example.invalid", "password": "not-a-real-password"}).encode()
     headers = {"Content-Type": "application/x-www-form-urlencoded"}
-    statuses = []
-    for _ in range(RATE_LIMIT_ATTEMPTS):
-        statuses.append(request(base, "POST", "/api/v1/auth/login", body=form, headers=headers).status)
-        if statuses[-1] in (429, 503):  # nginx limit_req answers 503 unless limit_req_status is set
-            break
-    limited = statuses[-1] in (429, 503)
-    detail = (f"limited after {len(statuses)} attempts ({statuses[-1]})" if limited
-              else f"{len(statuses)} sign-in attempts, none limited")
-    return Result("Sign-in rate limit", limited, detail)
+    statuses = _until_limited(base, "/api/v1/auth/login", form, headers, RATE_LIMIT_ATTEMPTS)
+    ok, detail = _limited(statuses, "sign-in attempts")
+    if not ok:
+        return Result("Sign-in rate limit", False, detail)
+    disguised = request(base, "POST", "/api/v1/auth/login", body=form,
+                        headers={**headers, "X-Forwarded-For": INVENTED_ADDRESS}).status
+    if disguised != 429:
+        return Result("Sign-in rate limit", False,
+                      f"{detail}, but an invented X-Forwarded-For address answered {disguised}: "
+                      "the app trusts too many forwarded addresses (TRUSTED_PROXY_HOPS)")
+    return Result("Sign-in rate limit", True, f"{detail}; an invented X-Forwarded-For address is still limited")
+
+
+def check_match_rate_limit(base: str) -> Result:
+    """Matching runs are limited too. Without a token they are counted by address and answer 401 until then."""
+    statuses = _until_limited(base, "/api/v1/matches", b"{}", {"Content-Type": "application/json"},
+                              MATCH_LIMIT_ATTEMPTS)
+    ok, detail = _limited(statuses, "matching requests")
+    return Result("Matching rate limit", ok, detail)
 
 
 def check_private_paths(base: str) -> Result:
@@ -147,34 +202,53 @@ def check_docs_hidden(base: str) -> Result:
                   "served: " + ", ".join(exposed) if exposed else f"{len(DOCS_PATHS)} paths checked")
 
 
-def run(base: str, rate_limit: bool = True) -> list[Result]:
-    checks = [check_tls, check_http_redirect, check_headers, check_api_reachable, check_private_paths,
-              check_docs_hidden, check_upload_limit]
+def run(site: str | None, api: str | None = None, rate_limit: bool = True) -> list[Result]:
+    """Check the site (React app), the API, or both. With only `site`, the API is under its /api/."""
+    api = api or site
+    checks = []
+    if site:
+        checks += [(check_tls, site), (check_http_redirect, site), (check_headers, site),
+                   (check_private_paths, site)]
+    if api != site:
+        checks += [(check_tls, api), (check_http_redirect, api), (check_private_paths, api)]
+    checks += [(check_api_reachable, api), (check_api_headers, api), (check_docs_hidden, api),
+               (check_upload_limit, api)]
     if rate_limit:
-        checks.append(check_rate_limit)
+        checks += [(check_rate_limit, api), (check_match_rate_limit, api)]
     results = []
-    for check in checks:
+    failed_tls = set()
+    for check, base in checks:
+        if base in failed_tls:
+            continue  # nothing else can be checked at this address without a working HTTPS connection
         try:
             results.append(check(base))
         except OSError as error:
             results.append(Result(check.__name__, False, f"request failed: {error}"))
         if check is check_tls and not results[-1].ok:
-            break  # nothing else can be checked without a working HTTPS connection
+            failed_tls.add(base)
     return results
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("url", help="the site's https:// address, e.g. https://skillbridge.example.org")
-    parser.add_argument("--skip-rate-limit", action="store_true", help="don't make repeated sign-in attempts")
+    parser.add_argument("url", nargs="?", help="the site's https:// address, e.g. https://skillbridge.example.org")
+    parser.add_argument("--api-url", help="the API's own https:// address, when it isn't under the site's /api/")
+    parser.add_argument("--skip-rate-limit", action="store_true",
+                        help="don't make repeated sign-in and matching requests")
     args = parser.parse_args(argv)
+    if not args.url and not args.api_url:
+        parser.error("give the site's https:// address, the API's (--api-url), or both")
 
-    parts = urlsplit(args.url)
-    if parts.scheme != "https" or not parts.hostname:
-        parser.error("give the deployed site's https:// address")
-    base = f"https://{parts.netloc}"
+    def https_base(url: str | None, what: str) -> str | None:
+        if url is None:
+            return None
+        parts = urlsplit(url)
+        if parts.scheme != "https" or not parts.hostname:
+            parser.error(f"give the deployed {what}'s https:// address")
+        return f"https://{parts.netloc}"
 
-    results = run(base, rate_limit=not args.skip_rate_limit)
+    site, api = https_base(args.url, "site"), https_base(args.api_url, "API")
+    results = run(site, api, rate_limit=not args.skip_rate_limit)
     for result in results:
         print(f"{'PASS' if result.ok else 'FAIL'}  {result.name}: {result.detail}")
     failed = [r for r in results if not r.ok]
