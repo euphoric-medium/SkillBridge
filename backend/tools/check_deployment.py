@@ -155,21 +155,26 @@ def _limited(statuses: list[int], what: str) -> tuple[bool, str]:
     return False, f"{len(statuses)} {what}, none limited"
 
 
-def _disguise_detail(base: str, path: str, body: bytes, headers: dict, detail: str) -> tuple[bool, str]:
+def _disguise_detail(base: str, path: str, body: bytes, headers: dict, allowed: int,
+                     detail: str) -> tuple[bool, str]:
     """Once limited, requests claiming other addresses must stay limited.
 
     Three tries, each with a different invented address in every header a client might use to
-    pass one off. The counter refills over time, so one of them may get through honestly; two
-    or more getting through means the app believed the invented address.
+    pass one off. A try got through if it got the answer an allowed request gets (`allowed`);
+    an edge that refuses the forged header outright (Cloudflare answers 403) is fine. The
+    counter refills over time, so one try may get through honestly; two or more means the
+    app believed the invented address.
     """
     answers = [request(base, "POST", path, body=body,
                        headers={**headers, **{name: address for name in DISGUISE_HEADERS}}).status
                for address in INVENTED_ADDRESSES]
-    escaped = sum(status != 429 for status in answers)
+    escaped = answers.count(allowed)
     if escaped >= 2:
         return False, (f"{detail}, but {escaped} of {len(answers)} requests claiming another address got through: "
                        "the app believes a client-written address (TRUSTED_PROXY_HOPS or CLIENT_IP_HEADER)")
-    return True, f"{detail}; invented addresses are still limited"
+    refused = sum(status not in (allowed, 429) for status in answers)
+    note = f" ({refused} refused before the app with {sorted(set(answers) - {allowed, 429})})" if refused else ""
+    return True, f"{detail}; invented addresses are still limited{note}"
 
 
 def check_rate_limit(base: str) -> Result:
@@ -177,18 +182,20 @@ def check_rate_limit(base: str) -> Result:
     path = "/api/v1/auth/login"
     form = urlencode({"username": "rate-limit-check@example.invalid", "password": "not-a-real-password"}).encode()
     headers = {"Content-Type": "application/x-www-form-urlencoded"}
-    ok, detail = _limited(_until_limited(base, path, form, headers, RATE_LIMIT_ATTEMPTS), "sign-in attempts")
+    statuses = _until_limited(base, path, form, headers, RATE_LIMIT_ATTEMPTS)
+    ok, detail = _limited(statuses, "sign-in attempts")
     if ok:
-        ok, detail = _disguise_detail(base, path, form, headers, detail)
+        ok, detail = _disguise_detail(base, path, form, headers, statuses[0], detail)
     return Result("Sign-in rate limit", ok, detail)
 
 
 def check_match_rate_limit(base: str) -> Result:
     """Matching runs are limited too. Without a token they are counted by address and answer 401 until then."""
     path, body, headers = "/api/v1/matches", b"{}", {"Content-Type": "application/json"}
-    ok, detail = _limited(_until_limited(base, path, body, headers, MATCH_LIMIT_ATTEMPTS), "matching requests")
+    statuses = _until_limited(base, path, body, headers, MATCH_LIMIT_ATTEMPTS)
+    ok, detail = _limited(statuses, "matching requests")
     if ok:
-        ok, detail = _disguise_detail(base, path, body, headers, detail)
+        ok, detail = _disguise_detail(base, path, body, headers, statuses[0], detail)
     return Result("Matching rate limit", ok, detail)
 
 

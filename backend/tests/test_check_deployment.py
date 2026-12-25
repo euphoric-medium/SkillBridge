@@ -89,6 +89,15 @@ def test_the_api_check_needs_the_api_behind_the_proxy(proxy):
     assert cd.check_api_reachable(base).ok
 
 
+@pytest.mark.parametrize("answers, ok", [([429, 429, 429], True), ([401, 429, 429], True), ([403, 403, 403], True),
+                                         ([401, 401, 429], False), ([401, 401, 401], False)],
+                         ids=["limited", "one honest refill", "edge refuses forged headers", "two escaped", "all escaped"])
+def test_claiming_another_address_counts_only_real_escapes(monkeypatch, answers, ok):
+    replies = iter(answers)
+    monkeypatch.setattr(cd, "request", lambda *a, **k: cd.Response(next(replies), {}, b""))
+    assert cd._disguise_detail("https://api.example", "/x", b"", {}, 401, "limited")[0] is ok
+
+
 def test_a_limit_that_answers_503_is_reported():
     ok, detail = cd._limited([401, 401, 503], "sign-in attempts")
     assert not ok and "429" in detail
