@@ -4,7 +4,8 @@ Development:  uvicorn app.main:app --reload   (from the backend/ folder)
 Deployment:   see docs/DEPLOYMENT.md
 """
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
@@ -14,6 +15,9 @@ from app.core.logging_config import configure_logging
 from app.core.migrations import check_database_schema
 from app.core.rate_limit import RateLimitMiddleware
 from app.core.security_headers import SecurityHeadersMiddleware
+from app.modules.auth.security import PasswordHashingBusyError
+
+BUSY_RETRY_SECONDS = 5
 
 
 def create_app() -> FastAPI:
@@ -52,6 +56,16 @@ def create_app() -> FastAPI:
     app.add_middleware(SecurityHeadersMiddleware, hsts=settings.is_deployed)
 
     app.include_router(api_router)
+
+    @app.exception_handler(PasswordHashingBusyError)
+    def hashing_busy(request: Request, error: PasswordHashingBusyError) -> JSONResponse:
+        # Too many sign-ins at the same moment: a short wait, not a failure.
+        return JSONResponse(
+            status_code=503,
+            content={"detail": "SkillBridge is busy signing other people in. Please try again in a few seconds."},
+            headers={"Retry-After": str(BUSY_RETRY_SECONDS)},
+        )
+
     return app
 
 

@@ -3,6 +3,9 @@
 Nothing here touches the database or HTTP; that keeps it easy to test and reuse.
 """
 
+import threading
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 
@@ -18,16 +21,45 @@ _hasher = PasswordHasher()
 
 # ---------- Passwords ----------
 
+class PasswordHashingBusyError(Exception):
+    """Every hashing slot stayed taken for PASSWORD_HASH_WAIT_SECONDS. The request should be retried."""
+
+
+@lru_cache
+def _hashing_slots() -> threading.BoundedSemaphore:
+    return threading.BoundedSemaphore(get_settings().password_hash_concurrency)
+
+
+@contextmanager
+def _hashing_slot() -> Iterator[None]:
+    """Hold one of the few hashing slots while Argon2 runs.
+
+    Each hash or check uses about 64 MB of memory for a moment. Without a cap, a
+    burst of sign-ins (from many addresses, so the rate limits don't help) could
+    use more memory than a small server has. Requests beyond the cap wait for a
+    slot, briefly, instead.
+    """
+    slots = _hashing_slots()
+    if not slots.acquire(timeout=get_settings().password_hash_wait_seconds):
+        raise PasswordHashingBusyError
+    try:
+        yield
+    finally:
+        slots.release()
+
+
 def hash_password(password: str) -> str:
     """Return an Argon2id hash. A random salt is generated and stored inside it."""
-    return _hasher.hash(password)
+    with _hashing_slot():
+        return _hasher.hash(password)
 
 
 def verify_password(password: str, password_hash: str) -> bool:
-    try:
-        return _hasher.verify(password_hash, password)
-    except (VerifyMismatchError, VerificationError, InvalidHashError):
-        return False
+    with _hashing_slot():
+        try:
+            return _hasher.verify(password_hash, password)
+        except (VerifyMismatchError, VerificationError, InvalidHashError):
+            return False
 
 
 def password_needs_rehash(password_hash: str) -> bool:
@@ -37,7 +69,7 @@ def password_needs_rehash(password_hash: str) -> bool:
 
 @lru_cache
 def _dummy_hash() -> str:
-    return _hasher.hash("not-a-real-password-used-only-for-timing")
+    return hash_password("not-a-real-password-used-only-for-timing")
 
 
 def spend_verification_time(password: str) -> None:

@@ -79,6 +79,8 @@ Settings are environment variables. Keep them in one file that only root can rea
 | `RESUME_MAX_SIZE_MB` | `5` | The app refuses any request body over this plus 1 MB as it arrives. Keep the proxy's limit (section 7) the same. |
 | `TRUSTED_PROXY_HOPS` | `1` | How many proxies in front of the app add to `X-Forwarded-For`; the app reads the client's address from that end of the header. 1 behind nginx. Too high, and a client can pick its own address and escape the rate limits; `check_deployment.py` catches that. |
 | `CLIENT_IP_HEADER` | empty | Behind nginx, leave it empty. On a host behind Cloudflare, such as Render, set `CF-Connecting-IP`: Cloudflare writes it, and the number of `X-Forwarded-For` entries there isn't fixed. Never name a header the client can set itself. |
+| `PASSWORD_HASH_CONCURRENCY` | `2` | How many passwords are hashed or checked at once, each using about 64 MB for a moment. Others wait for a turn. 2 suits a 512 MB server. |
+| `PASSWORD_HASH_WAIT_SECONDS` | `10` | How long a sign-in waits for a turn before getting 503 "busy, try again". |
 | `RATE_LIMIT_ENABLED` | `true` | The app's own rate limits (section 7). |
 | `RATE_LIMIT_AUTH_PER_MINUTE`, `RATE_LIMIT_AUTH_BURST` | `10`, `6` | Sign-in and registration, per address: 6 at once, then 10 a minute. Raise them if a whole class signs in from one college network. |
 | `RATE_LIMIT_HEAVY_PER_MINUTE`, `RATE_LIMIT_HEAVY_BURST` | `6`, `4` | Resume uploads and matching runs, per signed-in user. |
@@ -338,5 +340,5 @@ python backend/tools/check_deployment.py https://<site>.onrender.com --api-url h
 **Limits.**
 - The free API sleeps after 15 minutes without requests. The next request wakes it, which takes about a minute; the site itself loads at once.
 - `/tmp` is wiped whenever the API restarts, redeploys or sleeps, and uploaded resume files go with it. Extracted profiles and match results are in the database and stay. Keep resume files somewhere persistent before this is more than a demo.
-- The instance has 512 MB of memory. One matching run peaks at about 300 MB, and every sign-in needs about 64 MB for password hashing, so a burst of simultaneous sign-ins can still run it out of memory.
+- The instance has 512 MB of memory. One matching run peaks at about 300 MB. Every sign-in needs about 64 MB for password hashing, so only two are hashed at once (`PASSWORD_HASH_CONCURRENCY`): on the development machine, 8 sign-ins at the same moment peaked at 570 MB without that cap and 185 MB with it, and took no longer.
 - Rate-limit counters live in memory and start again after every restart.

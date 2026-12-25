@@ -85,6 +85,12 @@ class Settings(BaseSettings):
     # Texts per model call. Small batches use less memory and, on CPU, are no slower.
     embedding_batch_size: int = Field(default=8, ge=1)
 
+    # --- Password hashing (app/modules/auth/security.py) ---
+    # Each Argon2 hash or check takes about 64 MB for a moment, so only this many run at
+    # once. Others wait up to PASSWORD_HASH_WAIT_SECONDS for a turn, then get a 503.
+    password_hash_concurrency: int = Field(default=2, ge=1, le=16)
+    password_hash_wait_seconds: float = Field(default=10, gt=0, le=60)
+
     # --- Rate limits (app/core/rate_limit.py) ---
     rate_limit_enabled: bool = True
     # Proxies in front of the app that append to X-Forwarded-For: 1 behind one
