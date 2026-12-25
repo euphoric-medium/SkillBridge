@@ -6,5 +6,5 @@ models, add one import line here.
 
 from app.modules.jobs.models import Job, JobSkill  # noqa: F401
 from app.modules.matching.models import MatchResult, MatchRun  # noqa: F401
-from app.modules.resumes.models import ProfileRevision, Resume  # noqa: F401
+from app.modules.resumes.models import ProfileRevision, Resume, ResumeFile  # noqa: F401
 from app.modules.users.models import User  # noqa: F401

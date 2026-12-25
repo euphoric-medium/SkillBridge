@@ -70,6 +70,7 @@ Settings are environment variables. Keep them in one file that only root can rea
 | `DATABASE_URL` | `postgresql+psycopg://skillbridge:<password>@localhost:5432/skillbridge_db` | URL-encode special characters in the password. Database on another machine: add `?sslmode=require`. Not set, or a name ending in `_test`, stops the app. |
 | `CORS_ORIGINS` | `https://<your domain>` | The site's own `https://` origin. `*`, `http://` or localhost stops the app. |
 | `EMBEDDING_ALLOW_DOWNLOAD` | `false` | `true` stops the app. Download the model in section 5. |
+| `RESUME_STORAGE_BACKEND` | `local` | `local` keeps resume files in `RESUME_STORAGE_DIR`. `database` keeps them in the `resume_files` table instead, for hosts whose disk doesn't survive a restart (section 12). |
 | `RESUME_STORAGE_DIR` | `/var/lib/skillbridge/resumes` | Never served by the web server. Not set, a relative path, a folder inside the repository, or one other users can read (anything but `chmod 700`) stops the app. |
 | `EMBEDDING_CACHE_DIR` | `/var/lib/skillbridge/models` | |
 | `EMBEDDING_THREADS` | `1` | CPU threads for the model. `0` lets ONNX Runtime use every core, which only helps on a machine the app has to itself. |
@@ -258,7 +259,7 @@ Then, in a browser on `https://<your domain>`, go through the whole journey with
 
 ## 9. Backups
 
-Back up the database and the resume folder together, from the same point in time. Each resume row refers to a file in the folder, so restoring one without the other breaks them. For example, every night:
+With `RESUME_STORAGE_BACKEND=database` the files are in the database, and `pg_dump` alone covers both. Otherwise, back up the database and the resume folder together, from the same point in time. Each resume row refers to a file in the folder, so restoring one without the other breaks them. For example, every night:
 
 ```sh
 pg_dump --format=custom skillbridge_db > /backups/skillbridge-$(date +%F).dump
@@ -292,7 +293,7 @@ This setup is for one server: resumes live on its local disk and every worker ho
 
 Sessions can't be ended on the server, and there are no refresh tokens, so a token stays valid until it expires after 30 minutes.
 
-Deleting a resume in the app removes its file as well. There's no way to delete an account yet, though, and removing a user or a resume directly in the database leaves the files behind.
+Deleting a resume in the app removes its file as well. There's no way to delete an account yet, though, and removing a user or a resume directly in the database leaves the files behind in a local storage folder. Files kept in the database go with their rows.
 
 PDF reading uses PyMuPDF, which is AGPL-3.0. Running SkillBridge as a public web service means offering its source code to the people who use it.
 
@@ -317,9 +318,12 @@ Free web services have no pre-deploy step, which is why migrations and recovery 
 | `CORS_ORIGINS` | the static site's `https://…onrender.com` address |
 | `EMBEDDING_ALLOW_DOWNLOAD` | `false` (the build command downloads the model) |
 | `EMBEDDING_THREADS` | `1` |
-| `RESUME_STORAGE_DIR` | `/tmp/skillbridge-resumes` (see the limits below) |
+| `RESUME_STORAGE_BACKEND` | `database` |
+| `PASSWORD_HASH_WAIT_SECONDS` | `20` |
 | `CLIENT_IP_HEADER` | `CF-Connecting-IP` |
 | `TRUSTED_PROXY_HOPS` | `1` |
+
+Render's disk is wiped on every restart and deploy, so resume files are kept in Neon, in the `resume_files` table, rather than on disk. Deleting a resume deletes its file in the same transaction.
 
 Render runs behind Cloudflare, and its own proxies add a varying number of Cloudflare addresses to `X-Forwarded-For`, so the client's address has to come from `CF-Connecting-IP`. Cloudflare refuses requests that bring their own. Without that setting the rate limits count per Cloudflare address, not per person.
 
@@ -339,6 +343,6 @@ python backend/tools/check_deployment.py https://<site>.onrender.com --api-url h
 
 **Limits.**
 - The free API sleeps after 15 minutes without requests. The next request wakes it, which takes about a minute; the site itself loads at once.
-- `/tmp` is wiped whenever the API restarts, redeploys or sleeps, and uploaded resume files go with it. Extracted profiles and match results are in the database and stay. Keep resume files somewhere persistent before this is more than a demo.
+- Resume files count towards Neon's free storage (0.5 GB a project when this was written). Resumes are at most 5 MB and usually a few hundred KB, which is plenty for a demo. A site with many users would want object storage instead.
 - The instance has 512 MB of memory. One matching run peaks at about 300 MB. Every sign-in needs about 64 MB for password hashing, so only two are hashed at once (`PASSWORD_HASH_CONCURRENCY`): on the development machine, 8 sign-ins at the same moment peaked at 570 MB without that cap and 185 MB with it, and took no longer.
 - Rate-limit counters live in memory and start again after every restart.

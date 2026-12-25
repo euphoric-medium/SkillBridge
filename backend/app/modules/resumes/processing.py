@@ -61,7 +61,7 @@ def process_resume(resume_id: uuid.UUID) -> None:
         db.commit()
 
         try:
-            data = storage.read_file(resume.storage_key)
+            data = storage.read_file(db, resume.storage_key)
             # Check the file again before parsing (defence in depth).
             validate_resume_file(resume.original_filename, data)
             extracted = extract_text(resume.file_type, data)

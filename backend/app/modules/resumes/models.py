@@ -1,6 +1,7 @@
 """The Resume table: one row per uploaded Original Resume File.
 
-The file itself lives on disk (see storage.py); this row holds its metadata.
+The file itself lives in a folder or in the resume_files table (see storage.py);
+this row holds its metadata.
 """
 
 import uuid
@@ -14,13 +15,14 @@ from sqlalchemy import (
     DateTime,
     ForeignKey,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
     func,
 )
 from sqlalchemy.dialects.postgresql import JSONB
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
 
@@ -60,8 +62,8 @@ class Resume(Base):
     # The name the candidate's file had, cleaned up. Display only: never a path.
     original_filename: Mapped[str] = mapped_column(String(255))
 
-    # Server-generated file name inside the storage folder, e.g. "3f2a...9c.pdf".
-    # Never sent to clients.
+    # Server-generated file name, e.g. "3f2a...9c.pdf": the file's name in the storage
+    # folder, or its row in resume_files. Never sent to clients.
     storage_key: Mapped[str] = mapped_column(String(64), unique=True)
 
     file_type: Mapped[str] = mapped_column(String(10))
@@ -90,6 +92,28 @@ class Resume(Base):
 
     def __repr__(self) -> str:  # no file name in logs (personal data)
         return f"<Resume id={self.id} status={self.status}>"
+
+
+class ResumeFile(Base):
+    """The bytes of one resume file, when RESUME_STORAGE_BACKEND is "database".
+
+    Kept out of the resumes table so listing resumes never reads file contents.
+    Deleting the resume deletes this row too, in the same transaction.
+    """
+
+    __tablename__ = "resume_files"
+
+    storage_key: Mapped[str] = mapped_column(
+        String(64), ForeignKey("resumes.storage_key", ondelete="CASCADE"), primary_key=True
+    )
+    data: Mapped[bytes] = mapped_column(LargeBinary)
+
+    # Never set by the app. It tells SQLAlchemy that the resume row has to be
+    # written before its file row, when both are saved in one commit.
+    resume: Mapped["Resume"] = relationship()
+
+    def __repr__(self) -> str:  # never the contents
+        return f"<ResumeFile {self.storage_key}>"
 
 
 class ProfileRevision(Base):

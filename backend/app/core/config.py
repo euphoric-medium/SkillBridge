@@ -35,6 +35,8 @@ MAX_TOKEN_MINUTES = 24 * 60
 TEST_DATABASE_SUFFIX = "_test"
 LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL")
 _LOCAL_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0", "::1"}
+# Where resume files are kept (app/modules/resumes/storage.py).
+STORAGE_BACKENDS = ("local", "database")
 
 
 class Settings(BaseSettings):
@@ -66,8 +68,10 @@ class Settings(BaseSettings):
     access_token_expire_minutes: int = 30
 
     # --- Resume uploads ---
-    # Folder for uploaded resume files. Must NOT be inside frontend/ or any
-    # folder a web server publishes. Empty means backend/storage/resumes.
+    # "local" keeps the files in RESUME_STORAGE_DIR; "database" in the resume_files table.
+    resume_storage_backend: str = "local"
+    # Folder for uploaded resume files ("local" only). Must NOT be inside frontend/ or
+    # any folder a web server publishes. Empty means backend/storage/resumes.
     resume_storage_dir: str = ""
     resume_max_size_mb: int = 5
 
@@ -186,6 +190,9 @@ def settings_problems(settings: Settings) -> list[str]:
         problems.append("DATABASE_URL is not a valid database URL.")
     if settings.app_env == "test" and settings.database_url and not is_test_database(settings.database_url):
         problems.append(f"APP_ENV=test needs a database whose name ends in {TEST_DATABASE_SUFFIX!r}.")
+    if settings.resume_storage_backend not in STORAGE_BACKENDS:
+        problems.append(f"RESUME_STORAGE_BACKEND must be one of {', '.join(STORAGE_BACKENDS)} "
+                        f"(got {settings.resume_storage_backend!r}).")
     if not settings.is_deployed:
         return problems
 
@@ -199,7 +206,8 @@ def settings_problems(settings: Settings) -> list[str]:
         problems.append("DATABASE_URL is not set.")
     elif is_test_database(settings.database_url):
         problems.append(f"DATABASE_URL points at a test database (name ends in {TEST_DATABASE_SUFFIX!r}).")
-    problems.extend(_storage_problems(settings))
+    if settings.resume_storage_backend == "local":
+        problems.extend(_storage_problems(settings))
     origins = settings.cors_origin_list
     if not origins:
         problems.append("CORS_ORIGINS is empty: list the frontend's https:// origin.")

@@ -72,6 +72,13 @@ def no_rate_limits(monkeypatch):
     limiter.reset()
 
 
+@pytest.fixture(autouse=True)
+def local_resume_storage(monkeypatch):
+    """Resume files go to a local folder in tests, whatever .env says. Tests of the
+    database backend switch it on themselves."""
+    monkeypatch.setattr(get_settings(), "resume_storage_backend", "local")
+
+
 @pytest.fixture(scope="session")
 def test_database():
     """Check which database we are really connected to, then bring it to the latest migration."""
