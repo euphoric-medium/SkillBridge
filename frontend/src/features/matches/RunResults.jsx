@@ -1,11 +1,12 @@
 import { Link } from "react-router";
 
 import { RUN_STATUS } from "@/api/matches";
+import { Banner } from "@/components/Banner/Banner";
 import { Pagination } from "@/components/Pagination/Pagination";
 import { formatDateTime } from "@/features/resumes/resumeDisplay";
 import { cx } from "@/lib/cx";
 import { MatchRow } from "./MatchRow";
-import { SCORE_HELP } from "./matchDisplay";
+import { SCORE_HELP, qualityMessage } from "./matchDisplay";
 import styles from "./RunResults.module.css";
 
 /** Versions and the time of a run, as a margin note (S6). `withTime`: off where the time is shown already. */
@@ -39,6 +40,29 @@ export function RunSkeleton({ label }) {
         ))}
       </div>
     </div>
+  );
+}
+
+/** How close the run's best matches are (backend quality-1), above the list. Nothing for older responses. */
+function Quality({ run }) {
+  const quality = run.match_quality;
+  const message = qualityMessage(quality, run.results.total);
+  if (!message) return null;
+  if (message.kind === "strong") return <p className={styles.quality}>{message.text}</p>;
+  return (
+    <Banner className={styles.qualityBanner}>
+      <p className={styles.qualityTitle}>{message.title}</p>
+      <p>
+        {message.text}
+        {quality.has_unconfirmed_suggestions && (
+          <>
+            {" "}
+            Some skills were suggested from your resume but not accepted, so they aren&rsquo;t counted.{" "}
+            <Link to={`/resumes/${run.resume_id}/profile`}>Review your profile</Link>
+          </>
+        )}
+      </p>
+    </Banner>
   );
 }
 
@@ -81,6 +105,7 @@ export function RunResults({ run, path, page, onPage, dimmed = false }) {
           </>
         )}
       </h2>
+      <Quality run={run} />
       <p className={styles.meaning}>{SCORE_HELP}</p>
       {/* Exactly the backend's order: ranks are never re-sorted here. */}
       <ol className={styles.list} aria-label="Ranked jobs">

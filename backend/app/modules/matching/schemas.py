@@ -6,6 +6,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict
 
 from app.modules.ai.explanations.service import MatchExplanation
+from app.modules.ai.match_quality.service import MatchQuality, MatchTier
 from app.modules.ai.ranking.service import SCORE_MEANING
 from app.modules.ai.skill_matching.service import MatchedSkill
 from app.modules.jobs.models import EmploymentType, ExperienceLevel, JobCategory, JobStatus
@@ -49,6 +50,7 @@ class MatchResultOut(BaseModel):
     missing_preferred: list[str]
     unconfirmed_inferred: list[str]  # suggested skills not confirmed by the candidate: not counted
     explanation: MatchExplanation  # structured, template-based (see ai/explanations)
+    match_tier: MatchTier  # strong / partial / weak, worked out on read (see ai/match_quality)
 
 
 class MatchResultPage(BaseModel):
@@ -82,6 +84,8 @@ class MatchRunSummary(BaseModel):
 
 class MatchRunDetail(MatchRunSummary):
     results: MatchResultPage  # empty unless the run is completed
+    # Over ALL the run's results, not only this page; None unless completed with results.
+    match_quality: MatchQuality | None = None
 
 
 class MatchRunPage(BaseModel):

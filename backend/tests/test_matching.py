@@ -16,6 +16,7 @@ from app.modules.ai.embeddings.base import EmbeddingModelUnavailableError
 from app.modules.ai.embeddings.config import EmbeddingModelConfig
 from app.modules.ai.embeddings.onnx_embedder import OnnxEmbedder
 from app.modules.ai.embeddings.service import EmbeddingService
+from app.modules.ai.match_quality.service import QUALITY_VERSION, job_tier
 from app.modules.ai.ranking.service import HYBRID_ALGORITHM_VERSION
 from app.modules.ai.skill_matching.service import SKILLS_ALGORITHM_VERSION
 from app.modules.jobs import service as job_service
@@ -290,6 +291,56 @@ def test_results_pagination(client, owner, resume_id, three_jobs):
     page2 = client.get(f"{MATCHES}/{body['id']}?page=2&page_size=1", headers=owner).json()["results"]
     assert (page2["total"], page2["pages"], [r["rank"] for r in page2["items"]]) == (3, 3, [2])
     assert page2["items"][0] == body["results"]["items"][1]
+
+
+# ---------- match quality (worked out on read, from the stored scores) ----------
+
+def test_each_result_has_the_tier_of_its_stored_scores(client, owner, resume_id, three_jobs):
+    body = start(client, owner, resume_id).json()
+    items = body["results"]["items"]
+    for r in items:
+        assert r["match_tier"] == job_tier(r["required_coverage"], r["semantic_score"])
+    no_skills = next(r for r in items if r["job"]["title"] == "Graduate Trainee")
+    assert no_skills["match_tier"] in {"partial", "weak"}  # no required skills: never strong
+    quality = body["match_quality"]
+    assert quality["version"] == QUALITY_VERSION
+    tiers = [r["match_tier"] for r in items]
+    assert (quality["strong_count"], quality["partial_count"]) == (tiers.count("strong"), tiers.count("partial"))
+    # The sample resume's JavaScript is only a suggestion: the run says so, for a profile-review prompt.
+    assert quality["has_unconfirmed_suggestions"] is True
+
+
+def test_quality_covers_every_result_not_only_the_page(client, owner, resume_id, three_jobs, monkeypatch):
+    monkeypatch.setattr(matching_service, "job_tier",
+                        lambda coverage, semantic: "strong" if coverage == 100 else "partial" if coverage else "weak")
+    body = start(client, owner, resume_id).json()
+    last = client.get(f"{MATCHES}/{body['id']}?page=3&page_size=1", headers=owner).json()
+    assert len(last["results"]["items"]) == 1
+    assert last["match_quality"] == body["match_quality"]  # the same on every page
+    assert (body["match_quality"]["state"], body["match_quality"]["strong_count"],
+            body["match_quality"]["partial_count"]) == ("strong", 1, 1)  # Java backend 100%, frontend 50%
+
+
+@pytest.mark.parametrize(("tier", "state"), [("partial", "partial"), ("weak", "none")])
+def test_run_state_without_a_strong_job(client, owner, resume_id, three_jobs, monkeypatch, tier, state):
+    monkeypatch.setattr(matching_service, "job_tier", lambda coverage, semantic: tier)
+    body = start(client, owner, resume_id).json()
+    assert body["match_quality"]["state"] == state
+    assert body["results"]["total"] == 3  # nothing is hidden, whatever the state
+    assert {r["match_tier"] for r in body["results"]["items"]} == {tier}
+
+
+def test_no_quality_without_results(client, owner, resume_id, catalogue):
+    body = start(client, owner, resume_id).json()
+    assert body["status"] == "completed" and body["results"]["total"] == 0
+    assert body["match_quality"] is None
+
+
+def test_no_quality_for_a_failed_run(client, owner, resume_id, three_jobs, monkeypatch):
+    broken = fake_embeddings(BrokenModel())
+    monkeypatch.setattr(matching_service, "get_embedding_service", lambda: broken)
+    run_id = start(client, owner, resume_id).json()["detail"]["match_run_id"]
+    assert client.get(f"{MATCHES}/{run_id}", headers=owner).json()["match_quality"] is None
 
 
 # ---------- failures ----------

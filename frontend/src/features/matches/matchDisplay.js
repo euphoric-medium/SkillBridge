@@ -27,6 +27,37 @@ export function coverage(matched, missing) {
   return related === 0 ? exact : `${exact}, plus ${related} related (counts as half)`;
 }
 
+/** Row tags for the backend's match tier (quality-1); a weak match has no tag. */
+export const TIER_LABELS = { strong: "Strong match", partial: "Partial match" };
+
+const jobs = (n) => `${n} ${n === 1 ? "job" : "jobs"}`;
+
+/**
+ * What the backend's run-level match quality means, in words (null: nothing to say, e.g. an older run).
+ * `total`: how many jobs the run ranked. Never a chance of being hired: only how close the matches are.
+ */
+export function qualityMessage(quality, total) {
+  if (!quality) return null;
+  if (quality.state === "strong") {
+    return {
+      kind: "strong",
+      text: `${jobs(quality.strong_count)} ${quality.strong_count === 1 ? "has" : "have"} every required skill and a closely related description.`,
+    };
+  }
+  if (quality.state === "partial") {
+    return {
+      kind: "partial",
+      title: "No strong match in this run",
+      text: `${quality.partial_count === 1 ? "The closest job shares" : `The closest ${quality.partial_count} jobs share`} some of your required skills. Each row shows what's missing.`,
+    };
+  }
+  return {
+    kind: "none",
+    title: "No close match in this run",
+    text: `None of the ${jobs(total)} ranked closely match your profile. They're still listed in order, so you can see the nearest ones.`,
+  };
+}
+
 /** The evidence rows for the table: matched first, then missing, required before preferred. */
 export function evidenceRows(explanation) {
   const matched = (list, need) =>

@@ -6,7 +6,7 @@ import { AppRoutes } from "@/App";
 import { AuthProvider } from "@/auth/AuthProvider";
 import { saveSession } from "@/auth/tokenStorage";
 import { fakeBackend, json, okMe } from "@/test/fakeBackend";
-import { RESUME, RUN, explicit, job, related, resume, result, run, summary } from "@/test/matchFixtures";
+import { RESUME, RUN, explicit, job, quality, related, resume, result, run, summary } from "@/test/matchFixtures";
 
 const profileOut = (revision_number = 2, status = "confirmed") => ({ resume_id: RESUME, is_latest: true, revision: { revision_number, status }, profile: {} });
 
@@ -123,6 +123,50 @@ describe("ranked results", () => {
     expect(screen.getByText(/profile revision 2 · file 013d22ed5640 · all-MiniLM-L6-v2@1110a243fdf4/)).toBeTruthy();
     // Relevance only: no wording about chances or likelihood of being hired (PRD FR-REC-05).
     expect(document.body.textContent).not.toMatch(/chance|likelihood|likely to be/i);
+  });
+
+  it("says when strong matches exist and tags each row with its tier, in words", async () => {
+    const items = [result(1, { match_tier: "strong" }), result(2, { match_tier: "partial" }), result(3, { match_tier: "weak" })];
+    backend({ runs: [run({ items, match_quality: quality("strong", { strong: 1, partial: 1 }) })] });
+    renderAt(`/matches/${RUN}`);
+    await screen.findByRole("heading", { level: 1, name: "Matches for Asha_Resume.docx" });
+    expect(screen.getByText("1 job has every required skill and a closely related description.")).toBeTruthy();
+    expect(screen.queryByText(/No strong match|No close match/)).toBeNull();
+    expect(within(rows()[0]).getByText("Strong match")).toBeTruthy();
+    expect(within(rows()[1]).getByText("Partial match")).toBeTruthy();
+    expect(within(rows()[2]).queryByText(/Strong match|Partial match/)).toBeNull();
+  });
+
+  it("says there is no strong match, keeps every result, and points to unaccepted suggestions", async () => {
+    const items = [result(1, { match_tier: "partial" }), result(2, { match_tier: "partial" }), result(3)];
+    backend({ runs: [run({ items, match_quality: quality("partial", { partial: 2, suggestions: true }) })] });
+    renderAt(`/matches/${RUN}`);
+    await screen.findByRole("heading", { level: 1, name: "Matches for Asha_Resume.docx" });
+    const note = screen.getByText("No strong match in this run").closest("[role=status]");
+    expect(note.textContent).toContain("The closest 2 jobs share some of your required skills. Each row shows what's missing.");
+    expect(note.textContent).toContain("Some skills were suggested from your resume but not accepted");
+    expect(within(note).getByRole("link", { name: "Review your profile" }).getAttribute("href")).toBe(`/resumes/${RESUME}/profile`);
+    expect(rows()).toHaveLength(3); // nothing is hidden
+    expect(screen.queryByText(/every required skill and a closely related/)).toBeNull();
+  });
+
+  it("says when no job in the run is a close match, and still lists them in order", async () => {
+    backend({ runs: [run({ match_quality: quality("none") })] });
+    renderAt(`/matches/${RUN}`);
+    await screen.findByRole("heading", { level: 1, name: "Matches for Asha_Resume.docx" });
+    const note = screen.getByText("No close match in this run").closest("[role=status]");
+    expect(note.textContent).toContain("None of the 3 jobs ranked closely match your profile.");
+    expect(within(note).queryByRole("link")).toBeNull(); // no unaccepted suggestions in this run
+    expect(rows().map((li) => li.querySelector("h3").textContent)).toEqual(["Job 1", "Job 2", "Job 3"]); // the backend's order
+    expect(document.body.textContent).not.toMatch(/chance|likelihood|likely to be/i);
+  });
+
+  it("shows no quality message for a response without one (runs read by an older backend)", async () => {
+    backend({ runs: [run()] });
+    renderAt(`/matches/${RUN}`);
+    await screen.findByRole("heading", { level: 1, name: "Matches for Asha_Resume.docx" });
+    expect(screen.queryByText(/No strong match|No close match|every required skill and a closely related/)).toBeNull();
+    expect(screen.queryByText(/Strong match|Partial match/)).toBeNull();
   });
 
   it("counts a related match apart from exact matches, as the backend scores it", async () => {

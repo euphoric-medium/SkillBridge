@@ -44,6 +44,22 @@
   font-size: var(--font-size-300);
 }
 
+/* Match quality (backend quality-1): a plain line when strong matches exist, a note when they don't. */
+.quality {
+  max-width: var(--prose-max);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-300);
+}
+
+.qualityBanner {
+  max-width: var(--prose-max);
+  margin-top: var(--space-3);
+}
+
+.qualityTitle {
+  font-weight: var(--font-weight-medium);
+}
+
 .list {
   list-style: none;
 }

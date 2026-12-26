@@ -60,6 +60,7 @@
   margin-top: var(--space-2);
 }
 
+.tier,
 .sample,
 .closed {
   padding: 0 var(--space-2);
@@ -72,6 +73,11 @@
 
 .closed {
   border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+/* Tiers differ by their words; a strong match reads in full ink, a partial one muted. */
+.tier.strong {
   color: var(--color-text);
 }
 

@@ -58,6 +58,7 @@ export function result(rank, { score = 80, jobOverrides = {}, ...overrides } = {
     matched_preferred: matchedPreferred.map(strip),
     missing_preferred: missingPreferred,
     unconfirmed_inferred: overrides.unconfirmed_inferred ?? ["JavaScript"],
+    match_tier: overrides.match_tier ?? "weak", // quality-1; "weak" shows no tag
     explanation: {
       version: "explanation-1",
       summary: `Ranked ${rank} of 3 jobs in this run, with a relevance score of ${score.toFixed(1)}/100.`,
@@ -93,7 +94,14 @@ export function run({ id = RUN, items = [result(1, { score: 80 }), result(2, { s
     created_at: "2026-12-24T08:34:43Z", started_at: "2026-12-24T08:34:44Z", completed_at: "2026-12-24T08:36:13Z",
     score_meaning: "Relevance to the candidate's profile, not a probability of being hired.",
     results: { items, total: items.length, page: 1, page_size: 20, pages: 1 },
+    match_quality: null, // as in a response from before quality-1; tests set it where it matters
     ...overrides,
   };
 }
-export const summary = ({ results, ...rest }) => rest;
+export const summary = ({ results, match_quality, ...rest }) => rest;
+
+/** The backend's run-level match quality (quality-1). */
+export const quality = (state, { strong = 0, partial = 0, suggestions = false } = {}) => ({
+  state, strong_count: strong, partial_count: partial, has_unconfirmed_suggestions: suggestions,
+  version: "quality-1 (strong: all required skills and semantic 60+; partial: a third of required skills and semantic 52.5+; uncalibrated)",
+});

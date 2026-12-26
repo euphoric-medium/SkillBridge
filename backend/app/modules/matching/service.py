@@ -27,6 +27,7 @@ from app.modules.ai.embeddings.config import EmbeddingModelConfig
 from app.modules.ai.embeddings.service import EmbeddingService, get_embedding_service
 from app.modules.ai.embeddings.text import JOB_TEXT_VERSION, RESUME_TEXT_VERSION, resume_text
 from app.modules.ai.explanations.service import MatchExplanation, explain
+from app.modules.ai.match_quality.service import MatchQuality, job_tier, run_quality
 from app.modules.ai.ranking.service import HYBRID_ALGORITHM_VERSION, RankedJob, rank_jobs, score_job
 from app.modules.ai.skill_matching.service import SKILLS_ALGORITHM_VERSION
 from app.modules.jobs import service as job_service
@@ -254,9 +255,10 @@ def get_run(db: Session, owner: User, run_id: uuid.UUID, pagination: Pagination)
     if row is None:
         raise MatchRunNotFoundError
     run = row[0]
-    total, items = 0, []
+    total, items, quality = 0, [], None
     if run.status == MatchRunStatus.COMPLETED.value:  # results are only visible once completed
         total = run.result_count
+        quality = _quality(db, run.id)
         results = db.execute(
             select(MatchResult, Job).join(Job, Job.id == MatchResult.job_id)
             .where(MatchResult.match_run_id == run.id).order_by(MatchResult.rank)
@@ -267,7 +269,16 @@ def get_run(db: Session, owner: User, run_id: uuid.UUID, pagination: Pagination)
         **_summary(*row).model_dump(),
         results=MatchResultPage(items=items, total=total, page=pagination.page,
                                 page_size=pagination.page_size, pages=_pages(total, pagination.page_size)),
+        match_quality=quality,
     )
+
+
+def _quality(db: Session, run_id: uuid.UUID) -> MatchQuality | None:
+    """The run's match quality, from the scores stored for ALL its results (not one page)."""
+    rows = db.execute(select(MatchResult.required_coverage, MatchResult.semantic_score, MatchResult.skills)
+                      .where(MatchResult.match_run_id == run_id)).all()
+    return run_quality((job_tier(coverage, semantic) for coverage, semantic, _ in rows),
+                       has_unconfirmed_suggestions=any(skills.get("unconfirmed_inferred") for _, _, skills in rows))
 
 
 def _result_out(result: MatchResult, job: Job) -> MatchResultOut:
@@ -283,6 +294,7 @@ def _result_out(result: MatchResult, job: Job) -> MatchResultOut:
         preferred_coverage=result.preferred_coverage,
         skill_score=result.skill_score,
         explanation=result.explanation,
+        match_tier=job_tier(result.required_coverage, result.semantic_score),
         **result.skills,
     )
 

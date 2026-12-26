@@ -5,7 +5,7 @@ import { Link } from "react-router";
 import { EVIDENCE } from "@/components/SkillChip/SkillChip";
 import { employmentLabel, experienceLabel, placeLabel } from "@/features/jobs/jobDisplay";
 import { cx } from "@/lib/cx";
-import { SCORE_HELP, breakdownStatement, coverage, evidenceRows, isRelated, quoteLine, scoreNumber } from "./matchDisplay";
+import { SCORE_HELP, TIER_LABELS, breakdownStatement, coverage, evidenceRows, isRelated, quoteLine, scoreNumber } from "./matchDisplay";
 import styles from "./MatchRow.module.css";
 
 /** The overall score (S4 without a category: the backend defines none yet), with its help text. */
@@ -211,6 +211,9 @@ export function MatchRow({ result, resumeId, from }) {
             {experienceLabel(job.experience_level)} · {employmentLabel(job.employment_type)}
           </p>
           <p className={styles.tags}>
+            {TIER_LABELS[result.match_tier] && (
+              <span className={cx(styles.tier, styles[result.match_tier])}>{TIER_LABELS[result.match_tier]}</span>
+            )}
             {!active && <span className={styles.closed}>No longer open</span>}
             {job.is_sample && <span className={styles.sample}>Sample listing</span>}
           </p>
