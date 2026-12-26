@@ -22,7 +22,7 @@ A small evaluation set of 14 fictional candidates compares this hybrid ranking w
 
 The backend is a FastAPI app on PostgreSQL. It handles accounts and sign-in, resume upload with file validation, parsing into a profile, and profile review with a full revision history. It also has the job catalogue with search and filters, and matching, whose results and history are stored and can't be changed afterwards.
 
-The frontend is React with Vite. It has a public landing page with a small sample you can click through, sign-in and registration, resume upload, profile review, the job catalogue, and match results with the resume lines behind each matched skill. You can delete a resume, or your whole account, from inside the app.
+The frontend is React with Vite. It has a public landing page with a small sample you can click through, sign-in and registration, resume upload, profile review, the job catalogue, and match results with the resume lines behind each matched skill. You can delete a resume, or your whole account, from inside the app. There's a light and a dark theme: the site starts with whichever your device uses, and the switch in the header changes it and remembers your choice.
 
 The job catalogue is currently 32 sample listings with fictional companies, flagged as samples in the API. Loading real jobs from an external provider is planned but not started; no provider has been chosen.
 
