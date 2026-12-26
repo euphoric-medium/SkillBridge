@@ -16,7 +16,8 @@ from app.modules.profiles.schemas import (
     StructuredProfile,
 )
 from app.modules.resumes.parsing.schemas import Evidence
-from evaluation.quality_audit.evidence_eval import check, explain_case
+from evaluation.quality_audit.evidence_eval import check, check_boundary, explain_case
+from evaluation.quality_audit.evidence_gold_boundary import CASES as BOUNDARY_CASES
 from evaluation.quality_audit.evidence_gold import CASES
 
 
@@ -118,3 +119,15 @@ def test_explanation_2_results_still_load():
     assert s.evidence_strength is None and s.primary_evidence is None
     assert s.supporting_entries[0].origin == "extracted" and not s.supporting_entries[0].edited
     assert "primary_evidence" in MatchExplanation.model_json_schema()["$defs"]["SkillExplanation"]["properties"]
+
+
+@pytest.mark.parametrize("case", BOUNDARY_CASES, ids=[c.id for c in BOUNDARY_CASES])
+def test_boundary_golden_set(case):
+    assert check_boundary(case) == []
+
+
+def test_git_is_not_found_in_github():
+    profile = StructuredProfile(skills=[_explicit("Git", "Skills: Git")],
+                                experience=[_exp(["Wrote GitHub Actions workflows and GitHub Pages sites."])])
+    s = _explain(profile, "Git")
+    assert s.evidence_strength == "listed" and not s.supporting_entries

@@ -233,20 +233,35 @@ describe("ranked results", () => {
       { ...explicit("Kotlin", "Kotlin, Android, Git", "skills"), resume_evidence: [{ section: "skills", text: "Kotlin, Android, Git" }, { section: "summary", text: "Android developer building apps in Kotlin." }] },
       "work",
       { section: "projects", text: "Android app in Kotlin with offline storage.", entry_id: "p1", entry_label: "Expense Tracker App" },
-      [{ entry_id: "p1", label: "Expense Tracker App" }, { entry_id: "p2", label: "Notes App" }, { entry_id: "p3", label: "Cluster lab", origin: "candidate" }],
+      [
+        { entry_id: "p1", label: "Expense Tracker App" },
+        { entry_id: "p2", label: "Notes App" },
+        { entry_id: "p3", label: "Cluster lab", origin: "candidate" },
+        { entry_id: "p4", label: "Weather App", edited: true },
+      ],
     );
     const git = selected(explicit("Git", "Kotlin, Android, Git", "skills"), "listed", { section: "skills", text: "Kotlin, Android, Git" });
+    const java = selected(
+      { ...explicit("Java", "MCA graduate interested in Java.", "summary"), resume_evidence: [{ section: "summary", text: "MCA graduate interested in Java." }] },
+      "mentioned",
+      { section: "summary", text: "MCA graduate interested in Java." },
+    );
+    const docker = selected(
+      { ...explicit("Docker", "", "skills"), provenance: "candidate_added", provenance_label: "Added by you", resume_evidence: [] },
+      "none",
+      null,
+    );
     const sql = selected(
       { ...explicit("SQL", "• Designed PostgreSQL tables.", "experience"), provenance: "inferred_accepted", provenance_label: "Inferred, accepted by you", inferred_from: ["PostgreSQL"], inference_reason: "Queried with SQL." },
       "work",
       { section: "experience", text: "Designed PostgreSQL tables.", entry_id: "e1", entry_label: "Intern at Acme", skill: "PostgreSQL" },
     );
-    const item = result(1, { matched_required: [kotlin, git, sql], missing_required: [], matched_preferred: [], missing_preferred: [], unconfirmed_inferred: [] });
+    const item = result(1, { matched_required: [kotlin, git, sql, java, docker], missing_required: [], matched_preferred: [], missing_preferred: [], unconfirmed_inferred: [] });
     backend({ runs: [run({ items: [item] })] });
     renderAt(`/matches/${RUN}`);
     await screen.findByRole("heading", { level: 1, name: "Matches for Asha_Resume.docx" });
     fireEvent.click(within(rows()[0]).getByRole("button", { name: "Why this match for Job 1" }));
-    const [kotlinRow, gitRow, sqlRow] = within(within(rows()[0]).getByRole("table")).getAllByRole("row").slice(1);
+    const [kotlinRow, gitRow, sqlRow, javaRow, dockerRow] = within(within(rows()[0]).getByRole("table")).getAllByRole("row").slice(1);
 
     const k = within(kotlinRow);
     expect(k.getByText("Appears in your project: Expense Tracker App")).toBeTruthy();
@@ -258,7 +273,11 @@ describe("ranked results", () => {
     // The quoted entry isn't named again; the candidate's own project is named as theirs.
     expect(kotlinRow.textContent).toContain("Also in: Notes App");
     expect(kotlinRow.textContent).not.toContain("Also in: Expense Tracker App");
-    expect(kotlinRow.textContent).toContain("Also in entries you added or edited: Cluster lab");
+    expect(kotlinRow.textContent).toContain("Also in entries you added: Cluster lab");
+    expect(kotlinRow.textContent).toContain("Also in entries you edited: Weather App");
+    // Neither of the candidate's own entries is listed with the resume's.
+    const resumeEntries = [...kotlinRow.querySelectorAll("p")].find((p) => p.textContent.startsWith("Also in: "));
+    expect(resumeEntries.textContent).toBe("Also in: Notes App");
 
     expect(within(gitRow).getByText("Listed in your Skills section only")).toBeTruthy();
     expect(gitRow.querySelector("details")).toBeNull(); // the only line is the quoted one
@@ -266,6 +285,10 @@ describe("ranked results", () => {
     // An accepted suggestion's line names its source skill, and the label says so.
     expect(within(sqlRow).getByText("PostgreSQL appears in your experience: Intern at Acme")).toBeTruthy();
     expect(sqlRow.textContent).toContain("Inferred from PostgreSQL: Queried with SQL.");
+
+    expect(within(javaRow).getByText("Mentioned in your summary, not in any experience or project entry")).toBeTruthy();
+    expect(within(dockerRow).getByText("No resume evidence available")).toBeTruthy();
+    expect(dockerRow.querySelector("blockquote")).toBeNull(); // nothing is quoted for a skill the candidate added
   });
 
   it("opens a job from a result and comes back to the same results", async () => {

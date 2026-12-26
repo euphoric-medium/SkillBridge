@@ -4,7 +4,8 @@ Run from backend/:   python -m evaluation.quality_audit.evidence_eval
 
 1. Golden set (evidence_gold.py): each case is run through the real parser,
    skill matching and explain(); the quoted line and strength must match.
-   No embedding model is needed for this part (tests/test_evidence_gold.py runs it).
+   No embedding model is needed for this part (tests/test_evidence_selection.py runs it,
+   with the boundary cases of evidence_gold_boundary.py through check_boundary()).
 2. Audit: the 18 qa-eval resumes against the 32 sample jobs with the real model,
    counting where each matched skill's quote comes from and checking that no
    quote fails to name its skill, no candidate-written entry is quoted, and no
@@ -58,13 +59,34 @@ def case_profile(case: GoldCase):
     return profile
 
 
-def explain_case(case: GoldCase):
+def explain_job(case: GoldCase):
+    """The whole explanation for a one-skill job requiring the case's skill."""
     profile = case_profile(case)
     job = SimpleNamespace(id=f"gold-{case.id}", title="Gold job", description="",
                           skills=[SimpleNamespace(name=case.skill, importance="required")])
     ranked = rank_jobs([combine(job.id, SemanticSimilarity(0.5, _MODEL), match_skills(profile, job))])
-    explanation = explain(ranked, profile, {job.id: job})[job.id]
+    return explain(ranked, profile, {job.id: job})[job.id]
+
+
+def explain_case(case: GoldCase):
+    explanation = explain_job(case)
     return next((s for s in explanation.matched_required if s.skill == case.skill), None)
+
+
+def check_boundary(case: GoldCase) -> list[str]:
+    """Like check(), with the extra "not_counted" strength of evidence-gold-1b."""
+    explanation = explain_job(case)
+    s = next((s for s in explanation.matched_required if s.skill == case.skill), None)
+    if case.strength != "not_counted":
+        return check(case, s)
+    problems = []
+    if s is not None:
+        problems.append("unaccepted suggestion counted as matched")
+    if case.skill not in explanation.missing_required:
+        problems.append("not in the missing list")
+    if case.skill not in explanation.unconfirmed_inferred:
+        problems.append('not reported as "suggested but not accepted"')
+    return problems
 
 
 def check(case: GoldCase, s) -> list[str]:

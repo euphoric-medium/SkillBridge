@@ -113,8 +113,11 @@ function SelectedEvidence({ s }) {
         </details>
       )}
       {entries.resume.length > 0 && <p className={styles.entries}>Also in: {entries.resume.map((e) => e.label).join("; ")}</p>}
-      {entries.own.length > 0 && (
-        <p className={styles.entries}>Also in entries you added or edited: {entries.own.map((e) => e.label).join("; ")}</p>
+      {entries.added.length > 0 && (
+        <p className={styles.entries}>Also in entries you added: {entries.added.map((e) => e.label).join("; ")}</p>
+      )}
+      {entries.edited.length > 0 && (
+        <p className={styles.entries}>Also in entries you edited: {entries.edited.map((e) => e.label).join("; ")}</p>
       )}
     </>
   );

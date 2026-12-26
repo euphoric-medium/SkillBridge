@@ -4,6 +4,7 @@ Most tests use a fast fake embedding model so they don't depend on downloaded
 weights; one test runs the real model if it is cached.
 """
 
+import copy
 import uuid
 from dataclasses import replace
 
@@ -526,6 +527,46 @@ def test_explanations_are_stored_and_consistent_with_results(client, db, owner, 
         assert e["unconfirmed_inferred"] == item["unconfirmed_inferred"]
         for s in e["matched_required"] + e["matched_preferred"]:
             assert s["provenance"] in {"explicit", "inferred_accepted", "candidate_added"}
+            # explanation-3: one chosen line, with its strength; it is one of the stored resume lines.
+            assert s["evidence_strength"] in {"work", "mentioned", "listed", "none"}
+            p = s["primary_evidence"]
+            assert (p is None) == (s["evidence_strength"] == "none")
+            if p is not None:
+                assert any(p["text"] in line["text"] for line in s["resume_evidence"]) or p["entry_id"]
+            assert all({"origin", "edited"} <= set(entry) for entry in s["supporting_entries"])
+
+
+def test_stored_explanation_2_results_still_load_through_the_api(client, db, owner, resume_id, three_jobs,
+                                                                 monkeypatch):
+    # Stored results can't be changed, so store them the way explanation-2 wrote them.
+    def as_explanation_2(explanation):
+        old = copy.deepcopy(explanation)
+        old["version"] = "explanation-2"
+        for s in old["matched_required"] + old["matched_preferred"]:
+            del s["evidence_strength"], s["primary_evidence"]
+            for entry in s["supporting_entries"]:
+                del entry["origin"], entry["edited"]
+        return old
+
+    real_row = matching_service._result_row
+
+    def old_row(run, ranked, explanation):
+        row = real_row(run, ranked, explanation)
+        row.explanation = as_explanation_2(row.explanation)
+        return row
+
+    monkeypatch.setattr(matching_service, "_result_row", old_row)
+    body = start(client, owner, resume_id).json()
+    again = client.get(f"{MATCHES}/{body['id']}", headers=owner)
+    assert again.status_code == 200
+    items = again.json()["results"]["items"]
+    assert items and any(item["explanation"]["matched_required"] for item in items)
+    for item in items:
+        e = item["explanation"]
+        assert e["version"] == "explanation-2"
+        for s in e["matched_required"] + e["matched_preferred"]:
+            assert s["evidence_strength"] is None and s["primary_evidence"] is None
+            assert all(entry["origin"] == "extracted" and not entry["edited"] for entry in s["supporting_entries"])
 
 
 def test_explanations_do_not_change_when_the_job_changes_later(client, db, owner, resume_id, three_jobs):

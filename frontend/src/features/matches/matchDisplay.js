@@ -82,12 +82,13 @@ const PLACES = { summary: "summary", certifications: "certifications", header: "
 
 /**
  * explanation-3: where the quoted line comes from, in words ("Appears in your project: Shop App").
- * Null for explanation-2 results, which have no evidence_strength, and when nothing is quoted.
+ * Null for explanation-2 results, which have no evidence_strength.
  * For an accepted suggestion or a related match the line names the source skill, so the label says so.
  */
 export function strengthLabel(s) {
   const p = s.primary_evidence;
-  if (!s.evidence_strength || !p) return null;
+  if (!s.evidence_strength) return null;
+  if (!p) return "No resume evidence available";
   const own = p.skill === s.skill || p.skill === s.candidate_skill;
   const subject = (verb, is = "") => (own ? verb.charAt(0).toUpperCase() + verb.slice(1) : `${p.skill} ${is}${verb}`);
   if (s.evidence_strength === "work") {
@@ -95,7 +96,7 @@ export function strengthLabel(s) {
     return `${subject("appears")} in ${where}${p.entry_label ? `: ${p.entry_label}` : ""}`;
   }
   if (s.evidence_strength === "mentioned") {
-    return `${subject("named", "is ")} in your ${PLACES[p.section] ?? "resume"}, not in any experience or project entry`;
+    return `${subject("mentioned", "is ")} in your ${PLACES[p.section] ?? "resume"}, not in any experience or project entry`;
   }
   return `${subject("listed", "is ")} in your Skills section only`;
 }
@@ -104,13 +105,18 @@ export function strengthLabel(s) {
 export const otherLines = (s) =>
   s.primary_evidence ? s.resume_evidence.filter((line) => quoteLine(line.text) !== s.primary_evidence.text) : s.resume_evidence;
 
-/** explanation-3: entries from the resume (other than the quoted one), and entries the candidate added or edited. */
+/**
+ * explanation-3: entries from the resume (other than the quoted one), entries the candidate added,
+ * and resume entries the candidate edited. Added and edited entries are never resume evidence.
+ */
 export function entryGroups(s) {
   const quoted = s.primary_evidence?.entry_id;
   const entries = s.supporting_entries ?? [];
-  const own = (e) => e.origin === "candidate" || e.edited;
+  const added = (e) => e.origin === "candidate";
+  const edited = (e) => !added(e) && e.edited;
   return {
-    resume: entries.filter((e) => !own(e) && e.entry_id !== quoted),
-    own: entries.filter(own),
+    resume: entries.filter((e) => !added(e) && !edited(e) && e.entry_id !== quoted),
+    added: entries.filter(added),
+    edited: entries.filter(edited),
   };
 }
