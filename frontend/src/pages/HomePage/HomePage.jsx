@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from "react-router";
 import { useAuth } from "@/auth/AuthProvider";
 import { AppHeader } from "@/components/AppHeader/AppHeader";
 import { Banner } from "@/components/Banner/Banner";
+import { DeleteAccount } from "@/features/account/DeleteAccount";
 import { ResumeList } from "@/features/resumes/ResumeList";
 import { ResumeUpload } from "@/features/resumes/ResumeUpload";
 import { formatDate } from "@/features/resumes/resumeDisplay";
@@ -81,6 +82,7 @@ export default function HomePage() {
               </dd>
             </div>
           </dl>
+          <DeleteAccount />
         </section>
       </main>
     </>

@@ -3,7 +3,8 @@
 Some hosts (Render, for one) put their own proxy in front of the app and give
 no way to add nginx-style limits there, so the app keeps its own:
 
-- sign-in and registration are counted per client IP address;
+- sign-in, registration and account deletion (all password checks) are counted
+  per client IP address;
 - resume uploads and matching runs are counted per signed-in user, so people
   sharing one address (a college network, a mobile carrier) don't block each
   other. A request without a valid token is counted by its IP address instead.
@@ -53,6 +54,7 @@ class Rule:
 RULES = {
     ("POST", f"{API}/auth/login"): Rule("login", "auth", per_user=False),
     ("POST", f"{API}/auth/register"): Rule("register", "auth", per_user=False),
+    ("DELETE", f"{API}/users/me"): Rule("delete_account", "auth", per_user=False),
     ("POST", f"{API}/resumes"): Rule("upload", "heavy", per_user=True),
     ("POST", f"{API}/matches"): Rule("match", "heavy", per_user=True),
 }

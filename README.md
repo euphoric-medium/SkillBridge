@@ -22,7 +22,7 @@ A small evaluation set of 14 fictional candidates compares this hybrid ranking w
 
 The backend is a FastAPI app on PostgreSQL. It handles accounts and sign-in, resume upload with file validation, parsing into a profile, and profile review with a full revision history. It also has the job catalogue with search and filters, and matching, whose results and history are stored and can't be changed afterwards.
 
-The frontend is React with Vite. So far it has sign-in, registration and session handling. The resume, profile review and matches screens are designed (see the design doc below) but not built yet.
+The frontend is React with Vite. It has a public landing page with a small sample you can click through, sign-in and registration, resume upload, profile review, the job catalogue, and match results with the resume lines behind each matched skill. You can delete a resume, or your whole account, from inside the app.
 
 The job catalogue is currently 32 sample listings with fictional companies, flagged as samples in the API. Loading real jobs from an external provider is planned but not started; no provider has been chosen.
 
@@ -80,6 +80,18 @@ To rerun the matching evaluation and write a report to `backend/evaluation/repor
 ```sh
 cd backend && .venv/bin/python -m evaluation.run
 ```
+
+## Known limitations
+
+This is a side project, and a few things are worth knowing before you rely on it.
+
+- Every resume and job used to evaluate matching is made up. The numbers above say the ranking behaves sensibly on that set, not that it works on real resumes.
+- The scores aren't calibrated. A 72 is more relevant than a 60, but there's nothing special about either number.
+- The embedding model reads at most 256 tokens, so a long resume or job description is cut short before it's compared. The test resumes never reach that limit.
+- The job catalogue is the 32 sample listings. There are no real openings.
+- There's no password reset and no email verification. If you forget your password, the account is lost.
+- Each account can keep up to 10 resumes. Delete one to upload another.
+- The demo runs on free hosting. The server goes to sleep when nobody has used it for a while, and the first request after that can take up to a minute.
 
 ## Documentation
 

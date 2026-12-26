@@ -2,12 +2,12 @@ import { CaretDown, CaretUp, Check, Info, LinkSimple, Minus } from "@phosphor-ic
 import { useId, useState } from "react";
 import { Link } from "react-router";
 
+import { RelevanceMeter } from "@/components/RelevanceMeter/RelevanceMeter";
 import { EVIDENCE } from "@/components/SkillChip/SkillChip";
 import { employmentLabel, experienceLabel, placeLabel } from "@/features/jobs/jobDisplay";
 import { cx } from "@/lib/cx";
 import {
   SCORE_HELP,
-  TIER_LABELS,
   breakdownStatement,
   coverage,
   entryGroups,
@@ -20,8 +20,8 @@ import {
 } from "./matchDisplay";
 import styles from "./MatchRow.module.css";
 
-/** The overall score (S4 without a category: the backend defines none yet), with its help text. */
-function Score({ score }) {
+/** The overall score (S4): the number, the tier meter in words, and the help text. */
+function Score({ score, tier }) {
   const [open, setOpen] = useState(false);
   const helpId = useId();
   return (
@@ -41,6 +41,7 @@ function Score({ score }) {
           <Info size={16} aria-hidden="true" />
         </button>
       </p>
+      <RelevanceMeter tier={tier} />
       {open && (
         <p id={helpId} className={styles.help}>
           {SCORE_HELP}
@@ -84,6 +85,20 @@ function SkillLine({ label, matched, missing }) {
         ))}
       </ul>
     </div>
+  );
+}
+
+/** Preferred skills in one quiet line: the count, related matches with their source, then what's missing. */
+function PreferredLine({ matched, missing }) {
+  const count = coverage(matched, missing);
+  if (!count) return null;
+  const related = matched.filter(isRelated);
+  return (
+    <p className={styles.preferred}>
+      Preferred skills: {count}
+      {related.length > 0 && <> · {related.map((s) => `${s.skill} via ${s.candidate_skill}`).join(", ")}</>}
+      {missing.length > 0 && <> · missing {missing.join(", ")}</>}
+    </p>
   );
 }
 
@@ -257,17 +272,14 @@ export function MatchRow({ result, resumeId, from }) {
             {experienceLabel(job.experience_level)} · {employmentLabel(job.employment_type)}
           </p>
           <p className={styles.tags}>
-            {TIER_LABELS[result.match_tier] && (
-              <span className={cx(styles.tier, styles[result.match_tier])}>{TIER_LABELS[result.match_tier]}</span>
-            )}
             {!active && <span className={styles.closed}>No longer open</span>}
             {job.is_sample && <span className={styles.sample}>Sample listing</span>}
           </p>
           <SkillLine label="Required skills" matched={result.matched_required} missing={result.missing_required} />
-          <SkillLine label="Preferred skills" matched={result.matched_preferred} missing={result.missing_preferred} />
+          <PreferredLine matched={result.matched_preferred} missing={result.missing_preferred} />
         </div>
         <div className={styles.side}>
-          <Score score={result.hybrid_score} />
+          <Score score={result.hybrid_score} tier={result.match_tier} />
           <p className={styles.components}>
             Semantic {scoreNumber(result.semantic_score)} · Skills {scoreNumber(result.skill_score)}
           </p>

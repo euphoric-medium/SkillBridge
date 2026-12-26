@@ -1,0 +1,20 @@
+/*
+ * Fixed behind everything (z-index -1 paints above the page background but below content).
+ * Multiply at this opacity darkens the paper by at most ~4%: muted text keeps 5:1 or better.
+ */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  mix-blend-mode: multiply;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+@media (forced-colors: active), print {
+  .grain {
+    display: none;
+  }
+}

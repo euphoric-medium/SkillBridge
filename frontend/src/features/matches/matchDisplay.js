@@ -27,9 +27,6 @@ export function coverage(matched, missing) {
   return related === 0 ? exact : `${exact}, plus ${related} related (counts as half)`;
 }
 
-/** Row tags for the backend's match tier (quality-1); a weak match has no tag. */
-export const TIER_LABELS = { strong: "Strong match", partial: "Partial match" };
-
 const jobs = (n) => `${n} ${n === 1 ? "job" : "jobs"}`;
 
 /**

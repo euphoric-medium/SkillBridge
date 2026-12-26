@@ -186,7 +186,7 @@ describe("ranked results", () => {
     expect(first.textContent).toContain("Preferred skills: 0 of 1, plus 1 related (counts as half)");
     expect(first.textContent).toContain("Has Java");
     expect(first.textContent).toContain("Related match SQL (via PostgreSQL)");
-    expect(first.textContent).toContain("Related match CI/CD (via Jenkins)");
+    expect(first.textContent).toContain("Preferred skills: 0 of 1, plus 1 related (counts as half) · CI/CD via Jenkins");
     expect(first.textContent).not.toContain("Has SQL");
     expect(first.textContent).not.toContain("Has CI/CD");
     expect(first.textContent).toContain("Missing Docker");

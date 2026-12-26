@@ -1,3 +1,6 @@
+import { Check, Minus } from "@phosphor-icons/react";
+
+import { RelevanceMeter } from "@/components/RelevanceMeter/RelevanceMeter";
 import { Wordmark } from "@/components/Wordmark/Wordmark";
 import styles from "./AuthLayout.module.css";
 
@@ -6,6 +9,54 @@ const STEPS = [
   ["Check what we read", "Review the skills, experience and education we found, and correct anything we got wrong."],
   ["See ranked matches", "Each job shows the skills that match, the ones missing, and the lines of your resume behind them."],
 ];
+
+/**
+ * A static example of one ranked result, so a visitor sees what they will get. Fictional job
+ * and resume line; nothing here is interactive or comes from the API.
+ */
+function SampleResult() {
+  return (
+    <section className={styles.sample} aria-labelledby="sample-title">
+      <h2 id="sample-title" className={styles.stepsTitle}>
+        What a result looks like
+      </h2>
+      <div className={styles.sampleRow}>
+        <span className={styles.sampleRank} aria-hidden="true">
+          1
+        </span>
+        <div className={styles.sampleMain}>
+          <p className={styles.sampleTitle}>Backend Developer Intern</p>
+          <p className={styles.sampleMeta}>Example listing · Pune · Internship</p>
+          <p className={styles.sampleScore}>
+            <span className={styles.sampleNumber}>72</span>
+            <span className={styles.sampleOf}>/100 relevance</span>
+          </p>
+          <RelevanceMeter tier="partial" />
+          <p className={styles.sampleCount}>Required skills: 2 of 3</p>
+          <ul className={styles.sampleSkills}>
+            <li>
+              <Check size={14} aria-hidden="true" className={styles.sampleHas} />
+              <span className="visually-hidden">Has </span>Python
+            </li>
+            <li>
+              <Check size={14} aria-hidden="true" className={styles.sampleHas} />
+              <span className="visually-hidden">Has </span>PostgreSQL
+            </li>
+            <li className={styles.sampleMissing}>
+              <Minus size={14} aria-hidden="true" />
+              <span className="visually-hidden">Missing </span>Docker
+            </li>
+          </ul>
+          <p className={styles.sampleEvidence}>Appears in your project: Library Manager</p>
+          <blockquote className={styles.sampleQuote}>
+            &ldquo;Built REST APIs with FastAPI and PostgreSQL for a college library system.&rdquo;
+          </blockquote>
+        </div>
+      </div>
+      <p className={styles.sampleNote}>An example with a made-up job. Your results use your own resume.</p>
+    </section>
+  );
+}
 
 /**
  * Public entry layout (design system §10.1). Wide screens: the product statement
@@ -44,6 +95,8 @@ export function AuthLayout({ children }) {
           not sent to an outside AI service.
         </p>
       </section>
+
+      <SampleResult />
     </main>
   );
 }

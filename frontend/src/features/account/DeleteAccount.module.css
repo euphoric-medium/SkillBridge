@@ -1,0 +1,18 @@
+.block {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.text {
+  max-width: var(--prose-max);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+.form {
+  margin-top: var(--space-4);
+}

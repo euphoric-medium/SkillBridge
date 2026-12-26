@@ -7,9 +7,11 @@ import "@/styles/tokens.css";
 import "@/styles/base.css";
 
 import App from "@/App";
+import { PaperGrain } from "@/components/PaperGrain/PaperGrain";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <PaperGrain />
     <App />
   </StrictMode>,
 );

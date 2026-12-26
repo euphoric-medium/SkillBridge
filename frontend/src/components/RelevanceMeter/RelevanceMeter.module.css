@@ -1,0 +1,48 @@
+/* S4 (design doc 9.6): equal 12 x 6 px segments with 2 px gaps, one fill colour, then the words. */
+.meter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.segments {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.filled,
+.empty {
+  width: 12px;
+  height: 6px;
+  border-radius: 1px;
+}
+
+.filled {
+  background: var(--color-score-fill);
+}
+
+.empty {
+  background: var(--color-score-track);
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+.label[data-tier="strong"] {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Windows high contrast: keep the segments visible as outlines. */
+@media (forced-colors: active) {
+  .filled {
+    background: CanvasText;
+  }
+
+  .empty {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

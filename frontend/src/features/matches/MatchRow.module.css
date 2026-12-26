@@ -60,7 +60,6 @@
   margin-top: var(--space-2);
 }
 
-.tier,
 .sample,
 .closed {
   padding: 0 var(--space-2);
@@ -76,11 +75,6 @@
   color: var(--color-text);
 }
 
-/* Tiers differ by their words; a strong match reads in full ink, a partial one muted. */
-.tier.strong {
-  color: var(--color-text);
-}
-
 .skillLine {
   margin-top: var(--space-3);
 }
@@ -88,6 +82,14 @@
 .skillCount {
   font-size: var(--font-size-300);
   font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Preferred skills: one line, no chips, so the required ones carry the row. */
+.preferred {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
   font-variant-numeric: tabular-nums;
 }
 
@@ -351,6 +353,10 @@
     grid-row: 1;
     justify-self: end;
     text-align: right;
+  }
+
+  .score {
+    justify-items: end;
   }
 
   .scoreLine {

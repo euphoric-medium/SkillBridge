@@ -17,6 +17,7 @@ const NOTICES = {
   [END_REASON.EXPIRED]: ["warning", "Your session has ended. Sign in again to continue."],
   [END_REASON.SIGNED_OUT]: ["success", "You've signed out."],
   [END_REASON.REGISTERED]: ["success", "Your account was created. Sign in to continue."],
+  [END_REASON.DELETED]: ["success", "Your account and everything in it have been deleted."],
 };
 
 export default function SignInPage() {

@@ -43,6 +43,23 @@ export function setUnauthorizedHandler(handler) {
   };
 }
 
+// The free server sleeps when idle and takes up to a minute to wake. A request still
+// waiting after SLOW_AFTER_MS counts as slow; listeners (the wake-up notice) hear how many are.
+export const SLOW_AFTER_MS = 5000;
+let slowCount = 0;
+const slowListeners = new Set();
+
+function setSlow(change) {
+  slowCount = Math.max(0, slowCount + change);
+  slowListeners.forEach((listener) => listener(slowCount > 0));
+}
+
+/** Subscribe to "is any request slow right now?". Returns the unsubscribe function. */
+export function onSlowRequests(listener) {
+  slowListeners.add(listener);
+  return () => slowListeners.delete(listener);
+}
+
 /** Pydantic messages read like "Value error, Password must be…": keep the human part. */
 function cleanMessage(field, message) {
   if (field === "email" && /email/i.test(message)) return "Enter a valid email address, like name@example.com.";
@@ -122,12 +139,20 @@ export async function request(path, { method = "GET", json, form, formData, toke
   if (token) headers.Authorization = `Bearer ${token}`;
 
   let response;
+  let slow = false;
+  const slowTimer = setTimeout(() => {
+    slow = true;
+    setSlow(1);
+  }, SLOW_AFTER_MS);
   try {
     // credentials "omit": the token travels in a header, never in cookies.
     response = await fetch(`${BASE_URL}${API_PREFIX}${path}`, { method, headers, body, signal, credentials: "omit" });
   } catch (error) {
     if (error?.name === "AbortError") throw error;
     throw new ApiError({ status: 0, kind: "network", message: NETWORK_MESSAGE });
+  } finally {
+    clearTimeout(slowTimer);
+    if (slow) setSlow(-1);
   }
 
   const data = await readBody(response);

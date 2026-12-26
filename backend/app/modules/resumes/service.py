@@ -19,8 +19,17 @@ from app.modules.users.models import User
 logger = logging.getLogger(__name__)
 
 
+# Each resume (up to 5 MB) is stored in the database on the free deployment, so one
+# account must not be able to fill it. Ten covers a candidate keeping a few versions.
+MAX_RESUMES_PER_USER = 10
+
+
 class ResumeNotFoundError(Exception):
     """No such resume FOR THIS USER (also used when it belongs to someone else)."""
+
+
+class ResumeLimitReachedError(Exception):
+    """The user already has MAX_RESUMES_PER_USER resumes. The message is safe to show."""
 
 
 def create_resume(db: Session, owner: User, filename: str, data: bytes) -> Resume:
@@ -28,6 +37,11 @@ def create_resume(db: Session, owner: User, filename: str, data: bytes) -> Resum
     if not display_name:
         raise InvalidResumeFileError("The file needs a name ending in .pdf or .docx.")
     file_type = validate_resume_file(display_name, data)
+    count = db.scalar(select(func.count()).select_from(Resume).where(Resume.user_id == owner.id))
+    if count >= MAX_RESUMES_PER_USER:
+        raise ResumeLimitReachedError(
+            f"You can keep up to {MAX_RESUMES_PER_USER} resumes. Delete one you no longer need, then upload again."
+        )
 
     storage_key = storage.save_file(db, data, file_type)
     try:

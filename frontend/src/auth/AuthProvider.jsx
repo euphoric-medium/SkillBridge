@@ -17,7 +17,7 @@ import { fetchCurrentUser, logIn, registerAccount } from "@/api/auth";
 import { ApiError, SERVER_MESSAGE, setUnauthorizedHandler } from "@/api/client";
 import { EXPIRY_MARGIN_MS, clearSession, isExpired, loadSession, readStoredSession, saveSession } from "@/auth/tokenStorage";
 
-export const END_REASON = { EXPIRED: "expired", SIGNED_OUT: "signedOut", REGISTERED: "registered" };
+export const END_REASON = { EXPIRED: "expired", SIGNED_OUT: "signedOut", REGISTERED: "registered", DELETED: "deleted" };
 
 /** Registration worked but the automatic sign-in after it did not. */
 export class AccountCreatedError extends Error {
@@ -116,6 +116,7 @@ export function AuthProvider({ children }) {
   );
 
   const signOut = useCallback(() => endSession(END_REASON.SIGNED_OUT), [endSession]);
+  const accountDeleted = useCallback(() => endSession(END_REASON.DELETED), [endSession]);
   const retry = useCallback(() => setState((s) => (s.session ? { ...s, status: "restoring", error: null } : s)), []);
 
   const value = useMemo(
@@ -128,9 +129,10 @@ export function AuthProvider({ children }) {
       signIn,
       register,
       signOut,
+      accountDeleted,
       retry,
     }),
-    [state, signIn, register, signOut, retry],
+    [state, signIn, register, signOut, accountDeleted, retry],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

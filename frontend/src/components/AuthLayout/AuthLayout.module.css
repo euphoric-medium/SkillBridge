@@ -4,7 +4,8 @@
   grid-template-areas:
     "intro"
     "form"
-    "steps";
+    "steps"
+    "sample";
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   row-gap: var(--space-8);
@@ -83,6 +84,104 @@
   line-height: var(--line-height-snug);
 }
 
+/* The example result: a ledger row like the real ones (S3, S4), set a little smaller. */
+.sample {
+  grid-area: sample;
+}
+
+.sampleRow {
+  display: grid;
+  grid-template-columns: var(--space-6) minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+.sampleRank {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-300);
+  font-variant-numeric: tabular-nums;
+}
+
+.sampleMain {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.sampleTitle {
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
+}
+
+.sampleMeta,
+.sampleOf,
+.sampleNote {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-300);
+}
+
+.sampleScore {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.sampleNumber {
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.sampleCount {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-300);
+  font-weight: var(--font-weight-medium);
+}
+
+.sampleSkills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  font-size: var(--font-size-300);
+  list-style: none;
+}
+
+.sampleSkills li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sampleHas {
+  color: var(--color-success-text);
+}
+
+.sampleMissing {
+  color: var(--color-text-muted);
+}
+
+.sampleEvidence {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-200);
+}
+
+.sampleQuote {
+  margin: 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--color-border);
+  font-size: var(--font-size-300);
+  line-height: var(--line-height-snug);
+}
+
+.sampleNote {
+  margin-top: var(--space-3);
+  font-size: var(--font-size-200);
+}
+
 .panel {
   padding: var(--space-6) var(--space-5);
   background: var(--color-surface);
@@ -133,9 +232,10 @@
   .page {
     grid-template-areas:
       "intro form"
-      "steps form";
+      "steps form"
+      "steps sample";
     grid-template-columns: minmax(0, 1fr) minmax(22rem, 26rem);
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto 1fr;
     column-gap: var(--space-16);
     row-gap: var(--space-12);
     align-content: center;

@@ -392,6 +392,8 @@ Checked on 22 December 2026:
 
 So the MVP uses no React Bits components. The character of the product comes from its typography, layout and signature elements, not from effects. The registry stays connected in case a specific need turns up later, a public landing page after the MVP being the likeliest, where one restrained component might earn its place.
 
+Later (26 December 2026), one did: Noise, which has no dependencies. It became `PaperGrain`, a faint grain drawn once to a small tile and laid over the page background so the warm neutrals read as paper rather than flat fill. It doesn't move, it sits behind everything at 4% opacity, and it's hidden in forced-colours mode and in print.
+
 ### 13.3 Adopting a component
 
 Start from a specific interaction you need, not from browsing the catalogue. View the component's source and dependencies first; any new npm dependency needs approval, and a dependency-free component or plain CSS wins when the result is the same. After customising, it still has to pass the checklist in section 15 and the motion rules in section 8. Restyle it with tokens, add reduced-motion handling, check it with the keyboard and a screen reader, and note the component, variant and reason in the task summary.
@@ -451,7 +453,7 @@ Engineering:
 | FD-09 | Score categories: Strong, Good, Partial, Low match | Proposed | Waiting on PRD OD-23 |
 | FD-10 | `@/` alias for `frontend/src` | Decided | Set up with the Vite app |
 | FD-11 | Logo | Interim | A text wordmark, "SkillBridge" in Geist 600 in ink, until there's a real logo |
-| FD-12 | No React Bits components in the MVP | Decided | Section 13.2 |
+| FD-12 | No React Bits components in the MVP, then Noise as a static paper grain | Decided | Section 13.2 |
 | FD-13 | Warm minimalism with the ledger structure and signatures S1–S6 | Decided | Section 1 |
 | FD-14 | Auth token in `sessionStorage`, sent as a Bearer header, no cookies | Decided 23 Dec 2026 | Survives a reload, disappears with the tab, and leaves nothing for CSRF to use. HttpOnly cookies would need backend changes; worth revisiting before production |
 | FD-15 | `react-router` for routing; Vitest, Testing Library and jsdom for tests | Decided 23 Dec 2026 | Protected routes, and component tests without a browser |

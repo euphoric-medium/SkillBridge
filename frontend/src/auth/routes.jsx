@@ -1,4 +1,4 @@
-/** Route guards: ProtectedRoute for signed-in pages, PublicOnlyRoute for sign-in and register. */
+/** Route guards: ProtectedRoute for signed-in pages, PublicOnlyRoute for sign-in and register, RootRoute for "/". */
 
 import { Navigate, Outlet, useLocation } from "react-router";
 
@@ -36,4 +36,16 @@ export function PublicOnlyRoute() {
   if (auth.status === "restoring" || auth.status === "unavailable") return <SessionCheck />;
   if (auth.status === "signedIn") return <Navigate to={safeRedirect(location.state?.from)} replace />;
   return <Outlet />;
+}
+
+/**
+ * "/": the home page when signed in, the public landing page for a new visitor. Someone whose
+ * session just ended (expired or signed out) goes to sign-in instead, where the notice explains why.
+ */
+export function RootRoute({ home, landing }) {
+  const auth = useAuth();
+  if (auth.status === "restoring" || auth.status === "unavailable") return <SessionCheck />;
+  if (auth.status === "signedIn") return home;
+  if (auth.endReason) return <Navigate to="/sign-in" replace state={{ from: "/", reason: auth.endReason }} />;
+  return landing;
 }

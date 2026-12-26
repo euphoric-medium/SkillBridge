@@ -34,8 +34,17 @@ async function signInThroughForm(password = "correct horse battery") {
 describe("protected routes", () => {
   it("send a signed-out visitor to sign-in", async () => {
     fakeBackend({});
-    renderApp("/");
+    renderApp("/jobs");
     expect(await signInHeading()).toBeTruthy();
+    expect(screen.queryByText(/Welcome/)).toBeNull();
+  });
+
+  it("show a new visitor the landing page at /, with the way in", async () => {
+    fakeBackend({});
+    renderApp("/");
+    expect(await screen.findByRole("heading", { level: 1, name: "See which tech jobs fit your resume, and why." })).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Sign in" }).getAttribute("href")).toBe("/sign-in");
+    expect(screen.getAllByRole("link", { name: "Create a free account" })[0].getAttribute("href")).toBe("/register");
     expect(screen.queryByText(/Welcome/)).toBeNull();
   });
 
@@ -50,7 +59,7 @@ describe("protected routes", () => {
 describe("sign in", () => {
   it("signs in with the real contract and stores the token for this tab only", async () => {
     const fetchMock = fakeBackend({ "POST /auth/login": okLogin(), "GET /users/me": okMe });
-    renderApp("/");
+    renderApp("/sign-in");
     await signInThroughForm();
     expect(await home()).toBeTruthy();
     expect(screen.getByText(USER.email, { selector: "dd" })).toBeTruthy();

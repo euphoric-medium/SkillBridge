@@ -116,7 +116,9 @@
   /* ---------- Shape & depth ---------- */
   --radius-sm: 3px;    /* chips, inputs, buttons */
   --radius-md: 6px;    /* panels, dialogs */
+  --radius-lg: 12px;   /* the landing page demo panel only */
   --border-width: 1px;
+  --shadow-raised: 0 24px 60px -30px rgb(28 27 24 / 0.32); /* the landing page demo panel only */
   --shadow-overlay: 0 8px 24px rgb(28 27 24 / 0.12), 0 1px 2px rgb(28 27 24 / 0.08); /* menus, dialogs only */
   --color-backdrop: rgb(23 23 23 / 0.45);  /* behind modal dialogs */
 

@@ -48,6 +48,8 @@ def upload_resume(
         resume = service.create_resume(db, current_user, file.filename or "", data)
     except InvalidResumeFileError as error:
         raise HTTPException(status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, detail=str(error))
+    except service.ResumeLimitReachedError as error:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(error))
     background_tasks.add_task(processing.process_resume, resume.id)
     return resume
 
