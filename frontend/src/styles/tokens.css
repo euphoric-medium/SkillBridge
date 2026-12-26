@@ -141,6 +141,60 @@
   --z-toast: 1100;
 }
 
+/* ---------- Dark theme: "paper at night" ----------
+ * Same structure, same single clay accent, warm charcoal instead of blue-black. Only the
+ * semantic tokens change; components never know which theme is on. Set by data-theme on
+ * <html> (public/theme.js, before first paint). Ratios are on --color-bg unless noted.
+ */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #161513;
+  --color-surface: #1e1c19;
+  --color-surface-sunken: #272521;
+  --color-text: #ece8e1;              /* 14.9:1; 13.9:1 on surface */
+  --color-text-muted: #aba59b;        /* 7.5:1; 6.3:1 on sunken */
+  --color-text-subtle: #8f897f;       /* 5.3:1 */
+  --color-border: #35322d;            /* dividers (decorative) */
+  --color-border-strong: #757067;     /* 3.5:1 on surface */
+
+  --color-primary: #ece8e1;           /* primary buttons stay "ink": the lightest tone here */
+  --color-primary-hover: #ffffff;
+  --color-on-primary: #161513;        /* 14.9:1 */
+  --color-accent: #dc8a72;            /* clay, lifted for dark: 6.9:1, 6.4:1 on surface */
+  --color-accent-strong: #e9a28c;     /* 8.7:1 */
+  --color-accent-subtle: #30231e;     /* text on it 12.5:1 */
+  --color-on-accent: #161513;         /* 6.9:1 on the accent */
+  --color-focus: #dc8a72;
+
+  --color-success-bg: #1d2c20;
+  --color-success-text: #9fcaa6;      /* 8.0:1 on its bg */
+  --color-warning-bg: #30270f;
+  --color-warning-text: #e3bd6a;      /* 8.3:1 */
+  --color-danger-bg: #3a1e1a;
+  --color-danger-text: #f29d91;       /* 7.3:1 */
+  --color-info-bg: #272521;
+  --color-info-text: #ece8e1;
+
+  --color-provisional-bg: #30270f;
+  --color-provisional-text: #e8c873;  /* 9.1:1 */
+  --color-score-fill: #dc8a72;
+  --color-score-track: #3a3732;
+
+  --evidence-explicit-border: #ece8e1;
+  --evidence-inferred-border: #757067;
+  --evidence-accepted-border: #dc8a72;
+  --evidence-added-border: #aba59b;
+
+  --shadow-raised: 0 24px 60px -30px rgb(0 0 0 / 0.7);
+  --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.45), 0 1px 2px rgb(0 0 0 / 0.4);
+  --color-backdrop: rgb(0 0 0 / 0.6);
+}
+
 /* Breakpoints (use in media queries; custom properties cannot be used in @media):
  *   sm  ≥ 480px   md ≥ 768px   lg ≥ 1024px (list+detail split)   xl ≥ 1280px
  * Minimum supported width: 360px.

@@ -15,6 +15,14 @@
   padding: var(--space-6) var(--space-4) var(--space-12);
 }
 
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block: calc((var(--tap-target) - 1.5rem) / -2); /* the 44px button adds no height */
+}
+
 .intro {
   grid-area: intro;
   display: grid;

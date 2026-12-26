@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 
+import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { Wordmark } from "@/components/Wordmark/Wordmark";
 import { LandingDemo } from "./LandingDemo";
 import styles from "./LandingPage.module.css";
@@ -21,6 +22,7 @@ export default function LandingPage() {
             <a href="#how">How it works</a>
             <a href="#privacy">Privacy</a>
           </nav>
+          <ThemeToggle className={styles.theme} />
           <Link to="/sign-in" className={styles.signIn}>
             Sign in
           </Link>

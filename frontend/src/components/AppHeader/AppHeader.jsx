@@ -4,6 +4,7 @@ import { NavLink, useNavigate } from "react-router";
 
 import { END_REASON, useAuth } from "@/auth/AuthProvider";
 import { Button } from "@/components/Button/Button";
+import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { Wordmark } from "@/components/Wordmark/Wordmark";
 import styles from "./AppHeader.module.css";
 
@@ -40,6 +41,7 @@ export function AppHeader() {
             <span className={styles.name}>{user?.display_name}</span>
             <span className={styles.email}>{user?.email}</span>
           </p>
+          <ThemeToggle />
           <Button variant="secondary" icon={SignOut} onClick={leave} className={styles.signOut}>
             Sign out
           </Button>

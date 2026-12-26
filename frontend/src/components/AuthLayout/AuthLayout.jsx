@@ -1,6 +1,7 @@
 import { Check, Minus } from "@phosphor-icons/react";
 
 import { RelevanceMeter } from "@/components/RelevanceMeter/RelevanceMeter";
+import { ThemeToggle } from "@/components/ThemeToggle/ThemeToggle";
 import { Wordmark } from "@/components/Wordmark/Wordmark";
 import styles from "./AuthLayout.module.css";
 
@@ -67,7 +68,10 @@ export function AuthLayout({ children }) {
   return (
     <main className={styles.page}>
       <div className={styles.intro}>
-        <Wordmark to="/" />
+        <div className={styles.brandRow}>
+          <Wordmark to="/" />
+          <ThemeToggle />
+        </div>
         <h1 className={styles.headline}>See which tech jobs fit your resume, and why.</h1>
       </div>
 

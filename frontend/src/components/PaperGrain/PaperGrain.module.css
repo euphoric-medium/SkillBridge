@@ -13,6 +13,12 @@
   pointer-events: none;
 }
 
+/* On the dark paper, multiply would vanish: lighten the grain instead, just as faintly. */
+:global(:root[data-theme="dark"]) .grain {
+  mix-blend-mode: screen;
+  opacity: 0.03;
+}
+
 @media (forced-colors: active), print {
   .grain {
     display: none;

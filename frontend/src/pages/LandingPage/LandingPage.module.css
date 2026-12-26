@@ -17,6 +17,10 @@
   padding-block: var(--space-4);
 }
 
+.theme {
+  margin-right: calc(var(--space-8) * -0.5); /* sits closer to Sign in than the nav gap */
+}
+
 .logo {
   margin-right: auto;
   font-size: 1.3rem;
