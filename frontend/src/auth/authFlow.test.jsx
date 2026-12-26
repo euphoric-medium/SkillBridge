@@ -221,6 +221,19 @@ describe("ending a session", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     expect(await screen.findByText("You've signed out.")).toBeTruthy();
     expect(sessionStorage.getItem(KEY)).toBeNull();
+
+    // Afterwards the wordmark leads back to the landing page, not round to sign-in again.
+    fireEvent.click(screen.getByRole("link", { name: "SkillBridge home" }));
+    expect(await screen.findByRole("heading", { level: 1, name: /See which tech jobs fit your resume/ })).toBeTruthy();
+    expect(screen.getAllByRole("link", { name: "Create a free account" }).length).toBeGreaterThan(0);
+  });
+
+  it("still sends someone whose session expired at / to sign-in, with the notice", async () => {
+    fakeBackend({});
+    saveSession({ accessToken: "old", expiresAt: Date.now() - 1 });
+    renderApp("/");
+    expect(await signInHeading()).toBeTruthy();
+    expect(screen.getByText(/Your session has ended/)).toBeTruthy();
   });
 
   it("keeps a long-lived session (no timer overflow)", async () => {

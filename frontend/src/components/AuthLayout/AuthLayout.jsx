@@ -67,7 +67,7 @@ export function AuthLayout({ children }) {
   return (
     <main className={styles.page}>
       <div className={styles.intro}>
-        <Wordmark />
+        <Wordmark to="/" />
         <h1 className={styles.headline}>See which tech jobs fit your resume, and why.</h1>
       </div>
 

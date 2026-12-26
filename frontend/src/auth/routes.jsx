@@ -2,7 +2,7 @@
 
 import { Navigate, Outlet, useLocation } from "react-router";
 
-import { useAuth } from "@/auth/AuthProvider";
+import { END_REASON, useAuth } from "@/auth/AuthProvider";
 import { safeRedirect } from "@/auth/validation";
 import { Button } from "@/components/Button/Button";
 import { PageStatus } from "@/components/PageStatus/PageStatus";
@@ -39,13 +39,14 @@ export function PublicOnlyRoute() {
 }
 
 /**
- * "/": the home page when signed in, the public landing page for a new visitor. Someone whose
- * session just ended (expired or signed out) goes to sign-in instead, where the notice explains why.
+ * "/": the home page when signed in, the public landing page otherwise. Only someone whose session
+ * expired goes to sign-in instead, since they most likely want straight back in; the notice there
+ * explains why. After signing out or deleting the account, "/" is the landing page again.
  */
 export function RootRoute({ home, landing }) {
   const auth = useAuth();
   if (auth.status === "restoring" || auth.status === "unavailable") return <SessionCheck />;
   if (auth.status === "signedIn") return home;
-  if (auth.endReason) return <Navigate to="/sign-in" replace state={{ from: "/", reason: auth.endReason }} />;
+  if (auth.endReason === END_REASON.EXPIRED) return <Navigate to="/sign-in" replace state={{ from: "/", reason: auth.endReason }} />;
   return landing;
 }

@@ -49,18 +49,9 @@ export function PaperGrain() {
   useEffect(() => {
     const layer = ref.current;
     const canvas = layer && paintTile(0.6);
-    if (!canvas?.toBlob) return undefined;
-    let url = "";
-    let alive = true;
-    canvas.toBlob((blob) => {
-      if (!alive || !blob) return;
-      url = URL.createObjectURL(blob);
-      layer.style.backgroundImage = `url("${url}")`;
-    });
-    return () => {
-      alive = false;
-      if (url) URL.revokeObjectURL(url);
-    };
+    if (!canvas?.toDataURL) return;
+    // A data: URL, not a blob: one: the deployed CSP allows img-src 'self' data: only.
+    layer.style.backgroundImage = `url("${canvas.toDataURL("image/png")}")`;
   }, []);
 
   return <div ref={ref} className={styles.grain} aria-hidden="true" />;

@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 
 import { deleteAccount } from "@/api/auth";
-import { useAuth } from "@/auth/AuthProvider";
+import { END_REASON, useAuth } from "@/auth/AuthProvider";
 import { Button } from "@/components/Button/Button";
 import { ConfirmDialog } from "@/components/Dialog/Dialog";
 import { PasswordField } from "@/components/FormField/FormField";
@@ -10,6 +11,7 @@ import styles from "./DeleteAccount.module.css";
 /** "Delete account": a confirmation with the password, then the session ends on the sign-in page. */
 export function DeleteAccount() {
   const { token, accountDeleted } = useAuth();
+  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -31,6 +33,7 @@ export function DeleteAccount() {
     try {
       await deleteAccount(token, password);
       accountDeleted();
+      navigate("/sign-in", { replace: true, state: { reason: END_REASON.DELETED } });
     } catch (failure) {
       setBusy(false);
       if (failure?.status !== 401) setError(failure.message); // 401: the session ends instead
