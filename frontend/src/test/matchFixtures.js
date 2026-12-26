@@ -20,6 +20,16 @@ export const explicit = (skill, line, section = "experience") => ({
   evidence_available: true, statement: `${skill}: written in your resume.`,
 });
 
+/** A related match (skills-2): the job's skill, backed by an approved related skill from the resume, at half credit. */
+export const related = (skill, source, line, section = "experience") => ({
+  ...explicit(skill, line, section),
+  candidate_skill: source,
+  provenance_label: "Related skill, written in your resume",
+  match_type: "related",
+  credit: 0.5,
+  statement: `${skill}: related skill found: ${source}, written in your resume. Counts as half a match.`,
+});
+
 /** One result in the backend's MatchResultOut shape (values as the real API returns them). */
 export function result(rank, { score = 80, jobOverrides = {}, ...overrides } = {}) {
   const matchedRequired = overrides.matched_required ?? [explicit("Python", "• Built REST APIs in Python."), explicit("SQL", "Languages: Java, SQL", "skills")];
@@ -28,7 +38,12 @@ export function result(rank, { score = 80, jobOverrides = {}, ...overrides } = {
     { ...explicit("Git", "Tools: Git"), provenance: "candidate_added", provenance_label: "Added by you during profile review", resume_evidence: [], evidence_available: false },
   ];
   const missingPreferred = overrides.missing_preferred ?? ["Kafka"];
-  const strip = (s) => ({ skill: s.skill, candidate_skill: s.candidate_skill, provenance: s.provenance, evidence: s.resume_evidence, inferred_from: s.inferred_from, reason: s.inference_reason });
+  const strip = (s) => ({
+    skill: s.skill, candidate_skill: s.candidate_skill, provenance: s.provenance, evidence: s.resume_evidence,
+    inferred_from: s.inferred_from, reason: s.inference_reason,
+    // skills-2 fields; fixtures without them stand for results stored before related matching (all exact).
+    ...(s.match_type && { match_type: s.match_type, credit: s.credit, pending_suggestion: s.pending_suggestion ?? false }),
+  });
   return {
     rank,
     job: job(rank, jobOverrides),

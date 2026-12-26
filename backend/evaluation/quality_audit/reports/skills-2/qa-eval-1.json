@@ -1,0 +1,4252 @@
+{
+ "what_if": {
+  "qa-eval-1": {
+   "semantic_weight_0.0": {
+    "NDCG@5": 0.8738,
+    "P@5": 0.4444
+   },
+   "semantic_weight_0.2": {
+    "NDCG@5": 0.8807,
+    "P@5": 0.4444
+   },
+   "semantic_weight_0.4": {
+    "NDCG@5": 0.9011,
+    "P@5": 0.4444
+   },
+   "semantic_weight_0.5": {
+    "NDCG@5": 0.9054,
+    "P@5": 0.4444
+   },
+   "semantic_weight_0.6": {
+    "NDCG@5": 0.9139,
+    "P@5": 0.4556
+   },
+   "semantic_weight_0.7": {
+    "NDCG@5": 0.9081,
+    "P@5": 0.4556
+   },
+   "semantic_weight_0.8": {
+    "NDCG@5": 0.9005,
+    "P@5": 0.4556
+   },
+   "semantic_weight_1.0": {
+    "NDCG@5": 0.8782,
+    "P@5": 0.4556
+   },
+   "hybrid_0.6_with_inferred_accepted": {
+    "NDCG@5": 0.9051,
+    "P@5": 0.4556
+   }
+  },
+  "dev-eval-1": {
+   "semantic_weight_0.0": {
+    "NDCG@5": 0.9358,
+    "P@5": 0.6143
+   },
+   "semantic_weight_0.2": {
+    "NDCG@5": 0.9573,
+    "P@5": 0.6286
+   },
+   "semantic_weight_0.4": {
+    "NDCG@5": 0.9722,
+    "P@5": 0.6429
+   },
+   "semantic_weight_0.5": {
+    "NDCG@5": 0.9828,
+    "P@5": 0.6571
+   },
+   "semantic_weight_0.6": {
+    "NDCG@5": 0.9828,
+    "P@5": 0.6571
+   },
+   "semantic_weight_0.7": {
+    "NDCG@5": 0.9812,
+    "P@5": 0.6571
+   },
+   "semantic_weight_0.8": {
+    "NDCG@5": 0.973,
+    "P@5": 0.6429
+   },
+   "semantic_weight_1.0": {
+    "NDCG@5": 0.9045,
+    "P@5": 0.5571
+   },
+   "hybrid_0.6_with_inferred_accepted": {
+    "NDCG@5": 0.9835,
+    "P@5": 0.6571
+   }
+  }
+ },
+ "dataset": {
+  "version": "qa-eval-1",
+  "candidates": 18,
+  "jobs": 20,
+  "judgements": 360,
+  "label_distribution": {
+   "0": 269,
+   "1": 47,
+   "2": 21,
+   "3": 23
+  },
+  "relevant_threshold": 2
+ },
+ "model_version": "all-MiniLM-L6-v2@1110a243fdf4+onnx",
+ "averages": {
+  "keyword": {
+   "P@5": 0.4222,
+   "R@5": 0.8518,
+   "NDCG@5": 0.8532,
+   "P@10": 0.2167,
+   "R@10": 0.9074,
+   "NDCG@10": 0.8742
+  },
+  "semantic": {
+   "P@5": 0.4556,
+   "R@5": 0.8704,
+   "NDCG@5": 0.8782,
+   "P@10": 0.2389,
+   "R@10": 0.9444,
+   "NDCG@10": 0.9125
+  },
+  "hybrid": {
+   "P@5": 0.4556,
+   "R@5": 0.9167,
+   "NDCG@5": 0.9139,
+   "P@10": 0.2444,
+   "R@10": 1.0,
+   "NDCG@10": 0.9355
+  }
+ },
+ "ideal_average": {
+  "P@5": 0.4889
+ },
+ "by_background": {
+  "backend": {
+   "keyword": {
+    "P@5": 0.467,
+    "NDCG@5": 0.871,
+    "NDCG@10": 0.879
+   },
+   "semantic": {
+    "P@5": 0.6,
+    "NDCG@5": 0.968,
+    "NDCG@10": 0.973
+   },
+   "hybrid": {
+    "P@5": 0.467,
+    "NDCG@5": 0.907,
+    "NDCG@10": 0.96
+   }
+  },
+  "data_analyst": {
+   "keyword": {
+    "P@5": 0.6,
+    "NDCG@5": 0.995,
+    "NDCG@10": 0.995
+   },
+   "semantic": {
+    "P@5": 0.6,
+    "NDCG@5": 0.991,
+    "NDCG@10": 0.99
+   },
+   "hybrid": {
+    "P@5": 0.6,
+    "NDCG@5": 1.0,
+    "NDCG@10": 1.0
+   }
+  },
+  "devops": {
+   "keyword": {
+    "P@5": 0.4,
+    "NDCG@5": 0.992,
+    "NDCG@10": 0.992
+   },
+   "semantic": {
+    "P@5": 0.4,
+    "NDCG@5": 0.966,
+    "NDCG@10": 0.966
+   },
+   "hybrid": {
+    "P@5": 0.4,
+    "NDCG@5": 0.978,
+    "NDCG@10": 0.992
+   }
+  },
+  "frontend": {
+   "keyword": {
+    "P@5": 0.533,
+    "NDCG@5": 0.962,
+    "NDCG@10": 0.981
+   },
+   "semantic": {
+    "P@5": 0.467,
+    "NDCG@5": 0.917,
+    "NDCG@10": 0.953
+   },
+   "hybrid": {
+    "P@5": 0.533,
+    "NDCG@5": 0.974,
+    "NDCG@10": 0.991
+   }
+  },
+  "fullstack": {
+   "keyword": {
+    "P@5": 0.7,
+    "NDCG@5": 0.908,
+    "NDCG@10": 0.908
+   },
+   "semantic": {
+    "P@5": 0.7,
+    "NDCG@5": 0.967,
+    "NDCG@10": 0.955
+   },
+   "hybrid": {
+    "P@5": 0.7,
+    "NDCG@5": 0.982,
+    "NDCG@10": 0.98
+   }
+  },
+  "keyword_stuffed": {
+   "keyword": {
+    "P@5": 0.2,
+    "NDCG@5": 0.51,
+    "NDCG@10": 0.521
+   },
+   "semantic": {
+    "P@5": 0.6,
+    "NDCG@5": 0.932,
+    "NDCG@10": 0.898
+   },
+   "hybrid": {
+    "P@5": 0.6,
+    "NDCG@5": 0.952,
+    "NDCG@10": 0.875
+   }
+  },
+  "ml": {
+   "keyword": {
+    "P@5": 0.3,
+    "NDCG@5": 0.692,
+    "NDCG@10": 0.692
+   },
+   "semantic": {
+    "P@5": 0.4,
+    "NDCG@5": 0.983,
+    "NDCG@10": 0.996
+   },
+   "hybrid": {
+    "P@5": 0.4,
+    "NDCG@5": 0.904,
+    "NDCG@10": 0.916
+   }
+  },
+  "out_of_catalogue": {
+   "keyword": {
+    "P@5": 0.1,
+    "NDCG@5": 0.67,
+    "NDCG@10": 0.813
+   },
+   "semantic": {
+    "P@5": 0.0,
+    "NDCG@5": 0.307,
+    "NDCG@10": 0.502
+   },
+   "hybrid": {
+    "P@5": 0.1,
+    "NDCG@5": 0.591,
+    "NDCG@10": 0.694
+   }
+  },
+  "sparse": {
+   "keyword": {
+    "P@5": 0.2,
+    "NDCG@5": 0.837,
+    "NDCG@10": 0.837
+   },
+   "semantic": {
+    "P@5": 0.2,
+    "NDCG@5": 0.796,
+    "NDCG@10": 0.931
+   },
+   "hybrid": {
+    "P@5": 0.2,
+    "NDCG@5": 0.947,
+    "NDCG@10": 0.947
+   }
+  }
+ },
+ "comparisons": {
+  "hybrid_vs_semantic": {
+   "NDCG@5": {
+    "better": 12,
+    "equal": 2,
+    "worse": 4,
+    "mean_diff": 0.0357,
+    "ci95": [
+     -0.0209,
+     0.0957
+    ]
+   },
+   "P@5": {
+    "better": 2,
+    "equal": 15,
+    "worse": 1,
+    "mean_diff": -0.0,
+    "ci95": [
+     -0.0556,
+     0.0444
+    ]
+   },
+   "NDCG@10": {
+    "better": 12,
+    "equal": 1,
+    "worse": 5,
+    "mean_diff": 0.023,
+    "ci95": [
+     -0.0118,
+     0.0622
+    ]
+   }
+  },
+  "hybrid_vs_keyword": {
+   "NDCG@5": {
+    "better": 12,
+    "equal": 3,
+    "worse": 3,
+    "mean_diff": 0.0607,
+    "ci95": [
+     -0.0056,
+     0.1378
+    ]
+   },
+   "P@5": {
+    "better": 2,
+    "equal": 16,
+    "worse": 0,
+    "mean_diff": 0.0333,
+    "ci95": [
+     0.0,
+     0.0889
+    ]
+   },
+   "NDCG@10": {
+    "better": 13,
+    "equal": 1,
+    "worse": 4,
+    "mean_diff": 0.0613,
+    "ci95": [
+     -0.0033,
+     0.134
+    ]
+   }
+  },
+  "semantic_vs_keyword": {
+   "NDCG@5": {
+    "better": 5,
+    "equal": 1,
+    "worse": 12,
+    "mean_diff": 0.0251,
+    "ci95": [
+     -0.0865,
+     0.1388
+    ]
+   },
+   "P@5": {
+    "better": 3,
+    "equal": 13,
+    "worse": 2,
+    "mean_diff": 0.0333,
+    "ci95": [
+     -0.0333,
+     0.1111
+    ]
+   },
+   "NDCG@10": {
+    "better": 7,
+    "equal": 0,
+    "worse": 11,
+    "mean_diff": 0.0383,
+    "ci95": [
+     -0.0549,
+     0.1393
+    ]
+   }
+  }
+ },
+ "scores_by_label": {
+  "keyword": {
+   "0": {
+    "n": 269,
+    "mean": 0.119,
+    "min": 0.0,
+    "max": 0.833
+   },
+   "1": {
+    "n": 47,
+    "mean": 0.343,
+    "min": 0.0,
+    "max": 0.75
+   },
+   "2": {
+    "n": 21,
+    "mean": 0.474,
+    "min": 0.0,
+    "max": 1.0
+   },
+   "3": {
+    "n": 23,
+    "mean": 0.764,
+    "min": 0.143,
+    "max": 1.0
+   }
+  },
+  "semantic": {
+   "0": {
+    "n": 269,
+    "mean": 0.393,
+    "min": 0.207,
+    "max": 0.658
+   },
+   "1": {
+    "n": 47,
+    "mean": 0.511,
+    "min": 0.347,
+    "max": 0.665
+   },
+   "2": {
+    "n": 21,
+    "mean": 0.577,
+    "min": 0.309,
+    "max": 0.767
+   },
+   "3": {
+    "n": 23,
+    "mean": 0.718,
+    "min": 0.555,
+    "max": 0.883
+   }
+  },
+  "hybrid": {
+   "0": {
+    "n": 269,
+    "mean": 28.584,
+    "min": 12.438,
+    "max": 63.74
+   },
+   "1": {
+    "n": 47,
+    "mean": 46.041,
+    "min": 26.914,
+    "max": 68.901
+   },
+   "2": {
+    "n": 21,
+    "mean": 55.527,
+    "min": 27.893,
+    "max": 75.408
+   },
+   "3": {
+    "n": 23,
+    "mean": 76.312,
+    "min": 43.787,
+    "max": 91.222
+   }
+  }
+ },
+ "per_candidate": [
+  {
+   "id": "q01",
+   "background": "frontend",
+   "probe": "React fresher with an internship (core case)",
+   "parsed": {
+    "explicit": [
+     "JavaScript",
+     "TypeScript",
+     "React",
+     "Figma",
+     "HTML",
+     "CSS",
+     "Git"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 1,
+    "projects": 1,
+    "education": 1,
+    "resume_text_words": 74
+   },
+   "relevant": 3,
+   "ideal_P@5": 0.6,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9686,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9946
+    },
+    "semantic": {
+     "P@5": 0.4,
+     "R@5": 0.6667,
+     "NDCG@5": 0.8958,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9736
+    },
+    "hybrid": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9718,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9978
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 1.0
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 3,
+      "score": 0.857
+     },
+     {
+      "job": "UI Developer (Angular)",
+      "label": 2,
+      "score": 0.5
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 0.286
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 0.286
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Frontend Developer (React)",
+      "label": 3,
+      "score": 0.846
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 0.718
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 0.656
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 0.637
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 1,
+      "score": 0.59
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Frontend Developer (React)",
+      "label": 3,
+      "score": 86.783
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 83.105
+     },
+     {
+      "job": "UI Developer (Angular)",
+      "label": 2,
+      "score": 55.538
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 50.342
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 49.247
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Frontend Developer (React)",
+    "hybrid": 86.8,
+    "semantic": 84.6,
+    "skill": 90.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.28,
+    0.846
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 17,
+    "explicit_matched_total": 25,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#4 Full Stack Developer (MERN): required 25%, semantic 65.6, hybrid 50.3 [label 1]",
+     "#5 Backend Developer (Node.js): required 25%, semantic 63.7, hybrid 49.2 [label 0]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 86.8/100.",
+    "The score combines semantic similarity (84.6/100, weight 60%) and skill match (90.0/100, weight 40%): 50.78 + 36.00.",
+    "You have 4 of 4 required skills (100.0% coverage): React, JavaScript, HTML and CSS.",
+    "You have 2 of 3 preferred skills (66.7% coverage): TypeScript and Figma.",
+    "Missing preferred skills (not found in your confirmed profile): Redux.",
+    "React: written in your resume (\"Built reusable React components for a booking dashboard.\"). Also listed in: Frontend Intern at Fictional Web Studio and Recipe Finder.",
+    "JavaScript: written in your resume (\"React, JavaScript, TypeScript, HTML, CSS, Git, Figma\").",
+    "HTML: written in your resume (\"React, JavaScript, TypeScript, HTML, CSS, Git, Figma\").",
+    "CSS: written in your resume (\"React, JavaScript, TypeScript, HTML, CSS, Git, Figma\").",
+    "TypeScript: written in your resume (\"Single-page app in React and TypeScript that searches recipes from a public API.\"). Also listed in: Recipe Finder.",
+    "Figma: written in your resume (\"React, JavaScript, TypeScript, HTML, CSS, Git, Figma\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention CSS, HTML and React. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q02",
+   "background": "frontend",
+   "probe": "Angular developer with one year of experience",
+   "parsed": {
+    "explicit": [
+     "Angular",
+     "Unit Testing",
+     "REST APIs",
+     "TypeScript",
+     "HTML",
+     "CSS",
+     "Git"
+    ],
+    "inferred_unaccepted": [
+     "JavaScript"
+    ],
+    "experience": 1,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 72
+   },
+   "relevant": 3,
+   "ideal_P@5": 0.6,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9602,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9602
+    },
+    "semantic": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9047,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9376
+    },
+    "hybrid": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9602,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9869
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "UI Developer (Angular)",
+      "label": 3,
+      "score": 1.0
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 0.6
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 0.429
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 0.4
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 0.286
+     }
+    ],
+    "semantic": [
+     {
+      "job": "UI Developer (Angular)",
+      "label": 3,
+      "score": 0.854
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 0.658
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 0.616
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 0.602
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 0,
+      "score": 0.572
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "UI Developer (Angular)",
+      "label": 3,
+      "score": 91.222
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 66.282
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 57.611
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 47.557
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 47.005
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "UI Developer (Angular)",
+    "hybrid": 91.2,
+    "semantic": 85.4,
+    "skill": 100.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.332,
+    0.854
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 16,
+    "explicit_matched_total": 28,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#5 Backend Developer (Node.js): required 12%, semantic 65.8, hybrid 47.0 [label 0]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 91.2/100.",
+    "The score combines semantic similarity (85.4/100, weight 60%) and skill match (100.0/100, weight 40%): 51.22 + 40.00.",
+    "You have 4 of 4 required skills (100.0% coverage): Angular, TypeScript, HTML and CSS.",
+    "You have 2 of 2 preferred skills (100.0% coverage): REST APIs and Unit Testing.",
+    "Angular: written in your resume (\"Frontend developer with one year of experience building Angular applications for banking clients.\"). Also listed in: Associate Software Engineer at Fictional Banking Software Pvt Ltd.",
+    "TypeScript: written in your resume (\"Developed Angular screens for loan applications using TypeScript and RxJS.\"). Also listed in: Associate Software Engineer at Fictional Banking Software Pvt Ltd.",
+    "HTML: written in your resume (\"Angular, TypeScript, RxJS, HTML, CSS, REST APIs, Unit Testing, Git\").",
+    "CSS: written in your resume (\"Angular, TypeScript, RxJS, HTML, CSS, REST APIs, Unit Testing, Git\").",
+    "REST APIs: written in your resume (\"Wrote unit tests with Jasmine and integrated REST APIs from the backend team.\"). Also listed in: Associate Software Engineer at Fictional Banking Software Pvt Ltd.",
+    "Unit Testing: written in your resume (\"Angular, TypeScript, RxJS, HTML, CSS, REST APIs, Unit Testing, Git\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention Angular and TypeScript. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q03",
+   "background": "frontend",
+   "probe": "Self-taught frontend learner, commerce degree, no framework",
+   "parsed": {
+    "explicit": [
+     "JavaScript",
+     "Bootstrap",
+     "Figma",
+     "HTML",
+     "CSS",
+     "GitHub"
+    ],
+    "inferred_unaccepted": [
+     "Git"
+    ],
+    "experience": 0,
+    "projects": 2,
+    "education": 1,
+    "resume_text_words": 73
+   },
+   "relevant": 2,
+   "ideal_P@5": 0.4,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9562,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9868
+    },
+    "semantic": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9491,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9491
+    },
+    "hybrid": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9885,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9885
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 0.6
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 0.571
+     },
+     {
+      "job": "UI Developer (Angular)",
+      "label": 1,
+      "score": 0.333
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 0.143
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 0.0
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 0.624
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 0.56
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 0.537
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 0.525
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 0.431
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 65.412
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 58.586
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 39.211
+     },
+     {
+      "job": "UI Developer (Angular)",
+      "label": 1,
+      "score": 34.84
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 31.527
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Frontend Developer Intern",
+    "hybrid": 65.4,
+    "semantic": 62.4,
+    "skill": 70.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.216,
+    0.624
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 0,
+    "explicit_matched_total": 10,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [
+     "Frontend Developer Intern: Git",
+     "Backend Engineering Intern: Git",
+     "Full Stack Developer (Django, React): Git",
+     "Java Developer: Git",
+     "DevOps Engineer: Git",
+     "Python Developer Intern: Git",
+     "Python Developer: Git"
+    ],
+    "top5_low_required_coverage": [
+     "#3 Backend Developer (Node.js): required 25%, semantic 53.7, hybrid 39.2 [label 0]",
+     "#5 Full Stack Developer (MERN): required 0%, semantic 52.5, hybrid 31.5 [label 1]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 65.4/100.",
+    "The score combines semantic similarity (62.4/100, weight 60%) and skill match (70.0/100, weight 40%): 37.41 + 28.00.",
+    "You have 3 of 3 required skills (100.0% coverage): HTML, CSS and JavaScript.",
+    "You have 0 of 2 preferred skills (0.0% coverage).",
+    "Missing preferred skills (not found in your confirmed profile): React and Git.",
+    "HTML: written in your resume (\"Responsive personal portfolio built with HTML, CSS and JavaScript, hosted on GitHub Pages.\"). Also listed in: Portfolio Website.",
+    "CSS: written in your resume (\"Responsive personal portfolio built with HTML, CSS and JavaScript, hosted on GitHub Pages.\"). Also listed in: Portfolio Website.",
+    "JavaScript: written in your resume (\"Responsive personal portfolio built with HTML, CSS and JavaScript, hosted on GitHub Pages.\"). Also listed in: Portfolio Website.",
+    "Git was suggested from your resume but not accepted, so not counted. You can review suggestions in your profile.",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention GitHub. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q04",
+   "background": "backend",
+   "probe": "Node.js backend developer with one year of experience",
+   "parsed": {
+    "explicit": [
+     "Node.js",
+     "Express.js",
+     "REST APIs",
+     "JavaScript",
+     "MongoDB",
+     "Docker",
+     "Redis",
+     "Git"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 1,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 66
+   },
+   "relevant": 2,
+   "ideal_P@5": 0.4,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9578,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9891
+    },
+    "semantic": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9578,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9869
+    },
+    "hybrid": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 1.0
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 0.857
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 2,
+      "score": 0.571
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 0.429
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 0.429
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 0.4
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 0.864
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 2,
+      "score": 0.767
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 1,
+      "score": 0.615
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 0,
+      "score": 0.603
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 0.582
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 87.83
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 2,
+      "score": 71.04
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 52.921
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 1,
+      "score": 52.249
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 50.779
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Backend Developer (Node.js)",
+    "hybrid": 87.8,
+    "semantic": 86.4,
+    "skill": 90.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.288,
+    0.864
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 10,
+    "explicit_matched_total": 29,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#4 Frontend Developer Intern: required 33%, semantic 61.5, hybrid 52.2 [label 1]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 87.8/100.",
+    "The score combines semantic similarity (86.4/100, weight 60%) and skill match (90.0/100, weight 40%): 51.83 + 36.00.",
+    "You have 4 of 4 required skills (100.0% coverage): Node.js, Express.js, JavaScript and MongoDB.",
+    "You have 2 of 3 preferred skills (66.7% coverage): Redis and Docker.",
+    "Missing preferred skills (not found in your confirmed profile): TypeScript.",
+    "Node.js: written in your resume (\"Backend developer building Node.js services for an e-commerce startup.\"). Also listed in: Software Developer at Fictional Cart Pvt Ltd.",
+    "Express.js: written in your resume (\"Built order and inventory REST APIs with Node.js, Express.js and MongoDB.\"). Also listed in: Software Developer at Fictional Cart Pvt Ltd.",
+    "JavaScript: written in your resume (\"Node.js, Express.js, JavaScript, MongoDB, Redis, Docker, REST APIs, Git\").",
+    "MongoDB: written in your resume (\"Built order and inventory REST APIs with Node.js, Express.js and MongoDB.\"). Also listed in: Software Developer at Fictional Cart Pvt Ltd.",
+    "Redis: written in your resume (\"Added Redis caching and packaged services with Docker.\"). Also listed in: Software Developer at Fictional Cart Pvt Ltd.",
+    "Docker: written in your resume (\"Added Redis caching and packaged services with Docker.\"). Also listed in: Software Developer at Fictional Cart Pvt Ltd.",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention Node.js. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q05",
+   "background": "backend",
+   "probe": "Java and Spring Boot fresher with an MCA",
+   "parsed": {
+    "explicit": [
+     "Java",
+     "Data Structures and Algorithms",
+     "Object-Oriented Programming",
+     "Spring Boot",
+     "Hibernate",
+     "MySQL",
+     "Unit Testing",
+     "SQL",
+     "Git",
+     "REST APIs"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 0,
+    "projects": 1,
+    "education": 2,
+    "resume_text_words": 72
+   },
+   "relevant": 3,
+   "ideal_P@5": 0.6,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9779
+    },
+    "semantic": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9754,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9932
+    },
+    "hybrid": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9975
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 3,
+      "score": 0.857
+     },
+     {
+      "job": "Java Developer",
+      "label": 3,
+      "score": 0.833
+     },
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 3,
+      "score": 0.8
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 0.429
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 0.4
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 3,
+      "score": 0.774
+     },
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 3,
+      "score": 0.647
+     },
+     {
+      "job": "Java Developer",
+      "label": 3,
+      "score": 0.646
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 0.552
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 0,
+      "score": 0.533
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 3,
+      "score": 82.426
+     },
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 3,
+      "score": 75.791
+     },
+     {
+      "job": "Java Developer",
+      "label": 3,
+      "score": 74.741
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 51.133
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 50.394
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Backend Developer (Java, Spring Boot)",
+    "hybrid": 82.4,
+    "semantic": 77.4,
+    "skill": 90.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.324,
+    0.774
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 17,
+    "explicit_matched_total": 31,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 82.4/100.",
+    "The score combines semantic similarity (77.4/100, weight 60%) and skill match (90.0/100, weight 40%): 46.43 + 36.00.",
+    "You have 4 of 4 required skills (100.0% coverage): Java, Spring Boot, SQL and Object-Oriented Programming.",
+    "You have 2 of 3 preferred skills (66.7% coverage): Hibernate and Unit Testing.",
+    "Missing preferred skills (not found in your confirmed profile): Kafka.",
+    "Java: written in your resume (\"MCA graduate interested in backend development with Java.\").",
+    "Spring Boot: written in your resume (\"Spring Boot REST service with Hibernate and MySQL for room allocation.\"). Also listed in: Hostel Management System.",
+    "SQL: written in your resume (\"Java, Spring Boot, Hibernate, MySQL, SQL, Object-Oriented Programming, Data Structures and Algorithms, JUnit, Git\").",
+    "Object-Oriented Programming: written in your resume (\"Java, Spring Boot, Hibernate, MySQL, SQL, Object-Oriented Programming, Data Structures and Algorithms, JUnit, Git\").",
+    "Hibernate: written in your resume (\"Spring Boot REST service with Hibernate and MySQL for room allocation.\"). Also listed in: Hostel Management System.",
+    "Unit Testing: written in your resume (\"Wrote JUnit tests for the booking rules.\"). Also listed in: Hostel Management System.",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention Data Structures and Algorithms, Java, Object-Oriented Programming and Spring Boot. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q06",
+   "background": "backend",
+   "probe": "Go backend developer: no Go job exists in the catalogue",
+   "parsed": {
+    "explicit": [
+     "REST APIs",
+     "PostgreSQL",
+     "Docker",
+     "Linux",
+     "Git",
+     "Go"
+    ],
+    "inferred_unaccepted": [
+     "SQL"
+    ],
+    "experience": 1,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 53
+   },
+   "relevant": 4,
+   "ideal_P@5": 0.8,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.4,
+     "R@5": 0.5,
+     "NDCG@5": 0.6541,
+     "P@10": 0.2,
+     "R@10": 0.5,
+     "NDCG@10": 0.6702
+    },
+    "semantic": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 0.972,
+     "P@10": 0.4,
+     "R@10": 1.0,
+     "NDCG@10": 0.9375
+    },
+    "hybrid": {
+     "P@5": 0.4,
+     "R@5": 0.5,
+     "NDCG@5": 0.7215,
+     "P@10": 0.4,
+     "R@10": 1.0,
+     "NDCG@10": 0.8814
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Backend Engineering Intern",
+      "label": 2,
+      "score": 0.6
+     },
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 0.571
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 0.571
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 0.5
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 1,
+      "score": 0.4
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 0.652
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 2,
+      "score": 0.625
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 1,
+      "score": 0.589
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 2,
+      "score": 0.572
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 2,
+      "score": 0.571
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 64.611
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 2,
+      "score": 56.333
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 1,
+      "score": 56.324
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 51.823
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 51.718
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Python Developer",
+    "hybrid": 64.6,
+    "semantic": 65.2,
+    "skill": 63.7,
+    "label": 2
+   },
+   "semantic_cosine_range": [
+    0.309,
+    0.652
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 11,
+    "explicit_matched_total": 35,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#5 Full Stack Developer (Django, React): required 25%, semantic 54.5, hybrid 51.7 [label 0]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 64.6/100.",
+    "The score combines semantic similarity (65.2/100, weight 60%) and skill match (63.7/100, weight 40%): 39.11 + 25.50.",
+    "You match 3 of 4 required skills (62.5% coverage; a related skill counts as half): REST APIs, SQL (via PostgreSQL) and Git.",
+    "Missing required skills (not found in your confirmed profile): Python.",
+    "You have 2 of 3 preferred skills (66.7% coverage): PostgreSQL and Docker.",
+    "Missing preferred skills (not found in your confirmed profile): FastAPI.",
+    "REST APIs: written in your resume (\"Go, PostgreSQL, Docker, REST APIs, Linux, Git\").",
+    "SQL: related skill found: PostgreSQL, written in your resume (\"Built shipment-tracking microservices in Golang with PostgreSQL.\"). Counts as half a match. SQL itself was suggested from your resume but not accepted; accepting it would count it in full. Also listed in: Backend Developer at Fictional Logistics Tech.",
+    "Git: written in your resume (\"Go, PostgreSQL, Docker, REST APIs, Linux, Git\").",
+    "PostgreSQL: written in your resume (\"Built shipment-tracking microservices in Golang with PostgreSQL.\"). Also listed in: Backend Developer at Fictional Logistics Tech.",
+    "Docker: written in your resume (\"Deployed services in Docker containers on Linux servers.\"). Also listed in: Backend Developer at Fictional Logistics Tech.",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention REST APIs. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q07",
+   "background": "fullstack",
+   "probe": "MERN developer who writes skills with alternate spellings",
+   "parsed": {
+    "explicit": [
+     "Express.js",
+     "React",
+     "Node.js",
+     "HTML",
+     "MongoDB",
+     "CSS",
+     "Git",
+     "JavaScript"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 0,
+    "projects": 1,
+    "education": 1,
+    "resume_text_words": 49
+   },
+   "relevant": 4,
+   "ideal_P@5": 0.8,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 0.844,
+     "P@10": 0.4,
+     "R@10": 1.0,
+     "NDCG@10": 0.8477
+    },
+    "semantic": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.4,
+     "R@10": 1.0,
+     "NDCG@10": 0.9762
+    },
+    "hybrid": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 0.9641,
+     "P@10": 0.4,
+     "R@10": 1.0,
+     "NDCG@10": 0.965
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 1.0
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 0.571
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 0.571
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 3,
+      "score": 0.571
+     },
+     {
+      "job": "UI Developer (Angular)",
+      "label": 1,
+      "score": 0.333
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 3,
+      "score": 0.851
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 0.713
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 0.596
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 0.59
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 1,
+      "score": 0.551
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 3,
+      "score": 79.053
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 75.408
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 70.793
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 63.77
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 1,
+      "score": 44.08
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Full Stack Developer (MERN)",
+    "hybrid": 79.1,
+    "semantic": 85.1,
+    "skill": 70.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.25,
+    0.851
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 16,
+    "explicit_matched_total": 26,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#5 Full Stack Developer (Django, React): required 25%, semantic 55.1, hybrid 44.1 [label 1]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 79.1/100.",
+    "The score combines semantic similarity (85.1/100, weight 60%) and skill match (70.0/100, weight 40%): 51.05 + 28.00.",
+    "You have 4 of 4 required skills (100.0% coverage): MongoDB, Express.js, React and Node.js.",
+    "You have 0 of 3 preferred skills (0.0% coverage).",
+    "Missing preferred skills (not found in your confirmed profile): AWS, Docker and TypeScript.",
+    "MongoDB: written in your resume (\"Full-stack app with a NodeJS and ExpressJS API, a Mongo database and a ReactJS client.\"). Also listed in: Event Booking App.",
+    "Express.js: written in your resume (\"Full-stack app with a NodeJS and ExpressJS API, a Mongo database and a ReactJS client.\"). Also listed in: Event Booking App.",
+    "React: written in your resume (\"Full-stack app with a NodeJS and ExpressJS API, a Mongo database and a ReactJS client.\"). Also listed in: Event Booking App.",
+    "Node.js: written in your resume (\"Full-stack app with a NodeJS and ExpressJS API, a Mongo database and a ReactJS client.\"). Also listed in: Event Booking App.",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention Node.js and React. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q08",
+   "background": "fullstack",
+   "probe": "Django and React developer whose frameworks are only in prose",
+   "parsed": {
+    "explicit": [
+     "JavaScript",
+     "Python",
+     "PostgreSQL",
+     "Django",
+     "REST APIs",
+     "Docker",
+     "React"
+    ],
+    "inferred_unaccepted": [
+     "SQL",
+     "HTML"
+    ],
+    "experience": 1,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 65
+   },
+   "relevant": 3,
+   "ideal_P@5": 0.6,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9718,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9681
+    },
+    "semantic": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9337,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.934
+    },
+    "hybrid": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.9949
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 3,
+      "score": 0.857
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 3,
+      "score": 0.8
+     },
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 0.571
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 0.5
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 0,
+      "score": 0.4
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 3,
+      "score": 0.883
+     },
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 0.724
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 3,
+      "score": 0.692
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 0.654
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 0.652
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 3,
+      "score": 88.967
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 3,
+      "score": 77.547
+     },
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 68.942
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 60.528
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 50.245
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Full Stack Developer (Django, React)",
+    "hybrid": 89.0,
+    "semantic": 88.3,
+    "skill": 90.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.381,
+    0.883
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 14,
+    "explicit_matched_total": 43,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [
+     "Frontend Developer Intern: HTML",
+     "Frontend Developer (React): HTML",
+     "UI Developer (Angular): HTML"
+    ],
+    "top5_low_required_coverage": [
+     "#5 Full Stack Developer (MERN): required 25%, semantic 65.4, hybrid 50.2 [label 1]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 89.0/100.",
+    "The score combines semantic similarity (88.3/100, weight 60%) and skill match (90.0/100, weight 40%): 52.97 + 36.00.",
+    "You have 4 of 4 required skills (100.0% coverage): Python, Django, React and PostgreSQL.",
+    "You have 2 of 3 preferred skills (66.7% coverage): Docker and REST APIs.",
+    "Missing preferred skills (not found in your confirmed profile): Git.",
+    "Python: written in your resume (\"Python, JavaScript\").",
+    "Django: written in your resume (\"Built appointment APIs using the Django REST Framework and a PostgreSQL database.\"). Also listed in: Full Stack Developer at Fictional Clinic Software.",
+    "React: written in your resume (\"Developed the patient portal in React and packaged both apps with Docker.\"). Also listed in: Full Stack Developer at Fictional Clinic Software.",
+    "PostgreSQL: written in your resume (\"Built appointment APIs using the Django REST Framework and a PostgreSQL database.\"). Also listed in: Full Stack Developer at Fictional Clinic Software.",
+    "Docker: written in your resume (\"Developed the patient portal in React and packaged both apps with Docker.\"). Also listed in: Full Stack Developer at Fictional Clinic Software.",
+    "REST APIs: written in your resume (\"Built appointment APIs using the Django REST Framework and a PostgreSQL database.\"). Also listed in: Full Stack Developer at Fictional Clinic Software.",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention Django and React. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q09",
+   "background": "data_analyst",
+   "probe": "Accountant moving into data analysis (B.Com, certificate)",
+   "parsed": {
+    "explicit": [
+     "Data Analysis",
+     "Power BI",
+     "Excel",
+     "SQL"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 1,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 62
+   },
+   "relevant": 2,
+   "ideal_P@5": 0.4,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9905,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9905
+    },
+    "semantic": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 1.0
+    },
+    "hybrid": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 1.0
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Data Analyst",
+      "label": 3,
+      "score": 0.667
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 0.5
+     },
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 0,
+      "score": 0.2
+     },
+     {
+      "job": "Java Developer",
+      "label": 0,
+      "score": 0.167
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 0.167
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Data Analyst",
+      "label": 3,
+      "score": 0.8
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 0.656
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 0.569
+     },
+     {
+      "job": "Junior Security Analyst (Part-time)",
+      "label": 0,
+      "score": 0.401
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 0,
+      "score": 0.395
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Data Analyst",
+      "label": 3,
+      "score": 79.994
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 67.335
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 43.503
+     },
+     {
+      "job": "Java Developer",
+      "label": 0,
+      "score": 29.338
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 28.581
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Data Analyst",
+    "hybrid": 80.0,
+    "semantic": 80.0,
+    "skill": 80.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.252,
+    0.8
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 9,
+    "explicit_matched_total": 11,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [
+     "Data Analyst Intern: Tableau (preferred) missing, profile has Power BI"
+    ],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#3 Junior Data Engineer: required 33%, semantic 56.9, hybrid 43.5 [label 1]",
+     "#4 Java Developer: required 33%, semantic 33.3, hybrid 29.3 [label 0]",
+     "#5 Python Developer: required 25%, semantic 36.0, hybrid 28.6 [label 0]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 80.0/100.",
+    "The score combines semantic similarity (80.0/100, weight 60%) and skill match (80.0/100, weight 40%): 47.99 + 32.00.",
+    "You have 3 of 3 required skills (100.0% coverage): SQL, Excel and Power BI.",
+    "You have 1 of 3 preferred skills (33.3% coverage): Data Analysis.",
+    "Missing preferred skills (not found in your confirmed profile): Python and Pandas.",
+    "SQL: written in your resume (\"Excel, SQL, Power BI, Data Analysis, Tally\").",
+    "Excel: written in your resume (\"Excel, SQL, Power BI, Data Analysis, Tally\").",
+    "Power BI: written in your resume (\"Created a Power BI dashboard for branch revenue.\"). Also listed in: Accounts Executive at Fictional Traders.",
+    "Data Analysis: written in your resume (\"Accounts executive moving into data analysis after a data analytics certificate.\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention Power BI and SQL. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q10",
+   "background": "data_analyst",
+   "probe": "Statistics graduate between data analysis and ML",
+   "parsed": {
+    "explicit": [
+     "Data Analysis",
+     "Matplotlib",
+     "Tableau",
+     "Python",
+     "Pandas",
+     "NumPy",
+     "SQL",
+     "R",
+     "scikit-learn"
+    ],
+    "inferred_unaccepted": [
+     "Machine Learning"
+    ],
+    "experience": 0,
+    "projects": 2,
+    "education": 1,
+    "resume_text_words": 62
+   },
+   "relevant": 4,
+   "ideal_P@5": 0.8,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.4,
+     "R@10": 1.0,
+     "NDCG@10": 1.0
+    },
+    "semantic": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 0.9813,
+     "P@10": 0.4,
+     "R@10": 1.0,
+     "NDCG@10": 0.98
+    },
+    "hybrid": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.4,
+     "R@10": 1.0,
+     "NDCG@10": 1.0
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 0.75
+     },
+     {
+      "job": "Data Analyst",
+      "label": 2,
+      "score": 0.667
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 0.5
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 2,
+      "score": 0.429
+     },
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 1,
+      "score": 0.4
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 0.616
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 2,
+      "score": 0.532
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 0.529
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 0.521
+     },
+     {
+      "job": "Data Analyst",
+      "label": 2,
+      "score": 0.519
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 62.934
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 2,
+      "score": 52.936
+     },
+     {
+      "job": "Data Analyst",
+      "label": 2,
+      "score": 52.457
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 51.261
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 50.386
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Data Analyst Intern",
+    "hybrid": 62.9,
+    "semantic": 61.6,
+    "skill": 65.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.268,
+    0.616
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 20,
+    "explicit_matched_total": 25,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [
+     "Machine Learning Engineer: Machine Learning (required) missing, profile has scikit-learn",
+     "Data Analyst: Power BI (required) missing, profile has Tableau",
+     "Machine Learning Intern (NLP): Machine Learning (required) missing, profile has scikit-learn"
+    ],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [
+     "Machine Learning Engineer: Machine Learning",
+     "Machine Learning Intern (NLP): Machine Learning"
+    ],
+    "top5_low_required_coverage": [
+     "#3 Data Analyst: required 33%, semantic 51.9, hybrid 52.5 [label 2]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 62.9/100.",
+    "The score combines semantic similarity (61.6/100, weight 60%) and skill match (65.0/100, weight 40%): 36.93 + 26.00.",
+    "You have 1 of 2 required skills (50.0% coverage): SQL.",
+    "Missing required skills (not found in your confirmed profile): Excel.",
+    "You have 2 of 2 preferred skills (100.0% coverage): Python and Tableau.",
+    "SQL: written in your resume (\"Python, Pandas, NumPy, Matplotlib, Tableau, SQL, R, Data Analysis\").",
+    "Python: written in your resume (\"Python, Pandas, NumPy, Matplotlib, Tableau, SQL, R, Data Analysis\").",
+    "Tableau: written in your resume (\"Analysed 30 years of rainfall data with Pandas and built Tableau dashboards.\"). Also listed in: Rainfall Trends.",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q11",
+   "background": "ml",
+   "probe": "Computer-vision graduate (TensorFlow, not scikit-learn/PyTorch)",
+   "parsed": {
+    "explicit": [
+     "Computer Vision",
+     "Deep Learning",
+     "TensorFlow",
+     "Matplotlib",
+     "Python",
+     "NumPy",
+     "Keras"
+    ],
+    "inferred_unaccepted": [
+     "Machine Learning"
+    ],
+    "experience": 0,
+    "projects": 2,
+    "education": 1,
+    "resume_text_words": 66
+   },
+   "relevant": 2,
+   "ideal_P@5": 0.4,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.2,
+     "R@5": 0.5,
+     "NDCG@5": 0.3866,
+     "P@10": 0.1,
+     "R@10": 0.5,
+     "NDCG@10": 0.3866
+    },
+    "semantic": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 1.0
+    },
+    "hybrid": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.8428,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.8428
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 2,
+      "score": 0.4
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 0.25
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 0,
+      "score": 0.25
+     },
+     {
+      "job": "Junior Security Analyst (Part-time)",
+      "label": 0,
+      "score": 0.25
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 0.2
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Machine Learning Engineer",
+      "label": 3,
+      "score": 0.555
+     },
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 2,
+      "score": 0.505
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 0.394
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 0.381
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 0.349
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 2,
+      "score": 55.295
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 3,
+      "score": 43.787
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 37.617
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 34.943
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 29.874
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Machine Learning Intern (NLP)",
+    "hybrid": 55.3,
+    "semantic": 50.5,
+    "skill": 62.5,
+    "label": 2
+   },
+   "semantic_cosine_range": [
+    0.216,
+    0.555
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 12,
+    "explicit_matched_total": 14,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [
+     "Machine Learning Intern (NLP): PyTorch (preferred) missing, profile has Keras, TensorFlow",
+     "Machine Learning Engineer: PyTorch (preferred) missing, profile has Keras, TensorFlow"
+    ],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#2 Machine Learning Engineer: required 38%, semantic 55.5, hybrid 43.8 [label 3]",
+     "#5 Full Stack Developer (Django, React): required 25%, semantic 38.1, hybrid 29.9 [label 0]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 55.3/100.",
+    "The score combines semantic similarity (50.5/100, weight 60%) and skill match (62.5/100, weight 40%): 30.29 + 25.00.",
+    "You match 2 of 2 required skills (75.0% coverage; a related skill counts as half): Python and Machine Learning (via Deep Learning).",
+    "You have 1 of 3 preferred skills (33.3% coverage): NumPy.",
+    "Missing preferred skills (not found in your confirmed profile): Natural Language Processing and PyTorch.",
+    "Python: written in your resume (\"Python, TensorFlow, Keras, OpenCV, Deep Learning, NumPy, Matplotlib\").",
+    "Machine Learning: related skill found: Deep Learning, written in your resume (\"Graduate focused on deep learning for computer vision.\"). Counts as half a match. Machine Learning itself was suggested from your resume but not accepted; accepting it would count it in full.",
+    "NumPy: written in your resume (\"Python, TensorFlow, Keras, OpenCV, Deep Learning, NumPy, Matplotlib\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 2 of 20 on that measure alone. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q12",
+   "background": "ml",
+   "probe": "NLP postgraduate with PyTorch and research experience",
+   "parsed": {
+    "explicit": [
+     "Natural Language Processing",
+     "Machine Learning",
+     "scikit-learn",
+     "PyTorch",
+     "Python",
+     "Pandas",
+     "NumPy"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 1,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 57
+   },
+   "relevant": 2,
+   "ideal_P@5": 0.4,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9965,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9965
+    },
+    "semantic": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9651,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9921
+    },
+    "hybrid": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9651,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9895
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 3,
+      "score": 1.0
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 3,
+      "score": 0.714
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 0.5
+     },
+     {
+      "job": "Data Analyst",
+      "label": 0,
+      "score": 0.333
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 1,
+      "score": 0.25
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 3,
+      "score": 0.697
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 3,
+      "score": 0.6
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 0.469
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 0.455
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 0.392
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 3,
+      "score": 81.832
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 3,
+      "score": 68.006
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 48.167
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 36.311
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 34.328
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Machine Learning Intern (NLP)",
+    "hybrid": 81.8,
+    "semantic": 69.7,
+    "skill": 100.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.244,
+    0.697
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 18,
+    "explicit_matched_total": 21,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [
+     "Data Analyst: Data Analysis (preferred) missing, profile has Pandas"
+    ],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#5 Python Developer: required 25%, semantic 45.5, hybrid 34.3 [label 0]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 81.8/100.",
+    "The score combines semantic similarity (69.7/100, weight 60%) and skill match (100.0/100, weight 40%): 41.83 + 40.00.",
+    "You have 2 of 2 required skills (100.0% coverage): Python and Machine Learning.",
+    "You have 3 of 3 preferred skills (100.0% coverage): Natural Language Processing, PyTorch and NumPy.",
+    "Python: written in your resume (\"Python, PyTorch, Natural Language Processing, Machine Learning, scikit-learn, Pandas, NumPy, Hugging Face Transformers\").",
+    "Machine Learning: written in your resume (\"Python, PyTorch, Natural Language Processing, Machine Learning, scikit-learn, Pandas, NumPy, Hugging Face Transformers\").",
+    "Natural Language Processing: written in your resume (\"Python, PyTorch, Natural Language Processing, Machine Learning, scikit-learn, Pandas, NumPy, Hugging Face Transformers\").",
+    "PyTorch: written in your resume (\"Fine-tuned transformer models for Hindi news classification in PyTorch.\"). Also listed in: Research Intern at Fictional AI Research Lab.",
+    "NumPy: written in your resume (\"Python, PyTorch, Natural Language Processing, Machine Learning, scikit-learn, Pandas, NumPy, Hugging Face Transformers\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention Machine Learning and Natural Language Processing. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q13",
+   "background": "devops",
+   "probe": "DevOps graduate whose pipelines are Jenkins/GitHub Actions (no literal 'CI/CD')",
+   "parsed": {
+    "explicit": [
+     "GitHub Actions",
+     "Kubernetes",
+     "Terraform",
+     "Jenkins",
+     "Python",
+     "Docker",
+     "Linux",
+     "Bash",
+     "AWS",
+     "Git"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 1,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 70
+   },
+   "relevant": 2,
+   "ideal_P@5": 0.4,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9908,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9908
+    },
+    "semantic": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9595,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9595
+    },
+    "hybrid": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.956,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9848
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 3,
+      "score": 1.0
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 3,
+      "score": 0.875
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 0.75
+     },
+     {
+      "job": "Junior Security Analyst (Part-time)",
+      "label": 1,
+      "score": 0.75
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 0.5
+     }
+    ],
+    "semantic": [
+     {
+      "job": "DevOps Engineer",
+      "label": 3,
+      "score": 0.774
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 3,
+      "score": 0.706
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 0,
+      "score": 0.537
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 0.522
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 0.512
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "DevOps Engineer",
+      "label": 3,
+      "score": 82.935
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 3,
+      "score": 82.344
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 61.721
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 48.734
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 48.672
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "DevOps Engineer",
+    "hybrid": 82.9,
+    "semantic": 77.4,
+    "skill": 91.2,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.25,
+    0.774
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 26,
+    "explicit_matched_total": 41,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#5 Junior Data Engineer: required 33%, semantic 52.2, hybrid 48.7 [label 1]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 82.9/100.",
+    "The score combines semantic similarity (77.4/100, weight 60%) and skill match (91.2/100, weight 40%): 46.43 + 36.50.",
+    "You match 4 of 4 required skills (87.5% coverage; a related skill counts as half): Linux, Docker, CI/CD (via Jenkins) and Git.",
+    "You have 4 of 4 preferred skills (100.0% coverage): Kubernetes, AWS, Terraform and Bash.",
+    "Linux: written in your resume (\"AWS, Terraform, Kubernetes, Docker, Jenkins, GitHub Actions, Linux, Bash, Python, Git\").",
+    "Docker: written in your resume (\"Wrote Jenkins and GitHub Actions pipelines that build and deploy Docker images to Kubernetes.\"). Also listed in: DevOps Intern at Fictional SaaS Company.",
+    "CI/CD: related skill found: Jenkins, written in your resume (\"Wrote Jenkins and GitHub Actions pipelines that build and deploy Docker images to Kubernetes.\"). Counts as half a match. Also listed in: DevOps Intern at Fictional SaaS Company.",
+    "Git: written in your resume (\"AWS, Terraform, Kubernetes, Docker, Jenkins, GitHub Actions, Linux, Bash, Python, Git\").",
+    "Kubernetes: written in your resume (\"Wrote Jenkins and GitHub Actions pipelines that build and deploy Docker images to Kubernetes.\"). Also listed in: DevOps Intern at Fictional SaaS Company.",
+    "AWS: written in your resume (\"Provisioned AWS resources with Terraform.\"). Also listed in: DevOps Intern at Fictional SaaS Company.",
+    "Terraform: written in your resume (\"Provisioned AWS resources with Terraform.\"). Also listed in: DevOps Intern at Fictional SaaS Company.",
+    "Bash: written in your resume (\"AWS, Terraform, Kubernetes, Docker, Jenkins, GitHub Actions, Linux, Bash, Python, Git\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention Docker and Linux. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q14",
+   "background": "devops",
+   "probe": "System administrator / network support (CCNA)",
+   "parsed": {
+    "explicit": [
+     "Computer Networks",
+     "Linux",
+     "Bash"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 1,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 57
+   },
+   "relevant": 2,
+   "ideal_P@5": 0.4,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9926,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9926
+    },
+    "semantic": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9721,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 0.9721
+    },
+    "hybrid": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0,
+     "P@10": 0.2,
+     "R@10": 1.0,
+     "NDCG@10": 1.0
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Junior Security Analyst (Part-time)",
+      "label": 3,
+      "score": 0.75
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 2,
+      "score": 0.4
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 0.25
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 1,
+      "score": 0.25
+     },
+     {
+      "job": "Java Developer",
+      "label": 0,
+      "score": 0.167
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Junior Security Analyst (Part-time)",
+      "label": 3,
+      "score": 0.62
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 1,
+      "score": 0.616
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 2,
+      "score": 0.564
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 0,
+      "score": 0.548
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 0,
+      "score": 0.525
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Junior Security Analyst (Part-time)",
+      "label": 3,
+      "score": 71.219
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 2,
+      "score": 51.824
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 1,
+      "score": 46.967
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 34.148
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 0,
+      "score": 32.885
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Junior Security Analyst (Part-time)",
+    "hybrid": 71.2,
+    "semantic": 62.0,
+    "skill": 85.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.358,
+    0.62
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 4,
+    "explicit_matched_total": 9,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#3 DevOps Engineer: required 25%, semantic 61.6, hybrid 47.0 [label 1]",
+     "#4 Python Developer Intern: required 0%, semantic 46.9, hybrid 34.1 [label 0]",
+     "#5 Backend Developer (Java, Spring Boot): required 0%, semantic 54.8, hybrid 32.9 [label 0]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 71.2/100.",
+    "The score combines semantic similarity (62.0/100, weight 60%) and skill match (85.0/100, weight 40%): 37.22 + 34.00.",
+    "You have 2 of 2 required skills (100.0% coverage): Linux and Computer Networks.",
+    "You have 1 of 2 preferred skills (50.0% coverage): Bash.",
+    "Missing preferred skills (not found in your confirmed profile): Python.",
+    "Linux: written in your resume (\"Administered Linux and Windows servers and user accounts in Active Directory.\"). Also listed in: IT Support Engineer at Fictional Hospital Group.",
+    "Computer Networks: written in your resume (\"Linux, Computer Networks, Bash, Windows Server, Active Directory, Troubleshooting\").",
+    "Bash: written in your resume (\"Linux, Computer Networks, Bash, Windows Server, Active Directory, Troubleshooting\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q15",
+   "background": "out_of_catalogue",
+   "probe": "Android (Kotlin) developer: no mobile jobs in the catalogue",
+   "parsed": {
+    "explicit": [
+     "Kotlin",
+     "REST APIs",
+     "Firebase",
+     "Android",
+     "Java",
+     "Git"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 0,
+    "projects": 1,
+    "education": 1,
+    "resume_text_words": 43
+   },
+   "relevant": 1,
+   "ideal_P@5": 0.2,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.3575,
+     "P@10": 0.1,
+     "R@10": 1.0,
+     "NDCG@10": 0.6427
+    },
+    "semantic": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.2192,
+     "P@10": 0.0,
+     "R@10": 0.0,
+     "NDCG@10": 0.3665
+    },
+    "hybrid": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.4232,
+     "P@10": 0.1,
+     "R@10": 1.0,
+     "NDCG@10": 0.6307
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 0.4
+     },
+     {
+      "job": "Java Developer",
+      "label": 1,
+      "score": 0.333
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 0.286
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 0.286
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 0.25
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 1,
+      "score": 0.435
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 0.415
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 0,
+      "score": 0.409
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 0.4
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 0,
+      "score": 0.388
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 40.401
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 38.001
+     },
+     {
+      "job": "Java Developer",
+      "label": 1,
+      "score": 36.434
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 1,
+      "score": 33.079
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 30.819
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Backend Engineering Intern",
+    "hybrid": 40.4,
+    "semantic": 37.3,
+    "skill": 45.0,
+    "label": 1
+   },
+   "semantic_cosine_range": [
+    0.207,
+    0.435
+   ],
+   "best_relevant_rank_hybrid": 8,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 14,
+    "explicit_matched_total": 14,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#3 Java Developer: required 33%, semantic 38.5, hybrid 36.4 [label 1]",
+     "#4 Backend Developer (Java, Spring Boot): required 25%, semantic 43.5, hybrid 33.1 [label 1]",
+     "#5 Full Stack Developer (Django, React): required 0%, semantic 38.0, hybrid 30.8 [label 0]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 40.4/100.",
+    "The score combines semantic similarity (37.3/100, weight 60%) and skill match (45.0/100, weight 40%): 22.40 + 18.00.",
+    "You have 1 of 2 required skills (50.0% coverage): REST APIs.",
+    "Missing required skills (not found in your confirmed profile): Python.",
+    "You have 1 of 3 preferred skills (33.3% coverage): Git.",
+    "Missing preferred skills (not found in your confirmed profile): Django and PostgreSQL.",
+    "REST APIs: written in your resume (\"Kotlin, Android, Java, Firebase, REST APIs, Git\").",
+    "Git: written in your resume (\"Kotlin, Android, Java, Firebase, REST APIs, Git\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 8 of 20 on that measure alone. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q16",
+   "background": "out_of_catalogue",
+   "probe": "Manual/automation QA tester: no QA jobs in the catalogue",
+   "parsed": {
+    "explicit": [
+     "Postman",
+     "Agile",
+     "Java",
+     "Jira",
+     "SQL",
+     "REST APIs"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 1,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 66
+   },
+   "relevant": 1,
+   "ideal_P@5": 0.2,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.2,
+     "R@5": 1.0,
+     "NDCG@5": 0.9832,
+     "P@10": 0.1,
+     "R@10": 1.0,
+     "NDCG@10": 0.9832
+    },
+    "semantic": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.3948,
+     "P@10": 0.1,
+     "R@10": 1.0,
+     "NDCG@10": 0.6369
+    },
+    "hybrid": {
+     "P@5": 0.2,
+     "R@5": 1.0,
+     "NDCG@5": 0.7579,
+     "P@10": 0.1,
+     "R@10": 1.0,
+     "NDCG@10": 0.7579
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 2,
+      "score": 0.4
+     },
+     {
+      "job": "Java Developer",
+      "label": 1,
+      "score": 0.333
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 0.286
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 1,
+      "score": 0.286
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 0,
+      "score": 0.25
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 1,
+      "score": 0.602
+     },
+     {
+      "job": "Java Developer",
+      "label": 1,
+      "score": 0.564
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 0,
+      "score": 0.548
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 0.529
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 0.519
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Java Developer",
+      "label": 1,
+      "score": 52.506
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 1,
+      "score": 50.096
+     },
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 2,
+      "score": 47.848
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 45.734
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 43.403
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Java Developer",
+    "hybrid": 52.5,
+    "semantic": 56.4,
+    "skill": 46.7,
+    "label": 1
+   },
+   "semantic_cosine_range": [
+    0.353,
+    0.602
+   ],
+   "best_relevant_rank_hybrid": 3,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 7,
+    "explicit_matched_total": 14,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 52.5/100.",
+    "The score combines semantic similarity (56.4/100, weight 60%) and skill match (46.7/100, weight 40%): 33.84 + 18.67.",
+    "You have 2 of 3 required skills (66.7% coverage): Java and SQL.",
+    "Missing required skills (not found in your confirmed profile): Data Structures and Algorithms.",
+    "You have 0 of 3 preferred skills (0.0% coverage).",
+    "Missing preferred skills (not found in your confirmed profile): Spring Boot, Linux and Git.",
+    "Java: written in your resume (\"Wrote and executed test cases for policy workflows; automated regression suites with Selenium and Java.\"). Also listed in: QA Engineer at Fictional Insurance Tech.",
+    "SQL: written in your resume (\"Selenium, Java, Manual Testing, Postman, SQL, Jira, Agile\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 2 of 20 on that measure alone. Both mention Java and SQL. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q17",
+   "background": "sparse",
+   "probe": "Very sparse fresher resume (three skills, nothing else)",
+   "parsed": {
+    "explicit": [
+     "Python",
+     "HTML",
+     "C"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 0,
+    "projects": 0,
+    "education": 1,
+    "resume_text_words": 13
+   },
+   "relevant": 1,
+   "ideal_P@5": 0.2,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.2,
+     "R@5": 1.0,
+     "NDCG@5": 0.8369,
+     "P@10": 0.1,
+     "R@10": 1.0,
+     "NDCG@10": 0.8369
+    },
+    "semantic": {
+     "P@5": 0.2,
+     "R@5": 1.0,
+     "NDCG@5": 0.796,
+     "P@10": 0.1,
+     "R@10": 1.0,
+     "NDCG@10": 0.9311
+    },
+    "hybrid": {
+     "P@5": 0.2,
+     "R@5": 1.0,
+     "NDCG@5": 0.9465,
+     "P@10": 0.1,
+     "R@10": 1.0,
+     "NDCG@10": 0.9465
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 0.25
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 0,
+      "score": 0.25
+     },
+     {
+      "job": "Junior Security Analyst (Part-time)",
+      "label": 0,
+      "score": 0.25
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 0.2
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 1,
+      "score": 0.2
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 0.527
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 0.501
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 0.483
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 0,
+      "score": 0.48
+     },
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 0,
+      "score": 0.469
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 45.599
+     },
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 0,
+      "score": 42.132
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 40.676
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 37.055
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 1,
+      "score": 36.318
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Python Developer Intern",
+    "hybrid": 45.6,
+    "semantic": 52.7,
+    "skill": 35.0,
+    "label": 2
+   },
+   "semantic_cosine_range": [
+    0.303,
+    0.527
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 14,
+    "explicit_matched_total": 14,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [
+     "#4 Python Developer: required 25%, semantic 50.1, hybrid 37.1 [label 1]",
+     "#5 Frontend Developer Intern: required 33%, semantic 45.0, hybrid 36.3 [label 1]"
+    ],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 45.6/100.",
+    "The score combines semantic similarity (52.7/100, weight 60%) and skill match (35.0/100, weight 40%): 31.60 + 14.00.",
+    "You have 1 of 2 required skills (50.0% coverage): Python.",
+    "Missing required skills (not found in your confirmed profile): Git.",
+    "You have 0 of 2 preferred skills (0.0% coverage).",
+    "Missing preferred skills (not found in your confirmed profile): Pandas and Linux.",
+    "Python: written in your resume (\"Python, C, HTML\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 1 of 20 on that measure alone. Both mention Python. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  },
+  {
+   "id": "q18",
+   "background": "keyword_stuffed",
+   "probe": "Padded skills list; the only real work is frontend",
+   "parsed": {
+    "explicit": [
+     "Machine Learning",
+     "Spring Boot",
+     "JavaScript",
+     "TensorFlow",
+     "Power BI",
+     "Kubernetes",
+     "Node.js",
+     "Python",
+     "Django",
+     "Docker",
+     "React",
+     "Excel",
+     "Linux",
+     "Java",
+     "HTML",
+     "SQL",
+     "CSS",
+     "AWS",
+     "Git"
+    ],
+    "inferred_unaccepted": [],
+    "experience": 0,
+    "projects": 2,
+    "education": 1,
+    "resume_text_words": 61
+   },
+   "relevant": 3,
+   "ideal_P@5": 0.6,
+   "metrics": {
+    "keyword": {
+     "P@5": 0.2,
+     "R@5": 0.3333,
+     "NDCG@5": 0.5097,
+     "P@10": 0.1,
+     "R@10": 0.3333,
+     "NDCG@10": 0.5213
+    },
+    "semantic": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9316,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.8981
+    },
+    "hybrid": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9522,
+     "P@10": 0.3,
+     "R@10": 1.0,
+     "NDCG@10": 0.8748
+    }
+   },
+   "top5": {
+    "keyword": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 1.0
+     },
+     {
+      "job": "Java Developer",
+      "label": 0,
+      "score": 0.833
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 0,
+      "score": 0.8
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 0.75
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 0,
+      "score": 0.75
+     }
+    ],
+    "semantic": [
+     {
+      "job": "Frontend Developer (React)",
+      "label": 3,
+      "score": 0.731
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 2,
+      "score": 0.692
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 1,
+      "score": 0.665
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 0.654
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 1,
+      "score": 0.604
+     }
+    ],
+    "hybrid": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 79.263
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 3,
+      "score": 71.851
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 1,
+      "score": 68.901
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 63.74
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 2,
+      "score": 63.541
+     }
+    ]
+   },
+   "hybrid_top1": {
+    "job": "Frontend Developer Intern",
+    "hybrid": 79.3,
+    "semantic": 65.4,
+    "skill": 100.0,
+    "label": 3
+   },
+   "semantic_cosine_range": [
+    0.364,
+    0.731
+   ],
+   "best_relevant_rank_hybrid": 1,
+   "explanations": {
+    "matched_not_in_profile": [],
+    "matched_unaccepted_inferred": [],
+    "explicit_without_evidence": [],
+    "explicit_evidence_only_skills_list": 64,
+    "explicit_matched_total": 71,
+    "missing_but_written_in_resume": [],
+    "missing_with_related_skill": [
+     "Data Analyst Intern: Tableau (preferred) missing, profile has Power BI",
+     "Machine Learning Intern (NLP): PyTorch (preferred) missing, profile has TensorFlow",
+     "Data Analyst: Data Analysis (preferred) missing, profile has Power BI",
+     "Machine Learning Engineer: PyTorch (preferred) missing, profile has TensorFlow"
+    ],
+    "arithmetic_mismatch": [],
+    "shared_term_not_in_both": [],
+    "unconfirmed_suggestions": [],
+    "top5_low_required_coverage": [],
+    "probability_wording": []
+   },
+   "sample_explanation_top1": [
+    "Ranked 1 of 20 jobs in this run, with a relevance score of 79.3/100.",
+    "The score combines semantic similarity (65.4/100, weight 60%) and skill match (100.0/100, weight 40%): 39.26 + 40.00.",
+    "You have 3 of 3 required skills (100.0% coverage): HTML, CSS and JavaScript.",
+    "You have 2 of 2 preferred skills (100.0% coverage): React and Git.",
+    "HTML: written in your resume (\"Python, Java, JavaScript, React, Node.js, Django, Spring Boot, AWS, Docker, Kubernetes, Machine Learning, TensorFlow, Power BI, SQL, Excel, Linux, HTML, CSS, Git\").",
+    "CSS: written in your resume (\"React and CSS todo list with local storage.\"). Also listed in: Todo App.",
+    "JavaScript: written in your resume (\"Python, Java, JavaScript, React, Node.js, Django, Spring Boot, AWS, Docker, Kubernetes, Machine Learning, TensorFlow, Power BI, SQL, Excel, Linux, HTML, CSS, Git\").",
+    "React: written in your resume (\"React app showing forecasts from a public weather API.\"). Also listed in: Weather Dashboard and Todo App.",
+    "Git: written in your resume (\"Python, Java, JavaScript, React, Node.js, Django, Spring Boot, AWS, Docker, Kubernetes, Machine Learning, TensorFlow, Power BI, SQL, Excel, Linux, HTML, CSS, Git\").",
+    "Semantic similarity compares the overall meaning of your profile and the job text; this job ranks 4 of 20 on that measure alone. It cannot be broken down exactly into individual words.",
+    "Relevance to the candidate's profile, not a probability of being hired."
+   ]
+  }
+ ],
+ "catalogue": {
+  "most_similar_by_text": [
+   {
+    "a": "Backend Developer (Node.js)",
+    "b": "Full Stack Developer (MERN)",
+    "cosine": 0.828,
+    "skill_jaccard": 0.556
+   },
+   {
+    "a": "Backend Developer (Java, Spring Boot)",
+    "b": "Java Developer",
+    "cosine": 0.797,
+    "skill_jaccard": 0.3
+   },
+   {
+    "a": "Python Developer",
+    "b": "Backend Engineering Intern",
+    "cosine": 0.757,
+    "skill_jaccard": 0.5
+   },
+   {
+    "a": "Backend Engineering Intern",
+    "b": "Frontend Developer Intern",
+    "cosine": 0.757,
+    "skill_jaccard": 0.111
+   },
+   {
+    "a": "Backend Developer (Node.js)",
+    "b": "Frontend Developer Intern",
+    "cosine": 0.753,
+    "skill_jaccard": 0.091
+   },
+   {
+    "a": "Java Developer",
+    "b": "Graduate Trainee - Java (12-month contract)",
+    "cosine": 0.746,
+    "skill_jaccard": 0.222
+   },
+   {
+    "a": "Python Developer",
+    "b": "Full Stack Developer (Django, React)",
+    "cosine": 0.735,
+    "skill_jaccard": 0.556
+   },
+   {
+    "a": "Data Analyst",
+    "b": "Data Analyst Intern",
+    "cosine": 0.734,
+    "skill_jaccard": 0.429
+   },
+   {
+    "a": "Python Developer Intern",
+    "b": "Backend Engineering Intern",
+    "cosine": 0.733,
+    "skill_jaccard": 0.286
+   },
+   {
+    "a": "Backend Engineering Intern",
+    "b": "Full Stack Developer (Django, React)",
+    "cosine": 0.73,
+    "skill_jaccard": 0.714
+   }
+  ],
+  "most_similar_by_skills": [
+   {
+    "a": "Backend Engineering Intern",
+    "b": "Full Stack Developer (Django, React)",
+    "cosine": 0.73,
+    "skill_jaccard": 0.714
+   },
+   {
+    "a": "Python Developer",
+    "b": "Full Stack Developer (Django, React)",
+    "cosine": 0.735,
+    "skill_jaccard": 0.556
+   },
+   {
+    "a": "Backend Developer (Node.js)",
+    "b": "Full Stack Developer (MERN)",
+    "cosine": 0.828,
+    "skill_jaccard": 0.556
+   },
+   {
+    "a": "Python Developer",
+    "b": "Backend Engineering Intern",
+    "cosine": 0.757,
+    "skill_jaccard": 0.5
+   },
+   {
+    "a": "Backend Developer (Java, Spring Boot)",
+    "b": "Graduate Trainee - Java (12-month contract)",
+    "cosine": 0.716,
+    "skill_jaccard": 0.5
+   },
+   {
+    "a": "Frontend Developer (React)",
+    "b": "Frontend Developer Intern",
+    "cosine": 0.711,
+    "skill_jaccard": 0.5
+   },
+   {
+    "a": "Cloud Support Associate (AWS)",
+    "b": "Junior Security Analyst (Part-time)",
+    "cosine": 0.444,
+    "skill_jaccard": 0.5
+   },
+   {
+    "a": "Python Developer",
+    "b": "Junior Data Engineer",
+    "cosine": 0.663,
+    "skill_jaccard": 0.444
+   }
+  ],
+  "text_cosine_between_jobs": {
+   "min": 0.269,
+   "mean": 0.508,
+   "max": 0.828
+  },
+  "skill_frequency": {
+   "Python": {
+    "required": 7,
+    "preferred": 4
+   },
+   "Docker": {
+    "required": 1,
+    "preferred": 7
+   },
+   "SQL": {
+    "required": 7,
+    "preferred": 0
+   },
+   "Git": {
+    "required": 3,
+    "preferred": 4
+   },
+   "Linux": {
+    "required": 3,
+    "preferred": 2
+   },
+   "REST APIs": {
+    "required": 2,
+    "preferred": 2
+   },
+   "PostgreSQL": {
+    "required": 2,
+    "preferred": 2
+   },
+   "TypeScript": {
+    "required": 1,
+    "preferred": 3
+   },
+   "React": {
+    "required": 3,
+    "preferred": 1
+   },
+   "AWS": {
+    "required": 1,
+    "preferred": 3
+   },
+   "Pandas": {
+    "required": 1,
+    "preferred": 2
+   },
+   "JavaScript": {
+    "required": 3,
+    "preferred": 0
+   },
+   "Java": {
+    "required": 3,
+    "preferred": 0
+   },
+   "Unit Testing": {
+    "required": 0,
+    "preferred": 3
+   },
+   "HTML": {
+    "required": 3,
+    "preferred": 0
+   },
+   "CSS": {
+    "required": 3,
+    "preferred": 0
+   },
+   "Bash": {
+    "required": 0,
+    "preferred": 3
+   },
+   "FastAPI": {
+    "required": 0,
+    "preferred": 2
+   },
+   "Node.js": {
+    "required": 2,
+    "preferred": 0
+   },
+   "Express.js": {
+    "required": 2,
+    "preferred": 0
+   },
+   "MongoDB": {
+    "required": 2,
+    "preferred": 0
+   },
+   "Spring Boot": {
+    "required": 1,
+    "preferred": 1
+   },
+   "Object-Oriented Programming": {
+    "required": 2,
+    "preferred": 0
+   },
+   "Django": {
+    "required": 1,
+    "preferred": 1
+   },
+   "Excel": {
+    "required": 2,
+    "preferred": 0
+   },
+   "Machine Learning": {
+    "required": 2,
+    "preferred": 0
+   },
+   "PyTorch": {
+    "required": 0,
+    "preferred": 2
+   },
+   "Redis": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Hibernate": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Kafka": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Redux": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Figma": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Angular": {
+    "required": 1,
+    "preferred": 0
+   },
+   "Data Structures and Algorithms": {
+    "required": 1,
+    "preferred": 0
+   },
+   "Spring": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Power BI": {
+    "required": 1,
+    "preferred": 0
+   },
+   "Data Analysis": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Tableau": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Apache Airflow": {
+    "required": 0,
+    "preferred": 1
+   },
+   "scikit-learn": {
+    "required": 1,
+    "preferred": 0
+   },
+   "Natural Language Processing": {
+    "required": 0,
+    "preferred": 1
+   },
+   "NumPy": {
+    "required": 0,
+    "preferred": 1
+   },
+   "CI/CD": {
+    "required": 1,
+    "preferred": 0
+   },
+   "Kubernetes": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Terraform": {
+    "required": 0,
+    "preferred": 1
+   },
+   "Computer Networks": {
+    "required": 1,
+    "preferred": 0
+   }
+  },
+  "taxonomy_skills_in_no_job": [
+   ".NET",
+   "Agile",
+   "Android",
+   "Bootstrap",
+   "C",
+   "C#",
+   "C++",
+   "Computer Vision",
+   "DBMS",
+   "Dart",
+   "Deep Learning",
+   "Firebase",
+   "Flask",
+   "Flutter",
+   "GitHub",
+   "GitHub Actions",
+   "Go",
+   "Google Cloud",
+   "GraphQL",
+   "Jenkins",
+   "Jira",
+   "Keras",
+   "Kotlin",
+   "Laravel",
+   "MATLAB",
+   "Matplotlib",
+   "Microsoft Azure",
+   "MySQL",
+   "Next.js",
+   "Nginx",
+   "Operating Systems",
+   "Oracle Database",
+   "PHP",
+   "Postman",
+   "R",
+   "React Native",
+   "Ruby",
+   "Ruby on Rails",
+   "Rust",
+   "SQLite",
+   "Scala",
+   "Swift",
+   "Tailwind CSS",
+   "TensorFlow",
+   "Vite",
+   "Vue.js",
+   "jQuery"
+  ],
+  "jobs": [
+   {
+    "id": "sample-001",
+    "title": "Python Developer",
+    "required": 4,
+    "preferred": 3,
+    "description_words": 54,
+    "job_text_words": 61
+   },
+   {
+    "id": "sample-002",
+    "title": "Python Developer Intern",
+    "required": 2,
+    "preferred": 2,
+    "description_words": 49,
+    "job_text_words": 53
+   },
+   {
+    "id": "sample-003",
+    "title": "Backend Developer (Node.js)",
+    "required": 4,
+    "preferred": 3,
+    "description_words": 48,
+    "job_text_words": 55
+   },
+   {
+    "id": "sample-004",
+    "title": "Backend Developer (Java, Spring Boot)",
+    "required": 4,
+    "preferred": 3,
+    "description_words": 48,
+    "job_text_words": 60
+   },
+   {
+    "id": "sample-005",
+    "title": "Backend Engineering Intern",
+    "required": 2,
+    "preferred": 3,
+    "description_words": 44,
+    "job_text_words": 50
+   },
+   {
+    "id": "sample-006",
+    "title": "Frontend Developer (React)",
+    "required": 4,
+    "preferred": 3,
+    "description_words": 49,
+    "job_text_words": 56
+   },
+   {
+    "id": "sample-007",
+    "title": "Frontend Developer Intern",
+    "required": 3,
+    "preferred": 2,
+    "description_words": 43,
+    "job_text_words": 48
+   },
+   {
+    "id": "sample-008",
+    "title": "UI Developer (Angular)",
+    "required": 4,
+    "preferred": 2,
+    "description_words": 46,
+    "job_text_words": 54
+   },
+   {
+    "id": "sample-009",
+    "title": "Full Stack Developer (MERN)",
+    "required": 4,
+    "preferred": 3,
+    "description_words": 45,
+    "job_text_words": 53
+   },
+   {
+    "id": "sample-010",
+    "title": "Full Stack Developer (Django, React)",
+    "required": 4,
+    "preferred": 3,
+    "description_words": 46,
+    "job_text_words": 56
+   },
+   {
+    "id": "sample-011",
+    "title": "Java Developer",
+    "required": 3,
+    "preferred": 3,
+    "description_words": 43,
+    "job_text_words": 52
+   },
+   {
+    "id": "sample-012",
+    "title": "Graduate Trainee - Java (12-month contract)",
+    "required": 3,
+    "preferred": 2,
+    "description_words": 44,
+    "job_text_words": 54
+   },
+   {
+    "id": "sample-013",
+    "title": "Data Analyst",
+    "required": 3,
+    "preferred": 3,
+    "description_words": 49,
+    "job_text_words": 56
+   },
+   {
+    "id": "sample-014",
+    "title": "Data Analyst Intern",
+    "required": 2,
+    "preferred": 2,
+    "description_words": 41,
+    "job_text_words": 45
+   },
+   {
+    "id": "sample-015",
+    "title": "Junior Data Engineer",
+    "required": 3,
+    "preferred": 3,
+    "description_words": 51,
+    "job_text_words": 58
+   },
+   {
+    "id": "sample-016",
+    "title": "Machine Learning Engineer",
+    "required": 4,
+    "preferred": 3,
+    "description_words": 42,
+    "job_text_words": 50
+   },
+   {
+    "id": "sample-017",
+    "title": "Machine Learning Intern (NLP)",
+    "required": 2,
+    "preferred": 3,
+    "description_words": 43,
+    "job_text_words": 52
+   },
+   {
+    "id": "sample-018",
+    "title": "DevOps Engineer",
+    "required": 4,
+    "preferred": 4,
+    "description_words": 48,
+    "job_text_words": 55
+   },
+   {
+    "id": "sample-019",
+    "title": "Cloud Support Associate (AWS)",
+    "required": 2,
+    "preferred": 3,
+    "description_words": 42,
+    "job_text_words": 48
+   },
+   {
+    "id": "sample-020",
+    "title": "Junior Security Analyst (Part-time)",
+    "required": 2,
+    "preferred": 2,
+    "description_words": 44,
+    "job_text_words": 50
+   }
+  ],
+  "hybrid_top5_exposure": [
+   {
+    "title": "Python Developer",
+    "top5": 10,
+    "top5_not_relevant": 8
+   },
+   {
+    "title": "Backend Engineering Intern",
+    "top5": 10,
+    "top5_not_relevant": 8
+   },
+   {
+    "title": "Python Developer Intern",
+    "top5": 7,
+    "top5_not_relevant": 5
+   },
+   {
+    "title": "Frontend Developer Intern",
+    "top5": 7,
+    "top5_not_relevant": 2
+   },
+   {
+    "title": "Full Stack Developer (MERN)",
+    "top5": 6,
+    "top5_not_relevant": 3
+   },
+   {
+    "title": "Full Stack Developer (Django, React)",
+    "top5": 6,
+    "top5_not_relevant": 5
+   },
+   {
+    "title": "Backend Developer (Node.js)",
+    "top5": 5,
+    "top5_not_relevant": 3
+   },
+   {
+    "title": "Frontend Developer (React)",
+    "top5": 5,
+    "top5_not_relevant": 0
+   },
+   {
+    "title": "Junior Data Engineer",
+    "top5": 5,
+    "top5_not_relevant": 5
+   },
+   {
+    "title": "Backend Developer (Java, Spring Boot)",
+    "top5": 4,
+    "top5_not_relevant": 3
+   },
+   {
+    "title": "Java Developer",
+    "top5": 4,
+    "top5_not_relevant": 3
+   },
+   {
+    "title": "UI Developer (Angular)",
+    "top5": 3,
+    "top5_not_relevant": 1
+   },
+   {
+    "title": "Machine Learning Engineer",
+    "top5": 3,
+    "top5_not_relevant": 0
+   },
+   {
+    "title": "Machine Learning Intern (NLP)",
+    "top5": 3,
+    "top5_not_relevant": 1
+   },
+   {
+    "title": "DevOps Engineer",
+    "top5": 3,
+    "top5_not_relevant": 2
+   },
+   {
+    "title": "Graduate Trainee - Java (12-month contract)",
+    "top5": 2,
+    "top5_not_relevant": 0
+   },
+   {
+    "title": "Data Analyst",
+    "top5": 2,
+    "top5_not_relevant": 0
+   },
+   {
+    "title": "Data Analyst Intern",
+    "top5": 2,
+    "top5_not_relevant": 0
+   },
+   {
+    "title": "Cloud Support Associate (AWS)",
+    "top5": 2,
+    "top5_not_relevant": 0
+   },
+   {
+    "title": "Junior Security Analyst (Part-time)",
+    "top5": 1,
+    "top5_not_relevant": 0
+   }
+  ]
+ }
+}

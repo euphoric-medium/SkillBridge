@@ -467,7 +467,7 @@ def test_explanations_are_stored_and_consistent_with_results(client, db, owner, 
     for item in body["results"]["items"]:
         e, row = item["explanation"], rows[item["job"]["id"]]
         assert e == row.explanation  # what the API shows is what was stored
-        assert e["version"] == "explanation-1" and e["statements"]
+        assert e["version"] == "explanation-2" and e["statements"]
         assert e["ranking"]["rank"] == item["rank"] == row.rank
         assert e["ranking"]["hybrid_score"] == item["hybrid_score"]
         assert e["missing_required"] == item["missing_required"] == row.skills["missing_required"]

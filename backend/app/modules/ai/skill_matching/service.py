@@ -11,10 +11,22 @@ else (`skill_key`): letter case, extra spaces and known aliases are ignored
 ("  reactjs " == "React"). Duplicates are merged; a job skill listed as both
 required and preferred counts as required.
 
+Each job skill is matched once, with the best evidence available:
+    exact    the candidate has the skill itself (any alias)       credit 1.0
+    related  the candidate has a skill that shows it, from the   credit RELATED_CREDIT (0.5)
+             short RELATED_SKILLS list (PostgreSQL -> SQL)
+    missing  neither                                              credit 0
+A related match keeps the SOURCE skill's name, provenance and evidence, so it is
+never shown as the job skill being written in the resume. Only counted skills
+can be a source; an unaccepted inferred skill never is. When several sources
+qualify (Jenkins and GitHub Actions for CI/CD), the strongest provenance wins,
+then RELATED_SKILLS order. Half credit because the evidence is indirect, and so
+accepting a suggestion (or writing the skill) still counts for more.
+
 Scoring (algorithm SKILLS_ALGORITHM_VERSION, deterministic):
 
-    required_coverage  = matched required  / number of required   (None if the job lists none)
-    preferred_coverage = matched preferred / number of preferred  (None if the job lists none)
+    required_coverage  = credit of matched required  / number of required   (None if the job lists none)
+    preferred_coverage = credit of matched preferred / number of preferred  (None if the job lists none)
 
     overall = 0.70 * required_coverage + 0.30 * preferred_coverage
 
@@ -33,7 +45,7 @@ Scores are fractions from 0 to 1. Each one is a count ratio, not a probability.
 """
 
 from collections.abc import Iterable
-from typing import Protocol
+from typing import Literal, Protocol
 
 from pydantic import BaseModel, Field
 
@@ -44,11 +56,12 @@ from app.modules.profiles.schemas import (
     StructuredProfile,
 )
 from app.modules.resumes.parsing.schemas import Evidence
-from app.modules.resumes.parsing.skill_catalog import skill_key
+from app.modules.resumes.parsing.skill_catalog import related_source_keys, skill_key
 
 REQUIRED_WEIGHT = 0.70
 PREFERRED_WEIGHT = 0.30
-SKILLS_ALGORITHM_VERSION = "skills-1 (required 0.70, preferred 0.30, uncalibrated)"
+RELATED_CREDIT = 0.5
+SKILLS_ALGORITHM_VERSION = "skills-2 (required 0.70, preferred 0.30, related 0.50, uncalibrated)"
 
 # When the same skill appears more than once in a profile, keep the strongest source.
 _PROVENANCE_ORDER = [SkillProvenance.EXPLICIT, SkillProvenance.INFERRED_ACCEPTED,
@@ -70,11 +83,16 @@ class JobWithSkills(Protocol):
 
 class MatchedSkill(BaseModel):
     skill: str                       # the job's skill name
-    candidate_skill: str             # the name as written in the candidate's profile
-    provenance: SkillProvenance      # why it counts: explicit / inferred_accepted / candidate_added
+    candidate_skill: str             # the profile skill that matched (the source, for a related match)
+    provenance: SkillProvenance      # the candidate skill's: explicit / inferred_accepted / candidate_added
     evidence: list[Evidence] = Field(default_factory=list)  # resume lines (explicit skills)
     inferred_from: list[str] = Field(default_factory=list)  # for inferred_accepted skills
     reason: str | None = None                                # why it was inferred (inferred_accepted)
+    # Defaults describe results stored before related matching existed (skills-1): all exact.
+    match_type: Literal["exact", "related"] = "exact"
+    credit: float = 1.0              # 1.0 exact, RELATED_CREDIT related
+    # Related match whose job skill is itself an unaccepted suggestion in the profile.
+    pending_suggestion: bool = False
 
 
 class SkillMatchResult(BaseModel):
@@ -136,21 +154,35 @@ def _job_skills(job: JobWithSkills) -> tuple[list[tuple[str, str]], list[tuple[s
     return required, preferred
 
 
-def _split(job_skills, counted):
+def _related_source(key: str, counted: dict[str, ProfileSkill]) -> ProfileSkill | None:
+    """The counted skill that shows this job skill, if any (see the module docstring)."""
+    sources = [counted[k] for k in related_source_keys(key) if k in counted]
+    if not sources:
+        return None
+    return min(sources, key=lambda s: _PROVENANCE_ORDER.index(s.provenance))  # stable: map order breaks ties
+
+
+def _matched(name: str, skill: ProfileSkill, **extra) -> MatchedSkill:
+    return MatchedSkill(skill=name, candidate_skill=skill.name, provenance=skill.provenance,
+                        evidence=skill.evidence, inferred_from=skill.inferred_from, reason=skill.reason, **extra)
+
+
+def _split(job_skills, counted, unconfirmed):
     matched, missing = [], []
     for key, name in job_skills:
         skill = counted.get(key)
-        if skill is None:
-            missing.append(name)
+        if skill is not None:
+            matched.append(_matched(name, skill))
+        elif (source := _related_source(key, counted)) is not None:
+            matched.append(_matched(name, source, match_type="related", credit=RELATED_CREDIT,
+                                    pending_suggestion=key in unconfirmed))
         else:
-            matched.append(MatchedSkill(skill=name, candidate_skill=skill.name, provenance=skill.provenance,
-                                        evidence=skill.evidence, inferred_from=skill.inferred_from,
-                                        reason=skill.reason))
+            missing.append(name)
     return matched, missing
 
 
-def _coverage(matched: list, total: int) -> float | None:
-    return len(matched) / total if total else None
+def _coverage(matched: list[MatchedSkill], total: int) -> float | None:
+    return sum(m.credit for m in matched) / total if total else None
 
 
 def overall_score(required_coverage: float | None, preferred_coverage: float | None) -> float | None:
@@ -171,8 +203,9 @@ def match_skills(profile: StructuredProfile, job: JobWithSkills) -> SkillMatchRe
     counted, unconfirmed = _candidate_skills(profile)
     required, preferred = _job_skills(job)
 
-    matched_required, missing_required = _split(required, counted)
-    matched_preferred, missing_preferred = _split(preferred, counted)
+    matched_required, missing_required = _split(required, counted, unconfirmed)
+    matched_preferred, missing_preferred = _split(preferred, counted, unconfirmed)
+    missing = set(missing_required) | set(missing_preferred)
     required_coverage = _coverage(matched_required, len(required))
     preferred_coverage = _coverage(matched_preferred, len(preferred))
 
@@ -181,8 +214,9 @@ def match_skills(profile: StructuredProfile, job: JobWithSkills) -> SkillMatchRe
         missing_required=missing_required,
         matched_preferred=matched_preferred,
         missing_preferred=missing_preferred,
+        # Only skills still missing: a related match explains its own pending suggestion.
         unconfirmed_inferred=[name for key, name in required + preferred
-                              if key in unconfirmed],
+                              if key in unconfirmed and name in missing],
         required_coverage=required_coverage,
         preferred_coverage=preferred_coverage,
         overall=overall_score(required_coverage, preferred_coverage),

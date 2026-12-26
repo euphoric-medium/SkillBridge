@@ -10,6 +10,10 @@ Rules:
   - Unaccepted inferred skills are never described as the candidate's skills;
     they only appear as "suggested but not accepted, so not counted".
   - If a matched skill has no stored resume line, the explanation says so.
+  - A related match (PostgreSQL counted towards SQL) names its source skill and
+    that skill's provenance; it is never described as the job skill being in
+    the resume. Resume lines from experience and projects are quoted before the
+    skills-list line, when both exist.
   - Missing skills are described, never turned into advice (FR-GAP-04).
   - Scores are relevance, not a probability of being hired (FR-REC-05).
 
@@ -30,13 +34,19 @@ from app.modules.resumes.parsing.skill_catalog import skill_key
 from app.modules.resumes.parsing.skills import find_skill_names
 from app.modules.resumes.parsing.text import strip_bullet
 
-EXPLANATION_VERSION = "explanation-1"
+EXPLANATION_VERSION = "explanation-2"
 _TIE_DECIMALS = 6  # same tie rule as the ranking service
 
 PROVENANCE_LABELS = {
     SkillProvenance.EXPLICIT: "Explicit: written in your resume",
     SkillProvenance.INFERRED_ACCEPTED: "Inferred, accepted by you",
     SkillProvenance.CANDIDATE_ADDED: "Added by you during profile review",
+}
+# For related matches: the provenance belongs to the source skill, shown next to it ("as PostgreSQL").
+RELATED_PROVENANCE_LABELS = {
+    SkillProvenance.EXPLICIT: "Related skill, written in your resume",
+    SkillProvenance.INFERRED_ACCEPTED: "Related skill, inferred and accepted by you",
+    SkillProvenance.CANDIDATE_ADDED: "Related skill, added by you during profile review",
 }
 
 
@@ -61,9 +71,12 @@ class EntryRef(BaseModel):
 
 class SkillExplanation(BaseModel):
     skill: str
-    candidate_skill: str
+    candidate_skill: str  # the source skill, for a related match
     provenance: SkillProvenance
     provenance_label: str
+    # Defaults describe explanations stored before related matching existed: all exact.
+    match_type: Literal["exact", "related"] = "exact"
+    credit: float = 1.0
     resume_evidence: list[EvidenceRef]
     supporting_entries: list[EntryRef]
     inferred_from: list[str]
@@ -150,40 +163,69 @@ def _entries_by_skill(profile: StructuredProfile) -> dict[str, list[EntryRef]]:
     return found
 
 
-def _skill(matched: MatchedSkill, entries: dict[str, list[EntryRef]]) -> SkillExplanation:
-    evidence = [EvidenceRef(section=e.section, text=e.text) for e in matched.evidence]
-    supporting = entries.get(skill_key(matched.candidate_skill), [])
-    name = matched.skill
+def _ordered_evidence(matched: MatchedSkill) -> list[EvidenceRef]:
+    """The stored resume lines, those from experience, projects etc. before the skills list.
+
+    A line where the skill was used says more than the line listing it. Only the
+    order changes: no line is added or dropped.
+    """
+    lines = [EvidenceRef(section=e.section, text=e.text) for e in matched.evidence]
+    return sorted(lines, key=lambda line: line.section == "skills")  # stable sort
+
+
+def _provenance_phrase(matched: MatchedSkill, evidence: list[EvidenceRef]) -> str:
+    """How the candidate's own skill is known: "written in your resume ("…")", "added by you", ..."""
     if matched.provenance == SkillProvenance.EXPLICIT:
         if evidence:
-            statement = f'{name}: written in your resume ("{strip_bullet(evidence[0].text)}").'
-        else:
-            statement = f"{name}: an explicit skill in your profile, but no supporting resume line was stored."
-    elif matched.provenance == SkillProvenance.INFERRED_ACCEPTED:
+            return f'written in your resume ("{strip_bullet(evidence[0].text)}")'
+        return "an explicit skill in your profile, but no supporting resume line was stored"
+    if matched.provenance == SkillProvenance.INFERRED_ACCEPTED:
         source = f" from {_list(matched.inferred_from)}" if matched.inferred_from else ""
         reason = f" ({matched.reason.rstrip('.')})" if matched.reason else ""
-        statement = f"{name}: suggested{source}{reason} and accepted by you."
+        return f"suggested{source}{reason} and accepted by you"
+    return "added by you during profile review; it was not taken from your resume"
+
+
+def _skill(matched: MatchedSkill, entries: dict[str, list[EntryRef]]) -> SkillExplanation:
+    evidence = _ordered_evidence(matched)
+    supporting = entries.get(skill_key(matched.candidate_skill), [])
+    name = matched.skill
+    related = matched.match_type == "related"
+    if related:
+        statement = (f"{name}: related skill found: {matched.candidate_skill}, "
+                     f"{_provenance_phrase(matched, evidence)}. Counts as half a match.")
+        if matched.pending_suggestion:
+            statement += (f" {name} itself was suggested from your resume but not accepted; "
+                          "accepting it would count it in full.")
     else:
-        statement = f"{name}: added by you during profile review; it was not taken from your resume."
+        statement = f"{name}: {_provenance_phrase(matched, evidence)}."
     if supporting:
         statement += f" Also listed in: {_list(e.label for e in supporting)}."
+    labels = RELATED_PROVENANCE_LABELS if related else PROVENANCE_LABELS
     return SkillExplanation(
         skill=name, candidate_skill=matched.candidate_skill, provenance=matched.provenance,
-        provenance_label=PROVENANCE_LABELS[matched.provenance], resume_evidence=evidence,
+        provenance_label=labels[matched.provenance], match_type=matched.match_type, credit=matched.credit,
+        resume_evidence=evidence,
         supporting_entries=supporting, inferred_from=matched.inferred_from,
         inference_reason=matched.reason, evidence_available=bool(evidence or supporting),
         statement=statement,
     )
 
 
-def _skill_statements(kind: str, matched: list, missing: list[str], coverage: float | None) -> list[str]:
+def _skill_statements(kind: str, matched: list[MatchedSkill], missing: list[str],
+                      coverage: float | None) -> list[str]:
     total = len(matched) + len(missing)
     if total == 0:
         return [f"This job lists no {kind} skills."]
-    lines = [f"You have {len(matched)} of {total} {kind} skills ({_fmt(coverage or 0)}% coverage)"
-             + (f": {_list(m.skill for m in matched)}." if matched else ".")]
+    names = _list(m.skill if m.match_type == "exact" else f"{m.skill} (via {m.candidate_skill})" for m in matched)
+    if any(m.match_type == "related" for m in matched):
+        head = (f"You match {len(matched)} of {total} {kind} skills ({_fmt(coverage or 0)}% coverage; "
+                "a related skill counts as half)")
+    else:
+        head = f"You have {len(matched)} of {total} {kind} skills ({_fmt(coverage or 0)}% coverage)"
+    lines = [head + (f": {names}." if matched else ".")]
     if missing:
-        lines.append(f"Missing {kind} skills: {_list(missing)}.")
+        lines.append(f"Missing {kind} skills (not found in your confirmed profile): {_list(missing)}.")
     return lines
 
 

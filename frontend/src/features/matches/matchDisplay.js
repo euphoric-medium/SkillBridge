@@ -12,10 +12,19 @@ export const matchableResumes = (resumes) =>
 export const SCORE_HELP =
   "How closely your profile matches this job's description and skills, from 0 to 100. It is not a prediction of being hired.";
 
-/** "3 of 4": how many of the job's skills of one kind the candidate has. */
+/** A related match: the backend found an approved related skill, not the skill itself (half credit). */
+export const isRelated = (skill) => skill.match_type === "related";
+
+/**
+ * "3 of 4": how many of the job's skills of one kind the candidate has exactly. Related matches are
+ * counted apart, as the backend scores them: "2 of 4, plus 1 related (counts as half)".
+ */
 export function coverage(matched, missing) {
   const total = matched.length + missing.length;
-  return total === 0 ? null : `${matched.length} of ${total}`;
+  if (total === 0) return null;
+  const related = matched.filter(isRelated).length;
+  const exact = `${matched.length - related} of ${total}`;
+  return related === 0 ? exact : `${exact}, plus ${related} related (counts as half)`;
 }
 
 /** The evidence rows for the table: matched first, then missing, required before preferred. */

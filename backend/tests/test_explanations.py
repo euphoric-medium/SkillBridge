@@ -83,7 +83,7 @@ def test_missing_required_skills_are_listed():
     e, ranked, _ = one(job("j1", required=["Java", "Kubernetes", "AWS"]))
     assert e.missing_required == ["Kubernetes", "AWS"] == ranked.missing_required
     assert "You have 1 of 3 required skills (33.3% coverage): Java." in e.statements
-    assert "Missing required skills: Kubernetes and AWS." in e.statements
+    assert "Missing required skills (not found in your confirmed profile): Kubernetes and AWS." in e.statements
 
 
 def test_preferred_skill_matches():
@@ -91,7 +91,7 @@ def test_preferred_skill_matches():
     assert [s.skill for s in e.matched_preferred] == ["Docker"]
     assert e.missing_preferred == ["Redis"]
     assert "You have 1 of 2 preferred skills (50.0% coverage): Docker." in e.statements
-    assert "Missing preferred skills: Redis." in e.statements
+    assert "Missing preferred skills (not found in your confirmed profile): Redis." in e.statements
 
 
 def test_job_without_preferred_or_any_skills():
@@ -131,7 +131,7 @@ def test_unaccepted_inferred_skill_is_never_presented_as_a_skill():
     assert [s.skill for s in e.matched_required] == ["React"]
     assert e.missing_required == ["JavaScript"] and e.unconfirmed_inferred == ["JavaScript"]
     claims = [line for line in e.statements if "JavaScript" in line]
-    assert claims == ["Missing required skills: JavaScript.",
+    assert claims == ["Missing required skills (not found in your confirmed profile): JavaScript.",
                       "JavaScript was suggested from your resume but not accepted, so not counted. "
                       "You can review suggestions in your profile."]
     project = skill(e, "React").supporting_entries

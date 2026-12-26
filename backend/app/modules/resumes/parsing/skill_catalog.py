@@ -158,6 +158,22 @@ INFERENCE_RULES: list[tuple[str, set[str], str]] = [
     ("Docker", {"Kubernetes"}, "Kubernetes runs containers such as Docker images."),
 ]
 
+# Related skills for MATCHING (not parsing): a job skill on the right is partly
+# covered when the candidate has the skill on the left. One direction only, from
+# a specific skill to the general one it shows: PostgreSQL shows SQL, but SQL
+# does not show PostgreSQL. Keep this list short and uncontroversial: each entry
+# must be something you can't do without also doing the other (no "same
+# ecosystem" guesses). Canonical names only; tests check every name and that
+# there are no duplicates, self-relations or two-way pairs.
+RELATED_SKILLS: dict[str, tuple[str, ...]] = {
+    # job skill: candidate skills that count towards it
+    "SQL": ("PostgreSQL", "MySQL"),
+    "Spring": ("Spring Boot",),
+    "CI/CD": ("Jenkins", "GitHub Actions"),
+    "Machine Learning": ("Deep Learning", "TensorFlow", "Keras"),
+    "JavaScript": ("TypeScript",),
+}
+
 
 # ---------- shared name normalisation (resumes, profiles and jobs) ----------
 
@@ -175,3 +191,16 @@ def canonical_skill(name: str) -> str:
 def skill_key(name: str) -> str:
     """Comparison key for a skill: canonical name, lower-cased ("React" -> "react")."""
     return canonical_skill(name).lower()
+
+
+_RELATED_BY_KEY = {skill_key(target): tuple(skill_key(s) for s in sources)
+                   for target, sources in RELATED_SKILLS.items()}
+
+
+def related_source_keys(job_skill: str) -> tuple[str, ...]:
+    """Keys of candidate skills that count towards this job skill ("sql" -> ("postgresql", "mysql")).
+
+    Empty for skills without relations. In RELATED_SKILLS order, which matching
+    uses to choose between several sources.
+    """
+    return _RELATED_BY_KEY.get(skill_key(job_skill), ())

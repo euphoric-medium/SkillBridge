@@ -1,0 +1,1958 @@
+{
+ "versions": {
+  "before": "skills-1",
+  "after": "skills-2 (required 0.70, preferred 0.30, related 0.50, uncalibrated)"
+ },
+ "averages": {
+  "qa-eval-1": {
+   "keyword": {
+    "before": {
+     "P@5": 0.4222,
+     "R@5": 0.8518,
+     "NDCG@5": 0.8532
+    },
+    "after": {
+     "P@5": 0.4222,
+     "R@5": 0.8518,
+     "NDCG@5": 0.8532
+    }
+   },
+   "semantic": {
+    "before": {
+     "P@5": 0.4556,
+     "R@5": 0.8704,
+     "NDCG@5": 0.8782
+    },
+    "after": {
+     "P@5": 0.4556,
+     "R@5": 0.8704,
+     "NDCG@5": 0.8782
+    }
+   },
+   "hybrid": {
+    "before": {
+     "P@5": 0.4556,
+     "R@5": 0.9167,
+     "NDCG@5": 0.9136
+    },
+    "after": {
+     "P@5": 0.4556,
+     "R@5": 0.9167,
+     "NDCG@5": 0.9139
+    }
+   }
+  },
+  "dev-eval-1": {
+   "keyword": {
+    "before": {
+     "P@5": 0.5857,
+     "R@5": 0.9191,
+     "NDCG@5": 0.9176
+    },
+    "after": {
+     "P@5": 0.5857,
+     "R@5": 0.9191,
+     "NDCG@5": 0.9176
+    }
+   },
+   "semantic": {
+    "before": {
+     "P@5": 0.5571,
+     "R@5": 0.8524,
+     "NDCG@5": 0.9045
+    },
+    "after": {
+     "P@5": 0.5571,
+     "R@5": 0.8524,
+     "NDCG@5": 0.9045
+    }
+   },
+   "hybrid": {
+    "before": {
+     "P@5": 0.6571,
+     "R@5": 1.0,
+     "NDCG@5": 0.9828
+    },
+    "after": {
+     "P@5": 0.6571,
+     "R@5": 1.0,
+     "NDCG@5": 0.9828
+    }
+   }
+  }
+ },
+ "hybrid_per_candidate": {
+  "qa-eval-1": [
+   {
+    "id": "q01",
+    "case": "React fresher with an internship (core case)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9718
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9718
+    },
+    "top5_before": [
+     {
+      "job": "Frontend Developer (React)",
+      "label": 3,
+      "score": 86.783
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 83.105
+     },
+     {
+      "job": "UI Developer (Angular)",
+      "label": 2,
+      "score": 55.538
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 50.342
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 49.247
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Frontend Developer (React)",
+      "label": 3,
+      "score": 86.783
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 83.105
+     },
+     {
+      "job": "UI Developer (Angular)",
+      "label": 2,
+      "score": 55.538
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 50.342
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 49.247
+     }
+    ]
+   },
+   {
+    "id": "q02",
+    "case": "Angular developer with one year of experience",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9602
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9602
+    },
+    "top5_before": [
+     {
+      "job": "UI Developer (Angular)",
+      "label": 3,
+      "score": 91.222
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 61.615
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 54.111
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 47.557
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 44.237
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "UI Developer (Angular)",
+      "label": 3,
+      "score": 91.222
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 66.282
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 57.611
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 47.557
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 47.005
+     }
+    ]
+   },
+   {
+    "id": "q03",
+    "case": "Self-taught frontend learner, commerce degree, no framework",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9885
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9885
+    },
+    "top5_before": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 65.412
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 58.586
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 39.211
+     },
+     {
+      "job": "UI Developer (Angular)",
+      "label": 1,
+      "score": 34.84
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 31.527
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 65.412
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 58.586
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 0,
+      "score": 39.211
+     },
+     {
+      "job": "UI Developer (Angular)",
+      "label": 1,
+      "score": 34.84
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 31.527
+     }
+    ]
+   },
+   {
+    "id": "q04",
+    "case": "Node.js backend developer with one year of experience",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 87.83
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 2,
+      "score": 71.04
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 52.921
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 1,
+      "score": 52.249
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 50.779
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 87.83
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 2,
+      "score": 71.04
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 52.921
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 1,
+      "score": 52.249
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 50.779
+     }
+    ]
+   },
+   {
+    "id": "q05",
+    "case": "Java and Spring Boot fresher with an MCA",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 3,
+      "score": 82.426
+     },
+     {
+      "job": "Java Developer",
+      "label": 3,
+      "score": 74.741
+     },
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 3,
+      "score": 72.791
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 51.133
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 50.394
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 3,
+      "score": 82.426
+     },
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 3,
+      "score": 75.791
+     },
+     {
+      "job": "Java Developer",
+      "label": 3,
+      "score": 74.741
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 51.133
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 50.394
+     }
+    ]
+   },
+   {
+    "id": "q06",
+    "case": "Go backend developer: no Go job exists in the catalogue",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0055
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 0.5,
+     "NDCG@5": 0.716
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 0.5,
+     "NDCG@5": 0.7215
+    },
+    "top5_before": [
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 61.111
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 2,
+      "score": 56.333
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 1,
+      "score": 56.324
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 51.718
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 1,
+      "score": 48.865
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 64.611
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 2,
+      "score": 56.333
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 1,
+      "score": 56.324
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 51.823
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 51.718
+     }
+    ]
+   },
+   {
+    "id": "q07",
+    "case": "MERN developer who writes skills with alternate spellings",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 0.9641
+    },
+    "after": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 0.9641
+    },
+    "top5_before": [
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 3,
+      "score": 79.053
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 75.408
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 70.793
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 63.77
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 1,
+      "score": 44.08
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 3,
+      "score": 79.053
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 2,
+      "score": 75.408
+     },
+     {
+      "job": "Backend Developer (Node.js)",
+      "label": 3,
+      "score": 70.793
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 2,
+      "score": 63.77
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 1,
+      "score": 44.08
+     }
+    ]
+   },
+   {
+    "id": "q08",
+    "case": "Django and React developer whose frameworks are only in prose",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 3,
+      "score": 88.967
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 3,
+      "score": 77.547
+     },
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 65.442
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 55.861
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 50.245
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 3,
+      "score": 88.967
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 3,
+      "score": 77.547
+     },
+     {
+      "job": "Python Developer",
+      "label": 2,
+      "score": 68.942
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 60.528
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 1,
+      "score": 50.245
+     }
+    ]
+   },
+   {
+    "id": "q09",
+    "case": "Accountant moving into data analysis (B.Com, certificate)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     {
+      "job": "Data Analyst",
+      "label": 3,
+      "score": 79.994
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 67.335
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 43.503
+     },
+     {
+      "job": "Java Developer",
+      "label": 0,
+      "score": 29.338
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 28.581
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Data Analyst",
+      "label": 3,
+      "score": 79.994
+     },
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 67.335
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 43.503
+     },
+     {
+      "job": "Java Developer",
+      "label": 0,
+      "score": 29.338
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 28.581
+     }
+    ]
+   },
+   {
+    "id": "q10",
+    "case": "Statistics graduate between data analysis and ML",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 62.934
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 2,
+      "score": 52.936
+     },
+     {
+      "job": "Data Analyst",
+      "label": 2,
+      "score": 52.457
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 51.261
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 50.386
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Data Analyst Intern",
+      "label": 3,
+      "score": 62.934
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 2,
+      "score": 52.936
+     },
+     {
+      "job": "Data Analyst",
+      "label": 2,
+      "score": 52.457
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 51.261
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 50.386
+     }
+    ]
+   },
+   {
+    "id": "q11",
+    "case": "Computer-vision graduate (TensorFlow, not scikit-learn/PyTorch)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.8428
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.8428
+    },
+    "top5_before": [
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 2,
+      "score": 48.295
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 3,
+      "score": 40.287
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 37.617
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 34.943
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 29.874
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 2,
+      "score": 55.295
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 3,
+      "score": 43.787
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 37.617
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 34.943
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 29.874
+     }
+    ]
+   },
+   {
+    "id": "q12",
+    "case": "NLP postgraduate with PyTorch and research experience",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9651
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9651
+    },
+    "top5_before": [
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 3,
+      "score": 81.832
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 3,
+      "score": 68.006
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 48.167
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 36.311
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 34.328
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 3,
+      "score": 81.832
+     },
+     {
+      "job": "Machine Learning Engineer",
+      "label": 3,
+      "score": 68.006
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 1,
+      "score": 48.167
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 36.311
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 34.328
+     }
+    ]
+   },
+   {
+    "id": "q13",
+    "case": "DevOps graduate whose pipelines are Jenkins/GitHub Actions (no literal 'CI/CD')",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.956
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.956
+    },
+    "top5_before": [
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 3,
+      "score": 82.344
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 3,
+      "score": 79.435
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 61.721
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 48.734
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 48.672
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "DevOps Engineer",
+      "label": 3,
+      "score": 82.935
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 3,
+      "score": 82.344
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 61.721
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 48.734
+     },
+     {
+      "job": "Junior Data Engineer",
+      "label": 1,
+      "score": 48.672
+     }
+    ]
+   },
+   {
+    "id": "q14",
+    "case": "System administrator / network support (CCNA)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     {
+      "job": "Junior Security Analyst (Part-time)",
+      "label": 3,
+      "score": 71.219
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 2,
+      "score": 51.824
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 1,
+      "score": 46.967
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 34.148
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 0,
+      "score": 32.885
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Junior Security Analyst (Part-time)",
+      "label": 3,
+      "score": 71.219
+     },
+     {
+      "job": "Cloud Support Associate (AWS)",
+      "label": 2,
+      "score": 51.824
+     },
+     {
+      "job": "DevOps Engineer",
+      "label": 1,
+      "score": 46.967
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 34.148
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 0,
+      "score": 32.885
+     }
+    ]
+   },
+   {
+    "id": "q15",
+    "case": "Android (Kotlin) developer: no mobile jobs in the catalogue",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.4232
+    },
+    "after": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.4232
+    },
+    "top5_before": [
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 40.401
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 38.001
+     },
+     {
+      "job": "Java Developer",
+      "label": 1,
+      "score": 36.434
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 1,
+      "score": 33.079
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 30.819
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 40.401
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 38.001
+     },
+     {
+      "job": "Java Developer",
+      "label": 1,
+      "score": 36.434
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 1,
+      "score": 33.079
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 0,
+      "score": 30.819
+     }
+    ]
+   },
+   {
+    "id": "q16",
+    "case": "Manual/automation QA tester: no QA jobs in the catalogue",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.2,
+     "R@5": 1.0,
+     "NDCG@5": 0.7579
+    },
+    "after": {
+     "P@5": 0.2,
+     "R@5": 1.0,
+     "NDCG@5": 0.7579
+    },
+    "top5_before": [
+     {
+      "job": "Java Developer",
+      "label": 1,
+      "score": 52.506
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 1,
+      "score": 50.096
+     },
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 2,
+      "score": 47.848
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 45.734
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 43.403
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Java Developer",
+      "label": 1,
+      "score": 52.506
+     },
+     {
+      "job": "Backend Developer (Java, Spring Boot)",
+      "label": 1,
+      "score": 50.096
+     },
+     {
+      "job": "Graduate Trainee - Java (12-month contract)",
+      "label": 2,
+      "score": 47.848
+     },
+     {
+      "job": "Python Developer",
+      "label": 0,
+      "score": 45.734
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 0,
+      "score": 43.403
+     }
+    ]
+   },
+   {
+    "id": "q17",
+    "case": "Very sparse fresher resume (three skills, nothing else)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.2,
+     "R@5": 1.0,
+     "NDCG@5": 0.9465
+    },
+    "after": {
+     "P@5": 0.2,
+     "R@5": 1.0,
+     "NDCG@5": 0.9465
+    },
+    "top5_before": [
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 45.599
+     },
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 0,
+      "score": 42.132
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 40.676
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 37.055
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 1,
+      "score": 36.318
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Python Developer Intern",
+      "label": 2,
+      "score": 45.599
+     },
+     {
+      "job": "Machine Learning Intern (NLP)",
+      "label": 0,
+      "score": 42.132
+     },
+     {
+      "job": "Backend Engineering Intern",
+      "label": 1,
+      "score": 40.676
+     },
+     {
+      "job": "Python Developer",
+      "label": 1,
+      "score": 37.055
+     },
+     {
+      "job": "Frontend Developer Intern",
+      "label": 1,
+      "score": 36.318
+     }
+    ]
+   },
+   {
+    "id": "q18",
+    "case": "Padded skills list; the only real work is frontend",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9522
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9522
+    },
+    "top5_before": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 79.263
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 3,
+      "score": 71.851
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 1,
+      "score": 68.901
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 63.74
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 2,
+      "score": 63.541
+     }
+    ],
+    "top5_after": [
+     {
+      "job": "Frontend Developer Intern",
+      "label": 3,
+      "score": 79.263
+     },
+     {
+      "job": "Frontend Developer (React)",
+      "label": 3,
+      "score": 71.851
+     },
+     {
+      "job": "Full Stack Developer (Django, React)",
+      "label": 1,
+      "score": 68.901
+     },
+     {
+      "job": "Python Developer Intern",
+      "label": 0,
+      "score": 63.74
+     },
+     {
+      "job": "Full Stack Developer (MERN)",
+      "label": 2,
+      "score": 63.541
+     }
+    ]
+   }
+  ],
+  "dev-eval-1": [
+   {
+    "id": "dev-c01",
+    "case": "Python backend fresher with a clear skill list",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 1.0,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 1.0,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     "Python Developer [3]",
+     "Backend Engineering Intern [3]",
+     "Junior Data Engineer [2]",
+     "Python Developer Intern [2]",
+     "Full Stack Developer (Django, React) [2]"
+    ],
+    "top5_after": [
+     "Python Developer [3]",
+     "Backend Engineering Intern [3]",
+     "Junior Data Engineer [2]",
+     "Python Developer Intern [2]",
+     "Full Stack Developer (Django, React) [2]"
+    ]
+   },
+   {
+    "id": "dev-c02",
+    "case": "Java and Spring Boot backend graduate",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9726
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9726
+    },
+    "top5_before": [
+     "Backend Developer (Java, Spring Boot) [3]",
+     "Graduate Trainee - Java (12-month contract) [3]",
+     "Java Developer [3]",
+     "Python Developer Intern [0]",
+     "Python Developer [1]"
+    ],
+    "top5_after": [
+     "Backend Developer (Java, Spring Boot) [3]",
+     "Graduate Trainee - Java (12-month contract) [3]",
+     "Java Developer [3]",
+     "Python Developer Intern [0]",
+     "Python Developer [1]"
+    ]
+   },
+   {
+    "id": "dev-c03",
+    "case": "React frontend developer",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 0.994
+    },
+    "after": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 0.994
+    },
+    "top5_before": [
+     "Frontend Developer (React) [3]",
+     "Frontend Developer Intern [3]",
+     "UI Developer (Angular) [2]",
+     "Backend Developer (Node.js) [1]",
+     "Full Stack Developer (MERN) [2]"
+    ],
+    "top5_after": [
+     "Frontend Developer (React) [3]",
+     "Frontend Developer Intern [3]",
+     "UI Developer (Angular) [2]",
+     "Backend Developer (Node.js) [1]",
+     "Full Stack Developer (MERN) [2]"
+    ]
+   },
+   {
+    "id": "dev-c04",
+    "case": "MERN full-stack developer",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     "Full Stack Developer (MERN) [3]",
+     "Backend Developer (Node.js) [3]",
+     "Frontend Developer (React) [2]",
+     "Frontend Developer Intern [2]",
+     "Full Stack Developer (Django, React) [1]"
+    ],
+    "top5_after": [
+     "Full Stack Developer (MERN) [3]",
+     "Backend Developer (Node.js) [3]",
+     "Frontend Developer (React) [2]",
+     "Frontend Developer Intern [2]",
+     "Full Stack Developer (Django, React) [1]"
+    ]
+   },
+   {
+    "id": "dev-c05",
+    "case": "Data analyst with BI tools",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     "Data Analyst [3]",
+     "Data Analyst Intern [3]",
+     "Junior Data Engineer [2]",
+     "Python Developer Intern [1]",
+     "Machine Learning Engineer [1]"
+    ],
+    "top5_after": [
+     "Data Analyst [3]",
+     "Data Analyst Intern [3]",
+     "Junior Data Engineer [2]",
+     "Python Developer Intern [1]",
+     "Machine Learning Engineer [1]"
+    ]
+   },
+   {
+    "id": "dev-c06",
+    "case": "Machine learning graduate (NLP projects)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9686
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9686
+    },
+    "top5_before": [
+     "Machine Learning Intern (NLP) [3]",
+     "Machine Learning Engineer [3]",
+     "Python Developer Intern [2]",
+     "Backend Engineering Intern [0]",
+     "Python Developer [1]"
+    ],
+    "top5_after": [
+     "Machine Learning Intern (NLP) [3]",
+     "Machine Learning Engineer [3]",
+     "Python Developer Intern [2]",
+     "Backend Engineering Intern [0]",
+     "Python Developer [1]"
+    ]
+   },
+   {
+    "id": "dev-c07",
+    "case": "DevOps-focused graduate",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9595
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9595
+    },
+    "top5_before": [
+     "DevOps Engineer [3]",
+     "Cloud Support Associate (AWS) [3]",
+     "Python Developer Intern [0]",
+     "Junior Security Analyst (Part-time) [1]",
+     "Python Developer [0]"
+    ],
+    "top5_after": [
+     "DevOps Engineer [3]",
+     "Cloud Support Associate (AWS) [3]",
+     "Python Developer Intern [0]",
+     "Junior Security Analyst (Part-time) [1]",
+     "Python Developer [0]"
+    ]
+   },
+   {
+    "id": "dev-c08",
+    "case": "Cloud support fresher (AWS added by the candidate)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9872
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9872
+    },
+    "top5_before": [
+     "Cloud Support Associate (AWS) [3]",
+     "Junior Security Analyst (Part-time) [2]",
+     "Python Developer Intern [1]",
+     "DevOps Engineer [2]",
+     "Junior Data Engineer [0]"
+    ],
+    "top5_after": [
+     "Cloud Support Associate (AWS) [3]",
+     "Junior Security Analyst (Part-time) [2]",
+     "Python Developer Intern [1]",
+     "DevOps Engineer [2]",
+     "Junior Data Engineer [0]"
+    ]
+   },
+   {
+    "id": "dev-c09",
+    "case": "Security-minded networking graduate",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9461
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.9461
+    },
+    "top5_before": [
+     "Junior Security Analyst (Part-time) [3]",
+     "Python Developer Intern [0]",
+     "Cloud Support Associate (AWS) [2]",
+     "Backend Engineering Intern [0]",
+     "DevOps Engineer [1]"
+    ],
+    "top5_after": [
+     "Junior Security Analyst (Part-time) [3]",
+     "Python Developer Intern [0]",
+     "Cloud Support Associate (AWS) [2]",
+     "Backend Engineering Intern [0]",
+     "DevOps Engineer [1]"
+    ]
+   },
+   {
+    "id": "dev-c10",
+    "case": "Python backend developer who lists only one skill (rest is in prose)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 1.0,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 1.0,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     "Backend Engineering Intern [3]",
+     "Python Developer [3]",
+     "Python Developer Intern [2]",
+     "Full Stack Developer (Django, React) [2]",
+     "Junior Data Engineer [2]"
+    ],
+    "top5_after": [
+     "Backend Engineering Intern [3]",
+     "Python Developer [3]",
+     "Python Developer Intern [2]",
+     "Full Stack Developer (Django, React) [2]",
+     "Junior Data Engineer [2]"
+    ]
+   },
+   {
+    "id": "dev-c11",
+    "case": "Frontend learner whose JavaScript/HTML are only inferred (not accepted)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9798
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 0.9798
+    },
+    "top5_before": [
+     "Frontend Developer (React) [3]",
+     "Frontend Developer Intern [3]",
+     "Full Stack Developer (MERN) [1]",
+     "Full Stack Developer (Django, React) [0]",
+     "UI Developer (Angular) [2]"
+    ],
+    "top5_after": [
+     "Frontend Developer (React) [3]",
+     "Frontend Developer Intern [3]",
+     "Full Stack Developer (MERN) [1]",
+     "Full Stack Developer (Django, React) [0]",
+     "UI Developer (Angular) [2]"
+    ]
+   },
+   {
+    "id": "dev-c12",
+    "case": "Mechanical engineer moving into data analysis",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.951
+    },
+    "after": {
+     "P@5": 0.4,
+     "R@5": 1.0,
+     "NDCG@5": 0.951
+    },
+    "top5_before": [
+     "Data Analyst Intern [3]",
+     "Data Analyst [2]",
+     "Junior Data Engineer [0]",
+     "Python Developer Intern [1]",
+     "Machine Learning Engineer [1]"
+    ],
+    "top5_after": [
+     "Data Analyst Intern [3]",
+     "Data Analyst [2]",
+     "Junior Data Engineer [0]",
+     "Python Developer Intern [1]",
+     "Machine Learning Engineer [1]"
+    ]
+   },
+   {
+    "id": "dev-c13",
+    "case": "Java graduate trainee profile (fundamentals)",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.6,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     "Java Developer [3]",
+     "Graduate Trainee - Java (12-month contract) [3]",
+     "Backend Developer (Java, Spring Boot) [2]",
+     "Junior Data Engineer [0]",
+     "Machine Learning Engineer [0]"
+    ],
+    "top5_after": [
+     "Java Developer [3]",
+     "Graduate Trainee - Java (12-month contract) [3]",
+     "Backend Developer (Java, Spring Boot) [2]",
+     "Junior Data Engineer [0]",
+     "Machine Learning Engineer [0]"
+    ]
+   },
+   {
+    "id": "dev-c14",
+    "case": "Django and React full-stack fresher",
+    "delta": {
+     "P@5": 0.0,
+     "R@5": 0.0,
+     "NDCG@5": 0.0
+    },
+    "before": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "after": {
+     "P@5": 0.8,
+     "R@5": 1.0,
+     "NDCG@5": 1.0
+    },
+    "top5_before": [
+     "Full Stack Developer (Django, React) [3]",
+     "Backend Engineering Intern [3]",
+     "Python Developer [2]",
+     "Python Developer Intern [2]",
+     "Frontend Developer Intern [1]"
+    ],
+    "top5_after": [
+     "Full Stack Developer (Django, React) [3]",
+     "Backend Engineering Intern [3]",
+     "Python Developer [2]",
+     "Python Developer Intern [2]",
+     "Junior Data Engineer [1]"
+    ]
+   }
+  ]
+ },
+ "changed": {
+  "qa-eval-1": {
+   "improved": [
+    "q06"
+   ],
+   "regressed": [],
+   "unchanged": 17
+  },
+  "dev-eval-1": {
+   "improved": [],
+   "regressed": [],
+   "unchanged": 14
+  }
+ },
+ "explanations": {
+  "before": {
+   "missing_but_written_in_resume": 2,
+   "missing_with_related_skill_total": 31,
+   "missing_with_related_skill_covered_by_map": 22,
+   "missing_with_related_skill_outside_map": 9,
+   "outside_map_examples": [
+    "Data Analysis (preferred) missing, profile has Pandas",
+    "Data Analysis (preferred) missing, profile has Power BI",
+    "Power BI (required) missing, profile has Tableau",
+    "PyTorch (preferred) missing, profile has Keras, TensorFlow",
+    "PyTorch (preferred) missing, profile has TensorFlow",
+    "Tableau (preferred) missing, profile has Power BI"
+   ],
+   "matched_unaccepted_inferred": 0,
+   "unconfirmed_suggestions": 31,
+   "arithmetic_mismatch": 0
+  },
+  "after": {
+   "missing_but_written_in_resume": 0,
+   "missing_with_related_skill_total": 11,
+   "missing_with_related_skill_covered_by_map": 2,
+   "missing_with_related_skill_outside_map": 9,
+   "outside_map_examples": [
+    "Data Analysis (preferred) missing, profile has Pandas",
+    "Data Analysis (preferred) missing, profile has Power BI",
+    "Power BI (required) missing, profile has Tableau",
+    "PyTorch (preferred) missing, profile has Keras, TensorFlow",
+    "PyTorch (preferred) missing, profile has TensorFlow",
+    "Tableau (preferred) missing, profile has Power BI"
+   ],
+   "matched_unaccepted_inferred": 0,
+   "unconfirmed_suggestions": 12,
+   "arithmetic_mismatch": 0
+  }
+ },
+ "related_credit_sensitivity_offline": {
+  "0.5": {
+   "qa-eval-1": {
+    "P@5": 0.4556,
+    "R@5": 0.9167,
+    "NDCG@5": 0.9139
+   },
+   "dev-eval-1": {
+    "P@5": 0.6571,
+    "R@5": 1.0,
+    "NDCG@5": 0.9828
+   }
+  },
+  "0.75": {
+   "qa-eval-1": {
+    "P@5": 0.4556,
+    "R@5": 0.9167,
+    "NDCG@5": 0.9139
+   },
+   "dev-eval-1": {
+    "P@5": 0.6571,
+    "R@5": 1.0,
+    "NDCG@5": 0.9828
+   }
+  },
+  "1.0": {
+   "qa-eval-1": {
+    "P@5": 0.4556,
+    "R@5": 0.9167,
+    "NDCG@5": 0.9121
+   },
+   "dev-eval-1": {
+    "P@5": 0.6571,
+    "R@5": 1.0,
+    "NDCG@5": 0.9828
+   }
+  }
+ },
+ "mean_hybrid_ndcg5_change": {
+  "qa-eval-1": 0.0003,
+  "dev-eval-1": 0.0
+ }
+}

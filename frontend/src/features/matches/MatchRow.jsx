@@ -1,11 +1,11 @@
-import { CaretDown, CaretUp, Check, Info, Minus } from "@phosphor-icons/react";
+import { CaretDown, CaretUp, Check, Info, LinkSimple, Minus } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 import { Link } from "react-router";
 
 import { EVIDENCE } from "@/components/SkillChip/SkillChip";
 import { employmentLabel, experienceLabel, placeLabel } from "@/features/jobs/jobDisplay";
 import { cx } from "@/lib/cx";
-import { SCORE_HELP, breakdownStatement, coverage, evidenceRows, quoteLine, scoreNumber } from "./matchDisplay";
+import { SCORE_HELP, breakdownStatement, coverage, evidenceRows, isRelated, quoteLine, scoreNumber } from "./matchDisplay";
 import styles from "./MatchRow.module.css";
 
 /** The overall score (S4 without a category: the backend defines none yet), with its help text. */
@@ -48,13 +48,21 @@ function SkillLine({ label, matched, missing }) {
         {label}: {count}
       </p>
       <ul className={styles.skillList}>
-        {matched.map((s) => (
-          <li key={`m-${s.skill}`} className={styles.has}>
-            <Check size={14} aria-hidden="true" />
-            <span className="visually-hidden">Has </span>
-            {s.skill}
-          </li>
-        ))}
+        {matched.map((s) =>
+          isRelated(s) ? (
+            <li key={`m-${s.skill}`} className={styles.related}>
+              <LinkSimple size={14} aria-hidden="true" />
+              <span className="visually-hidden">Related match </span>
+              {s.skill} <span className={styles.via}>(via {s.candidate_skill})</span>
+            </li>
+          ) : (
+            <li key={`m-${s.skill}`} className={styles.has}>
+              <Check size={14} aria-hidden="true" />
+              <span className="visually-hidden">Has </span>
+              {s.skill}
+            </li>
+          ),
+        )}
         {missing.map((name) => (
           <li key={`x-${name}`} className={styles.missing}>
             <Minus size={14} aria-hidden="true" />
@@ -140,7 +148,13 @@ function Explanation({ result, id, resumeId }) {
                 <tr key={row.key} className={row.matched ? undefined : styles.missingRow}>
                   <th scope="row">
                     <span className={styles.rowSkill}>
-                      {row.matched ? <Check size={14} aria-hidden="true" /> : <Minus size={14} aria-hidden="true" />}
+                      {!row.matched ? (
+                        <Minus size={14} aria-hidden="true" />
+                      ) : isRelated(row.explanation) ? (
+                        <LinkSimple size={14} aria-hidden="true" />
+                      ) : (
+                        <Check size={14} aria-hidden="true" />
+                      )}
                       {row.skill}
                     </span>
                   </th>

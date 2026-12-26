@@ -6,7 +6,7 @@ import { AppRoutes } from "@/App";
 import { AuthProvider } from "@/auth/AuthProvider";
 import { saveSession } from "@/auth/tokenStorage";
 import { fakeBackend, json, okMe } from "@/test/fakeBackend";
-import { RESUME, RUN, job, resume, result, run, summary } from "@/test/matchFixtures";
+import { RESUME, RUN, explicit, job, related, resume, result, run, summary } from "@/test/matchFixtures";
 
 const profileOut = (revision_number = 2, status = "confirmed") => ({ resume_id: RESUME, is_latest: true, revision: { revision_number, status }, profile: {} });
 
@@ -123,6 +123,38 @@ describe("ranked results", () => {
     expect(screen.getByText(/profile revision 2 · file 013d22ed5640 · all-MiniLM-L6-v2@1110a243fdf4/)).toBeTruthy();
     // Relevance only: no wording about chances or likelihood of being hired (PRD FR-REC-05).
     expect(document.body.textContent).not.toMatch(/chance|likelihood|likely to be/i);
+  });
+
+  it("counts a related match apart from exact matches, as the backend scores it", async () => {
+    // Backend skills-2: Java exact (1) + SQL via PostgreSQL (0.5) of 3 required = 50%; CI/CD via Jenkins = 50%.
+    const item = result(1, {
+      matched_required: [explicit("Java", "• Built a library system in Java."), related("SQL", "PostgreSQL", "• Designed PostgreSQL tables for orders.")],
+      missing_required: ["Docker"],
+      matched_preferred: [related("CI/CD", "Jenkins", "Tools: Jenkins", "skills")],
+      missing_preferred: [],
+      unconfirmed_inferred: [],
+    });
+    backend({ runs: [run({ items: [item] })] });
+    renderAt(`/matches/${RUN}`);
+    await screen.findByRole("heading", { level: 1, name: "Matches for Asha_Resume.docx" });
+    const first = rows()[0];
+    expect(first.textContent).toContain("Required skills: 1 of 3, plus 1 related (counts as half)");
+    expect(first.textContent).toContain("Preferred skills: 0 of 1, plus 1 related (counts as half)");
+    expect(first.textContent).toContain("Has Java");
+    expect(first.textContent).toContain("Related match SQL (via PostgreSQL)");
+    expect(first.textContent).toContain("Related match CI/CD (via Jenkins)");
+    expect(first.textContent).not.toContain("Has SQL");
+    expect(first.textContent).not.toContain("Has CI/CD");
+    expect(first.textContent).toContain("Missing Docker");
+
+    // The table agrees: the related row names its source and says it is related, never "written in your resume" alone.
+    fireEvent.click(within(first).getByRole("button", { name: "Why this match for Job 1" }));
+    const lines = within(within(first).getByRole("table")).getAllByRole("row").slice(1).map((tr) => tr.textContent);
+    expect(lines[0]).toMatch(/Java.*Required.*Explicit: written in your resume/);
+    expect(lines[1]).toMatch(/SQL.*Required.*Related skill, written in your resume \(as “PostgreSQL”\)/);
+    expect(lines[1]).toContain("“Designed PostgreSQL tables for orders.”");
+    expect(lines[2]).toMatch(/Docker.*Required.*Not in your profile/);
+    expect(lines[3]).toMatch(/CI\/CD.*Preferred.*Related skill, written in your resume \(as “Jenkins”\)/);
   });
 
   it("explains a match with the backend's evidence, and marks missing skills as not in the profile", async () => {

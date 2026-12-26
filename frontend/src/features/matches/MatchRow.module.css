@@ -104,6 +104,12 @@
   color: var(--color-success-text);
 }
 
+/* A related match counts half: plain text and a link icon, not the success check. */
+.related svg,
+.via {
+  color: var(--color-text-muted);
+}
+
 /* Missing skills are muted text, never red (design doc 10.6). */
 .missing {
   color: var(--color-text-muted);

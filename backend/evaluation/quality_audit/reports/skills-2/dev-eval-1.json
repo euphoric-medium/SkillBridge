@@ -1,0 +1,870 @@
+{
+  "dataset": {
+    "version": "dev-eval-1",
+    "note": "Development evaluation dataset: synthetic candidates and sample jobs, not real user data.",
+    "fingerprint": "5c080371403f005c7dd891377fdf059c9e7adbdd145456d945a4d26c26a377a8",
+    "candidates": 14,
+    "jobs": 20,
+    "judgements": 280,
+    "label_distribution": {
+      "0": 201,
+      "1": 33,
+      "2": 20,
+      "3": 26
+    },
+    "relevant_threshold": 2,
+    "relevant_per_query": [
+      5,
+      3,
+      4,
+      4,
+      3,
+      3,
+      2,
+      3,
+      2,
+      5,
+      3,
+      2,
+      3,
+      4
+    ]
+  },
+  "versions": {
+    "embedding_model_name": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_model_version": "all-MiniLM-L6-v2@1110a243fdf4+onnx",
+    "resume_text_version": "resume-text-1",
+    "job_text_version": "job-text-1",
+    "skills_algorithm_version": "skills-2 (required 0.70, preferred 0.30, related 0.50, uncalibrated)",
+    "ranking_algorithm_version": "hybrid-1 (semantic 0.60, skills 0.40, experimental, uncalibrated)",
+    "python": "3.14.2",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5"
+  },
+  "ks": [
+    5,
+    10
+  ],
+  "averages": {
+    "keyword": {
+      "P@5": 0.5857,
+      "R@5": 0.9191,
+      "NDCG@5": 0.9176,
+      "P@10": 0.3286,
+      "R@10": 1.0,
+      "NDCG@10": 0.9421
+    },
+    "semantic": {
+      "P@5": 0.5571,
+      "R@5": 0.8524,
+      "NDCG@5": 0.9045,
+      "P@10": 0.3286,
+      "R@10": 1.0,
+      "NDCG@10": 0.9421
+    },
+    "hybrid": {
+      "P@5": 0.6571,
+      "R@5": 1.0,
+      "NDCG@5": 0.9828,
+      "P@10": 0.3286,
+      "R@10": 1.0,
+      "NDCG@10": 0.9838
+    }
+  },
+  "per_query": [
+    {
+      "candidate": "dev-c01",
+      "description": "Python backend fresher with a clear skill list",
+      "relevant_jobs": 5,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.8,
+          "R@5": 0.8,
+          "NDCG@5": 0.9245,
+          "P@10": 0.5,
+          "R@10": 1.0,
+          "NDCG@10": 0.9369
+        },
+        "semantic": {
+          "P@5": 0.8,
+          "R@5": 0.8,
+          "NDCG@5": 0.9349,
+          "P@10": 0.5,
+          "R@10": 1.0,
+          "NDCG@10": 0.9464
+        },
+        "hybrid": {
+          "P@5": 1.0,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.5,
+          "R@10": 1.0,
+          "NDCG@10": 0.9613
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Python Developer [3]",
+          "Backend Engineering Intern [3]",
+          "Full Stack Developer (Django, React) [2]",
+          "Python Developer Intern [2]",
+          "Data Analyst Intern [0]"
+        ],
+        "semantic": [
+          "Python Developer [3]",
+          "Backend Engineering Intern [3]",
+          "Backend Developer (Node.js) [1]",
+          "Full Stack Developer (Django, React) [2]",
+          "Junior Data Engineer [2]"
+        ],
+        "hybrid": [
+          "Python Developer [3]",
+          "Backend Engineering Intern [3]",
+          "Junior Data Engineer [2]",
+          "Python Developer Intern [2]",
+          "Full Stack Developer (Django, React) [2]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c02",
+      "description": "Java and Spring Boot backend graduate",
+      "relevant_jobs": 3,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9754,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9548
+        },
+        "semantic": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.948,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9686
+        },
+        "hybrid": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9726,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9711
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Backend Developer (Java, Spring Boot) [3]",
+          "Graduate Trainee - Java (12-month contract) [3]",
+          "Java Developer [3]",
+          "Python Developer [1]",
+          "Python Developer Intern [0]"
+        ],
+        "semantic": [
+          "Backend Developer (Java, Spring Boot) [3]",
+          "Java Developer [3]",
+          "Graduate Trainee - Java (12-month contract) [3]",
+          "Frontend Developer Intern [0]",
+          "Machine Learning Engineer [0]"
+        ],
+        "hybrid": [
+          "Backend Developer (Java, Spring Boot) [3]",
+          "Graduate Trainee - Java (12-month contract) [3]",
+          "Java Developer [3]",
+          "Python Developer Intern [0]",
+          "Python Developer [1]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c03",
+      "description": "React frontend developer",
+      "relevant_jobs": 4,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 0.994,
+          "P@10": 0.4,
+          "R@10": 1.0,
+          "NDCG@10": 0.9941
+        },
+        "semantic": {
+          "P@5": 0.6,
+          "R@5": 0.75,
+          "NDCG@5": 0.9315,
+          "P@10": 0.4,
+          "R@10": 1.0,
+          "NDCG@10": 0.9808
+        },
+        "hybrid": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 0.994,
+          "P@10": 0.4,
+          "R@10": 1.0,
+          "NDCG@10": 0.9941
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Frontend Developer Intern [3]",
+          "Frontend Developer (React) [3]",
+          "UI Developer (Angular) [2]",
+          "Backend Developer (Node.js) [1]",
+          "Full Stack Developer (MERN) [2]"
+        ],
+        "semantic": [
+          "Frontend Developer (React) [3]",
+          "Frontend Developer Intern [3]",
+          "Backend Developer (Node.js) [1]",
+          "Full Stack Developer (MERN) [2]",
+          "Full Stack Developer (Django, React) [1]"
+        ],
+        "hybrid": [
+          "Frontend Developer (React) [3]",
+          "Frontend Developer Intern [3]",
+          "UI Developer (Angular) [2]",
+          "Backend Developer (Node.js) [1]",
+          "Full Stack Developer (MERN) [2]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c04",
+      "description": "MERN full-stack developer",
+      "relevant_jobs": 4,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.4,
+          "R@10": 1.0,
+          "NDCG@10": 0.9762
+        },
+        "semantic": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 0.994,
+          "P@10": 0.4,
+          "R@10": 1.0,
+          "NDCG@10": 0.9703
+        },
+        "hybrid": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.4,
+          "R@10": 1.0,
+          "NDCG@10": 0.9762
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Backend Developer (Node.js) [3]",
+          "Full Stack Developer (MERN) [3]",
+          "Frontend Developer Intern [2]",
+          "Frontend Developer (React) [2]",
+          "Full Stack Developer (Django, React) [1]"
+        ],
+        "semantic": [
+          "Full Stack Developer (MERN) [3]",
+          "Backend Developer (Node.js) [3]",
+          "Frontend Developer (React) [2]",
+          "Full Stack Developer (Django, React) [1]",
+          "Frontend Developer Intern [2]"
+        ],
+        "hybrid": [
+          "Full Stack Developer (MERN) [3]",
+          "Backend Developer (Node.js) [3]",
+          "Frontend Developer (React) [2]",
+          "Frontend Developer Intern [2]",
+          "Full Stack Developer (Django, React) [1]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c05",
+      "description": "Data analyst with BI tools",
+      "relevant_jobs": 3,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9617,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9877
+        },
+        "semantic": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9718,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9961
+        },
+        "hybrid": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 1.0
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Data Analyst [3]",
+          "Data Analyst Intern [3]",
+          "Python Developer Intern [1]",
+          "Junior Data Engineer [2]",
+          "Python Developer [0]"
+        ],
+        "semantic": [
+          "Data Analyst [3]",
+          "Data Analyst Intern [3]",
+          "Junior Data Engineer [2]",
+          "Machine Learning Engineer [1]",
+          "Junior Security Analyst (Part-time) [0]"
+        ],
+        "hybrid": [
+          "Data Analyst [3]",
+          "Data Analyst Intern [3]",
+          "Junior Data Engineer [2]",
+          "Python Developer Intern [1]",
+          "Machine Learning Engineer [1]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c06",
+      "description": "Machine learning graduate (NLP projects)",
+      "relevant_jobs": 3,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9931
+        },
+        "semantic": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9617,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9376
+        },
+        "hybrid": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9686,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9874
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Machine Learning Intern (NLP) [3]",
+          "Machine Learning Engineer [3]",
+          "Python Developer Intern [2]",
+          "Data Analyst [1]",
+          "Data Analyst Intern [1]"
+        ],
+        "semantic": [
+          "Machine Learning Intern (NLP) [3]",
+          "Machine Learning Engineer [3]",
+          "Python Developer [1]",
+          "Python Developer Intern [2]",
+          "Full Stack Developer (Django, React) [0]"
+        ],
+        "hybrid": [
+          "Machine Learning Intern (NLP) [3]",
+          "Machine Learning Engineer [3]",
+          "Python Developer Intern [2]",
+          "Backend Engineering Intern [0]",
+          "Python Developer [1]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c07",
+      "description": "DevOps-focused graduate",
+      "relevant_jobs": 2,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.9595,
+          "P@10": 0.2,
+          "R@10": 1.0,
+          "NDCG@10": 0.9884
+        },
+        "semantic": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.9651,
+          "P@10": 0.2,
+          "R@10": 1.0,
+          "NDCG@10": 0.9651
+        },
+        "hybrid": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.9595,
+          "P@10": 0.2,
+          "R@10": 1.0,
+          "NDCG@10": 0.9884
+        }
+      },
+      "top5": {
+        "keyword": [
+          "DevOps Engineer [3]",
+          "Cloud Support Associate (AWS) [3]",
+          "Python Developer Intern [0]",
+          "Junior Security Analyst (Part-time) [1]",
+          "Java Developer [0]"
+        ],
+        "semantic": [
+          "DevOps Engineer [3]",
+          "Cloud Support Associate (AWS) [3]",
+          "Junior Data Engineer [1]",
+          "Full Stack Developer (MERN) [0]",
+          "Frontend Developer Intern [0]"
+        ],
+        "hybrid": [
+          "DevOps Engineer [3]",
+          "Cloud Support Associate (AWS) [3]",
+          "Python Developer Intern [0]",
+          "Junior Security Analyst (Part-time) [1]",
+          "Python Developer [0]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c08",
+      "description": "Cloud support fresher (AWS added by the candidate)",
+      "relevant_jobs": 3,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.8386,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.8386
+        },
+        "semantic": {
+          "P@5": 0.4,
+          "R@5": 0.6667,
+          "NDCG@5": 0.8216,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9399
+        },
+        "hybrid": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9872,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9872
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Junior Security Analyst (Part-time) [2]",
+          "Cloud Support Associate (AWS) [3]",
+          "Python Developer Intern [1]",
+          "Data Analyst Intern [0]",
+          "DevOps Engineer [2]"
+        ],
+        "semantic": [
+          "Cloud Support Associate (AWS) [3]",
+          "DevOps Engineer [2]",
+          "Full Stack Developer (MERN) [0]",
+          "Python Developer [0]",
+          "Junior Data Engineer [0]"
+        ],
+        "hybrid": [
+          "Cloud Support Associate (AWS) [3]",
+          "Junior Security Analyst (Part-time) [2]",
+          "Python Developer Intern [1]",
+          "DevOps Engineer [2]",
+          "Junior Data Engineer [0]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c09",
+      "description": "Security-minded networking graduate",
+      "relevant_jobs": 2,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.988,
+          "P@10": 0.2,
+          "R@10": 1.0,
+          "NDCG@10": 0.988
+        },
+        "semantic": {
+          "P@5": 0.2,
+          "R@5": 0.5,
+          "NDCG@5": 0.7985,
+          "P@10": 0.2,
+          "R@10": 1.0,
+          "NDCG@10": 0.8908
+        },
+        "hybrid": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.9461,
+          "P@10": 0.2,
+          "R@10": 1.0,
+          "NDCG@10": 0.9461
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Junior Security Analyst (Part-time) [3]",
+          "Cloud Support Associate (AWS) [2]",
+          "Python Developer Intern [0]",
+          "Data Analyst Intern [0]",
+          "DevOps Engineer [1]"
+        ],
+        "semantic": [
+          "Junior Security Analyst (Part-time) [3]",
+          "Python Developer Intern [0]",
+          "DevOps Engineer [1]",
+          "Machine Learning Engineer [0]",
+          "Backend Engineering Intern [0]"
+        ],
+        "hybrid": [
+          "Junior Security Analyst (Part-time) [3]",
+          "Python Developer Intern [0]",
+          "Cloud Support Associate (AWS) [2]",
+          "Backend Engineering Intern [0]",
+          "DevOps Engineer [1]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c10",
+      "description": "Python backend developer who lists only one skill (rest is in prose)",
+      "relevant_jobs": 5,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.4,
+          "R@5": 0.4,
+          "NDCG@5": 0.3914,
+          "P@10": 0.5,
+          "R@10": 1.0,
+          "NDCG@10": 0.6409
+        },
+        "semantic": {
+          "P@5": 0.8,
+          "R@5": 0.8,
+          "NDCG@5": 0.9159,
+          "P@10": 0.5,
+          "R@10": 1.0,
+          "NDCG@10": 0.9639
+        },
+        "hybrid": {
+          "P@5": 1.0,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.5,
+          "R@10": 1.0,
+          "NDCG@10": 0.9958
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Python Developer Intern [2]",
+          "Data Analyst Intern [0]",
+          "Junior Security Analyst (Part-time) [0]",
+          "Backend Engineering Intern [3]",
+          "Machine Learning Intern (NLP) [0]"
+        ],
+        "semantic": [
+          "Python Developer [3]",
+          "Backend Engineering Intern [3]",
+          "Full Stack Developer (Django, React) [2]",
+          "Backend Developer (Node.js) [0]",
+          "Junior Data Engineer [2]"
+        ],
+        "hybrid": [
+          "Backend Engineering Intern [3]",
+          "Python Developer [3]",
+          "Python Developer Intern [2]",
+          "Full Stack Developer (Django, React) [2]",
+          "Junior Data Engineer [2]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c11",
+      "description": "Frontend learner whose JavaScript/HTML are only inferred (not accepted)",
+      "relevant_jobs": 3,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.4,
+          "R@5": 0.6667,
+          "NDCG@5": 0.8928,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9578
+        },
+        "semantic": {
+          "P@5": 0.4,
+          "R@5": 0.6667,
+          "NDCG@5": 0.834,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.914
+        },
+        "hybrid": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9798,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9798
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Frontend Developer Intern [3]",
+          "Frontend Developer (React) [3]",
+          "Full Stack Developer (MERN) [1]",
+          "Full Stack Developer (Django, React) [0]",
+          "Python Developer [0]"
+        ],
+        "semantic": [
+          "Frontend Developer (React) [3]",
+          "Full Stack Developer (MERN) [1]",
+          "Frontend Developer Intern [3]",
+          "Full Stack Developer (Django, React) [0]",
+          "Backend Developer (Node.js) [0]"
+        ],
+        "hybrid": [
+          "Frontend Developer (React) [3]",
+          "Frontend Developer Intern [3]",
+          "Full Stack Developer (MERN) [1]",
+          "Full Stack Developer (Django, React) [0]",
+          "UI Developer (Angular) [2]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c12",
+      "description": "Mechanical engineer moving into data analysis",
+      "relevant_jobs": 2,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.9199,
+          "P@10": 0.2,
+          "R@10": 1.0,
+          "NDCG@10": 0.9548
+        },
+        "semantic": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.7686,
+          "P@10": 0.2,
+          "R@10": 1.0,
+          "NDCG@10": 0.8361
+        },
+        "hybrid": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.951,
+          "P@10": 0.2,
+          "R@10": 1.0,
+          "NDCG@10": 0.9859
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Data Analyst Intern [3]",
+          "Data Analyst [2]",
+          "Python Developer Intern [1]",
+          "Junior Security Analyst (Part-time) [0]",
+          "Backend Engineering Intern [0]"
+        ],
+        "semantic": [
+          "Data Analyst [2]",
+          "Data Analyst Intern [3]",
+          "Junior Data Engineer [0]",
+          "Machine Learning Engineer [1]",
+          "Junior Security Analyst (Part-time) [0]"
+        ],
+        "hybrid": [
+          "Data Analyst Intern [3]",
+          "Data Analyst [2]",
+          "Junior Data Engineer [0]",
+          "Python Developer Intern [1]",
+          "Machine Learning Engineer [1]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c13",
+      "description": "Java graduate trainee profile (fundamentals)",
+      "relevant_jobs": 3,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 1.0
+        },
+        "semantic": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9219,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 0.9219
+        },
+        "hybrid": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.3,
+          "R@10": 1.0,
+          "NDCG@10": 1.0
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Graduate Trainee - Java (12-month contract) [3]",
+          "Java Developer [3]",
+          "Backend Developer (Java, Spring Boot) [2]",
+          "Python Developer [0]",
+          "Python Developer Intern [0]"
+        ],
+        "semantic": [
+          "Java Developer [3]",
+          "Backend Developer (Java, Spring Boot) [2]",
+          "Junior Data Engineer [0]",
+          "Graduate Trainee - Java (12-month contract) [3]",
+          "Machine Learning Engineer [0]"
+        ],
+        "hybrid": [
+          "Java Developer [3]",
+          "Graduate Trainee - Java (12-month contract) [3]",
+          "Backend Developer (Java, Spring Boot) [2]",
+          "Junior Data Engineer [0]",
+          "Machine Learning Engineer [0]"
+        ]
+      }
+    },
+    {
+      "candidate": "dev-c14",
+      "description": "Django and React full-stack fresher",
+      "relevant_jobs": 4,
+      "metrics": {
+        "keyword": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.4,
+          "R@10": 1.0,
+          "NDCG@10": 0.9782
+        },
+        "semantic": {
+          "P@5": 0.6,
+          "R@5": 0.75,
+          "NDCG@5": 0.896,
+          "P@10": 0.4,
+          "R@10": 1.0,
+          "NDCG@10": 0.9582
+        },
+        "hybrid": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 1.0,
+          "P@10": 0.4,
+          "R@10": 1.0,
+          "NDCG@10": 1.0
+        }
+      },
+      "top5": {
+        "keyword": [
+          "Backend Engineering Intern [3]",
+          "Full Stack Developer (Django, React) [3]",
+          "Python Developer [2]",
+          "Python Developer Intern [2]",
+          "Frontend Developer Intern [1]"
+        ],
+        "semantic": [
+          "Full Stack Developer (Django, React) [3]",
+          "Backend Engineering Intern [3]",
+          "Frontend Developer (React) [1]",
+          "Full Stack Developer (MERN) [0]",
+          "Python Developer [2]"
+        ],
+        "hybrid": [
+          "Full Stack Developer (Django, React) [3]",
+          "Backend Engineering Intern [3]",
+          "Python Developer [2]",
+          "Python Developer Intern [2]",
+          "Junior Data Engineer [1]"
+        ]
+      }
+    }
+  ],
+  "comparisons": {
+    "hybrid_vs_semantic": {
+      "better": 14,
+      "equal": 0,
+      "worse": 0,
+      "mean_difference": 0.0417
+    },
+    "hybrid_vs_keyword": {
+      "better": 8,
+      "equal": 4,
+      "worse": 2,
+      "mean_difference": 0.0417
+    },
+    "semantic_vs_keyword": {
+      "better": 5,
+      "equal": 0,
+      "worse": 9,
+      "mean_difference": 0.0
+    }
+  },
+  "limitations": [
+    "Small: 14 synthetic candidates and 20 synthetic jobs, so one label can move an average noticeably.",
+    "Labels were assigned by one person (the developer), who also wrote the jobs and the algorithms; there is no second annotator and no agreement measure.",
+    "Candidates and jobs are written in tidy, consistent English; real resumes and listings are messier.",
+    "Every candidate is ranked against the same 20 jobs, so K=10 already covers half the catalogue.",
+    "Labels judge role fit only; location, seniority preferences and employment type are ignored."
+  ],
+  "observations": [
+    "Mean NDCG@10: hybrid 0.984, keyword 0.942, semantic 0.942.",
+    "hybrid vs semantic on NDCG@10: better on 14, equal on 0, worse on 0 of 14 candidates (mean difference +0.042).",
+    "hybrid vs keyword on NDCG@10: better on 8, equal on 4, worse on 2 of 14 candidates (mean difference +0.042).",
+    "semantic vs keyword on NDCG@10: better on 5, equal on 0, worse on 9 of 14 candidates (mean difference +0.000).",
+    "keyword: weakest on dev-c10 (Python backend developer who lists only one skill (rest is in prose), NDCG@10 0.641); strongest on dev-c13 (1.000).",
+    "semantic: weakest on dev-c12 (Mechanical engineer moving into data analysis, NDCG@10 0.836); strongest on dev-c05 (0.996).",
+    "hybrid: weakest on dev-c09 (Security-minded networking graduate, NDCG@10 0.946); strongest on dev-c14 (1.000).",
+    "The gap between the top two approaches is 0.042 NDCG@10 over only 14 synthetic candidates labelled by one person; treat it as an indication, not proof of superiority."
+  ]
+}

@@ -37,8 +37,9 @@ KNOWN LIMITATIONS OF THIS FIRST VERSION
     - The semantic score is a raw cosine. With all-MiniLM-L6-v2 even
       unrelated texts often score 0.1-0.3, so the semantic part rarely
       reaches 0 and compresses the useful range.
-    - Skills match only by exact name after normalisation; related skills
-      (e.g. PostgreSQL for SQL) get no partial credit.
+    - Skills match by name after normalisation, plus a short list of related
+      skills at half credit (PostgreSQL for SQL; see ai/skill_matching).
+      Anything outside that list gets no partial credit.
     - Every required skill counts the same; a job's single "must have"
       skill is not treated as a hard filter.
     - Seniority, location, employment type and experience level are not

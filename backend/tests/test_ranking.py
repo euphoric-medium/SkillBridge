@@ -96,7 +96,7 @@ def test_returns_all_components_on_a_0_to_100_scale():
     assert result.missing_preferred == ["Redis"]
     assert result.model_version == MODEL
     assert result.algorithm_version == HYBRID_ALGORITHM_VERSION
-    assert result.skills_algorithm_version.startswith("skills-1")
+    assert result.skills_algorithm_version.startswith("skills-2")
 
 
 def test_missing_required_skills_stay_visible_and_add_no_extra_penalty():
