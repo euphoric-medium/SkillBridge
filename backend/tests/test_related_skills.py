@@ -234,12 +234,12 @@ def test_a_related_match_is_never_described_as_written_in_the_resume():
     [sql] = e.matched_required
     assert (sql.skill, sql.candidate_skill, sql.match_type, sql.credit) == ("SQL", "PostgreSQL", "related", 0.5)
     assert sql.provenance_label == "Related skill, written in your resume"
-    assert sql.statement == f'SQL: related skill found: PostgreSQL, written in your resume ("{PG_LINE}"). ' \
+    assert sql.statement == f'SQL: related skill found: PostgreSQL, listed in your Skills section only ("{PG_LINE}"). ' \
                             "Counts as half a match."
     assert "You match 1 of 2 required skills (25.0% coverage; a related skill counts as half): SQL (via PostgreSQL)." \
         in e.statements
     assert "Missing required skills (not found in your confirmed profile): AWS." in e.statements
-    assert not any(s.startswith("SQL: written") for s in e.statements)
+    assert not any(s.startswith(("SQL: written", "SQL: appears", "SQL: listed")) for s in e.statements)
 
 
 def test_a_related_match_mentions_its_pending_suggestion():
@@ -263,30 +263,33 @@ def test_related_labels_follow_the_source_provenance(provenance, label, phrase):
     assert ml.statement.startswith(f"Machine Learning: related skill found: TensorFlow, {phrase}")
 
 
-def test_exact_matches_keep_their_statement_and_label():
+def test_exact_matches_keep_their_label():
     e, _ = explained(profile(ProfileSkill(name="React", provenance="explicit",
                                           evidence=[Evidence(section="skills", text="React, CSS")])),
                      job(required=["React"]))
     [react] = e.matched_required
     assert react.match_type == "exact" and react.provenance_label == "Explicit: written in your resume"
-    assert react.statement == 'React: written in your resume ("React, CSS").'
+    assert react.statement == 'React: listed in your Skills section only ("React, CSS").'
     assert "You have 1 of 1 required skills (100.0% coverage): React." in e.statements
 
 
 def test_a_work_line_is_quoted_before_the_skills_list_line():
     pg = ProfileSkill(name="PostgreSQL", provenance="explicit", evidence=[
         Evidence(section="skills", text=PG_LINE), Evidence(section="experience", text=f"• {PG_WORK}")])
-    e, _ = explained(profile(pg), job(required=["PostgreSQL", "SQL"]))
+    entry = ProfileExperience(id="e1", origin="extracted", title="Intern", organization="Acme",
+                              description=[PG_WORK], skills=["PostgreSQL"])
+    e, _ = explained(profile(pg, experience=[entry]), job(required=["PostgreSQL", "SQL"]))
     exact, related = e.matched_required
     assert [r.section for r in exact.resume_evidence] == ["experience", "skills"]  # reordered, nothing dropped
-    assert exact.statement == f'PostgreSQL: written in your resume ("{PG_WORK}").'
-    assert related.statement.startswith(f'SQL: related skill found: PostgreSQL, written in your resume ("{PG_WORK}")')
+    assert exact.statement == f'PostgreSQL: appears in your experience as Intern at Acme ("{PG_WORK}").'
+    assert related.statement.startswith(
+        f'SQL: related skill found: PostgreSQL, appears in your experience as Intern at Acme ("{PG_WORK}")')
 
 
 def test_only_the_skills_line_is_quoted_when_there_is_nothing_better():
     pg = ProfileSkill(name="PostgreSQL", provenance="explicit", evidence=[Evidence(section="skills", text=PG_LINE)])
     e, _ = explained(profile(pg), job(required=["PostgreSQL"]))
-    assert e.matched_required[0].statement == f'PostgreSQL: written in your resume ("{PG_LINE}").'
+    assert e.matched_required[0].statement == f'PostgreSQL: listed in your Skills section only ("{PG_LINE}").'
 
 
 def test_supporting_entries_come_from_the_source_skill():
@@ -295,7 +298,9 @@ def test_supporting_entries_come_from_the_source_skill():
     e, _ = explained(profile("Jenkins", experience=[entry]), job(required=["CI/CD"]))
     [ci] = e.matched_required
     assert [s.label for s in ci.supporting_entries] == ["Intern at Acme"]
-    assert ci.statement.endswith("Also listed in: Intern at Acme.")
+    # The entry's own line is quoted, so it isn't named a second time.
+    assert ci.statement == ('CI/CD: related skill found: Jenkins, appears in your experience as Intern at Acme '
+                            '("Wrote Jenkins pipelines."). Counts as half a match.')
 
 
 def test_the_score_breakdown_still_adds_up_with_related_credit():

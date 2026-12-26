@@ -1,0 +1,508 @@
+{
+  "explanation_version": "explanation-3",
+  "gold_version": "evidence-gold-1",
+  "gold": [
+    {
+      "id": "G01",
+      "candidate": "q01",
+      "skill": "React",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "React: appears in your experience as Frontend Intern at Fictional Web Studio (\"Built reusable React components for a booking dashboard.\"). Also in: Recipe Finder."
+    },
+    {
+      "id": "G02",
+      "candidate": "q01",
+      "skill": "TypeScript",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "TypeScript: appears in your project Recipe Finder (\"Single-page app in React and TypeScript that searches recipes from a public API.\")."
+    },
+    {
+      "id": "G03",
+      "candidate": "q01",
+      "skill": "Figma",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Figma: listed in your Skills section only (\"React, JavaScript, TypeScript, HTML, CSS, Git, Figma\")."
+    },
+    {
+      "id": "G04",
+      "candidate": "q01",
+      "skill": "Git",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Git: listed in your Skills section only (\"React, JavaScript, TypeScript, HTML, CSS, Git, Figma\")."
+    },
+    {
+      "id": "G05",
+      "candidate": "q02",
+      "skill": "Angular",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Angular: appears in your experience as Associate Software Engineer at Fictional Banking Software Pvt Ltd (\"Developed Angular screens for loan applications using TypeScript and RxJS.\")."
+    },
+    {
+      "id": "G06",
+      "candidate": "q02",
+      "skill": "REST APIs",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "REST APIs: appears in your experience as Associate Software Engineer at Fictional Banking Software Pvt Ltd (\"Wrote unit tests with Jasmine and integrated REST APIs from the backend team.\")."
+    },
+    {
+      "id": "G07",
+      "candidate": "q02",
+      "skill": "Unit Testing",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Unit Testing: listed in your Skills section only (\"Angular, TypeScript, RxJS, HTML, CSS, REST APIs, Unit Testing, Git\")."
+    },
+    {
+      "id": "G08",
+      "candidate": "q03",
+      "skill": "Figma",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Figma: appears in your project Bakery Landing Page (\"Landing page for a fictional bakery designed in Figma and built with Bootstrap.\")."
+    },
+    {
+      "id": "G09",
+      "candidate": "q03",
+      "skill": "JavaScript",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "JavaScript: appears in your project Portfolio Website (\"Responsive personal portfolio built with HTML, CSS and JavaScript, hosted on GitHub Pages.\")."
+    },
+    {
+      "id": "G10",
+      "candidate": "q04",
+      "skill": "Node.js",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Node.js: appears in your experience as Software Developer at Fictional Cart Pvt Ltd (\"Built order and inventory REST APIs with Node.js, Express.js and MongoDB.\")."
+    },
+    {
+      "id": "G11",
+      "candidate": "q04",
+      "skill": "Redis",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Redis: appears in your experience as Software Developer at Fictional Cart Pvt Ltd (\"Added Redis caching and packaged services with Docker.\")."
+    },
+    {
+      "id": "G12",
+      "candidate": "q04",
+      "skill": "Node.js",
+      "expected": "mentioned",
+      "got": "mentioned",
+      "problems": [],
+      "statement": "Node.js: named in your summary (\"Backend developer building Node.js services for an e-commerce startup.\"), not in any experience or project entry. Also in entries you added or edited: Software Developer at Fictional Cart Pvt Ltd."
+    },
+    {
+      "id": "G13",
+      "candidate": "q05",
+      "skill": "Java",
+      "expected": "mentioned",
+      "got": "mentioned",
+      "problems": [],
+      "statement": "Java: named in your summary (\"MCA graduate interested in backend development with Java.\"), not in any experience or project entry."
+    },
+    {
+      "id": "G14",
+      "candidate": "q05",
+      "skill": "Spring Boot",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Spring Boot: appears in your project Hostel Management System (\"Spring Boot REST service with Hibernate and MySQL for room allocation.\")."
+    },
+    {
+      "id": "G15",
+      "candidate": "q05",
+      "skill": "Unit Testing",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Unit Testing: appears in your project Hostel Management System (\"Wrote JUnit tests for the booking rules.\")."
+    },
+    {
+      "id": "G16",
+      "candidate": "q05",
+      "skill": "Data Structures and Algorithms",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Data Structures and Algorithms: listed in your Skills section only (\"Java, Spring Boot, Hibernate, MySQL, SQL, Object-Oriented Programming, Data Structures and Algorithms, JUnit, Git\")."
+    },
+    {
+      "id": "G17",
+      "candidate": "q06",
+      "skill": "Go",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Go: appears in your experience as Backend Developer at Fictional Logistics Tech (\"Built shipment-tracking microservices in Golang with PostgreSQL.\")."
+    },
+    {
+      "id": "G18",
+      "candidate": "q06",
+      "skill": "Linux",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Linux: appears in your experience as Backend Developer at Fictional Logistics Tech (\"Deployed services in Docker containers on Linux servers.\")."
+    },
+    {
+      "id": "G19",
+      "candidate": "q06",
+      "skill": "REST APIs",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "REST APIs: listed in your Skills section only (\"Go, PostgreSQL, Docker, REST APIs, Linux, Git\")."
+    },
+    {
+      "id": "G20",
+      "candidate": "q06",
+      "skill": "Kubernetes",
+      "expected": "none",
+      "got": "none",
+      "problems": [],
+      "statement": "Kubernetes: added by you during profile review; it was not taken from your resume. Also in entries you added or edited: Cluster lab."
+    },
+    {
+      "id": "G21",
+      "candidate": "q07",
+      "skill": "React",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "React: appears in your project Event Booking App (\"Full-stack app with a NodeJS and ExpressJS API, a Mongo database and a ReactJS client.\")."
+    },
+    {
+      "id": "G22",
+      "candidate": "q07",
+      "skill": "MongoDB",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "MongoDB: appears in your project Event Booking App (\"Full-stack app with a NodeJS and ExpressJS API, a Mongo database and a ReactJS client.\")."
+    },
+    {
+      "id": "G23",
+      "candidate": "q07",
+      "skill": "JavaScript",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "JavaScript: listed in your Skills section only (\"ReactJS, NodeJS, ExpressJS, Mongo, JS, HTML5, CSS3, Git\")."
+    },
+    {
+      "id": "G24",
+      "candidate": "q08",
+      "skill": "Django",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Django: appears in your experience as Full Stack Developer at Fictional Clinic Software (\"Built appointment APIs using the Django REST Framework and a PostgreSQL database.\")."
+    },
+    {
+      "id": "G25",
+      "candidate": "q08",
+      "skill": "React",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "React: appears in your experience as Full Stack Developer at Fictional Clinic Software (\"Developed the patient portal in React and packaged both apps with Docker.\")."
+    },
+    {
+      "id": "G26",
+      "candidate": "q08",
+      "skill": "Python",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Python: listed in your Skills section only (\"Python, JavaScript\")."
+    },
+    {
+      "id": "G27",
+      "candidate": "q08",
+      "skill": "SQL",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "SQL: suggested from PostgreSQL (These relational databases are queried with SQL) and accepted by you; PostgreSQL appears in your experience as Full Stack Developer at Fictional Clinic Software (\"Built appointment APIs using the Django REST Framework and a PostgreSQL database.\")."
+    },
+    {
+      "id": "G28",
+      "candidate": "q09",
+      "skill": "Excel",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Excel: appears in your experience as Accounts Executive at Fictional Traders (\"Built monthly sales and expense reports in Excel with pivot tables.\")."
+    },
+    {
+      "id": "G29",
+      "candidate": "q09",
+      "skill": "Power BI",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Power BI: appears in your experience as Accounts Executive at Fictional Traders (\"Created a Power BI dashboard for branch revenue.\")."
+    },
+    {
+      "id": "G30",
+      "candidate": "q09",
+      "skill": "Data Analysis",
+      "expected": "mentioned",
+      "got": "mentioned",
+      "problems": [],
+      "statement": "Data Analysis: named in your summary (\"Accounts executive moving into data analysis after a data analytics certificate.\"), not in any experience or project entry."
+    },
+    {
+      "id": "G31",
+      "candidate": "q09",
+      "skill": "SQL",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "SQL: listed in your Skills section only (\"Excel, SQL, Power BI, Data Analysis, Tally\")."
+    },
+    {
+      "id": "G32",
+      "candidate": "q10",
+      "skill": "Pandas",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Pandas: appears in your project Rainfall Trends (\"Analysed 30 years of rainfall data with Pandas and built Tableau dashboards.\")."
+    },
+    {
+      "id": "G33",
+      "candidate": "q10",
+      "skill": "scikit-learn",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "scikit-learn: appears in your project Churn Prediction (\"Course project: logistic regression with scikit-learn to predict customer churn.\")."
+    },
+    {
+      "id": "G34",
+      "candidate": "q10",
+      "skill": "R",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "R: listed in your Skills section only (\"Python, Pandas, NumPy, Matplotlib, Tableau, SQL, R, Data Analysis\")."
+    },
+    {
+      "id": "G35",
+      "candidate": "q10",
+      "skill": "Data Analysis",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Data Analysis: listed in your Skills section only (\"Python, Pandas, NumPy, Matplotlib, Tableau, SQL, R, Data Analysis\")."
+    },
+    {
+      "id": "G36",
+      "candidate": "q11",
+      "skill": "Computer Vision",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Computer Vision: appears in your project Traffic Sign Recognition (\"Image preprocessing with OpenCV and a Keras classifier.\")."
+    },
+    {
+      "id": "G37",
+      "candidate": "q11",
+      "skill": "TensorFlow",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "TensorFlow: appears in your project Crop Disease Detection (\"Trained a convolutional neural network in TensorFlow and Keras to classify leaf images.\")."
+    },
+    {
+      "id": "G38",
+      "candidate": "q11",
+      "skill": "Deep Learning",
+      "expected": "mentioned",
+      "got": "mentioned",
+      "problems": [],
+      "statement": "Deep Learning: named in your summary (\"Graduate focused on deep learning for computer vision.\"), not in any experience or project entry."
+    },
+    {
+      "id": "G39",
+      "candidate": "q12",
+      "skill": "PyTorch",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "PyTorch: appears in your experience as Research Intern at Fictional AI Research Lab (\"Fine-tuned transformer models for Hindi news classification in PyTorch.\")."
+    },
+    {
+      "id": "G40",
+      "candidate": "q12",
+      "skill": "Natural Language Processing",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Natural Language Processing: listed in your Skills section only (\"Python, PyTorch, Natural Language Processing, Machine Learning, scikit-learn, Pandas, NumPy, Hugging Face Transformers\")."
+    },
+    {
+      "id": "G41",
+      "candidate": "q13",
+      "skill": "AWS",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "AWS: appears in your experience as DevOps Intern at Fictional SaaS Company (\"Provisioned AWS resources with Terraform.\")."
+    },
+    {
+      "id": "G42",
+      "candidate": "q13",
+      "skill": "CI/CD",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "CI/CD: related skill found: Jenkins, appears in your experience as DevOps Intern at Fictional SaaS Company (\"Wrote Jenkins and GitHub Actions pipelines that build and deploy Docker images to Kubernetes.\"). Counts as half a match."
+    },
+    {
+      "id": "G43",
+      "candidate": "q13",
+      "skill": "Bash",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Bash: listed in your Skills section only (\"AWS, Terraform, Kubernetes, Docker, Jenkins, GitHub Actions, Linux, Bash, Python, Git\")."
+    },
+    {
+      "id": "G44",
+      "candidate": "q14",
+      "skill": "Linux",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Linux: appears in your experience as IT Support Engineer at Fictional Hospital Group (\"Administered Linux and Windows servers and user accounts in Active Directory.\")."
+    },
+    {
+      "id": "G45",
+      "candidate": "q14",
+      "skill": "Computer Networks",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Computer Networks: listed in your Skills section only (\"Linux, Computer Networks, Bash, Windows Server, Active Directory, Troubleshooting\")."
+    },
+    {
+      "id": "G46",
+      "candidate": "q15",
+      "skill": "Kotlin",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Kotlin: appears in your project Expense Tracker App (\"Android app in Kotlin with Firebase sync and offline storage.\")."
+    },
+    {
+      "id": "G47",
+      "candidate": "q15",
+      "skill": "Android",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Android: appears in your project Expense Tracker App (\"Android app in Kotlin with Firebase sync and offline storage.\")."
+    },
+    {
+      "id": "G48",
+      "candidate": "q16",
+      "skill": "Postman",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Postman: appears in your experience as QA Engineer at Fictional Insurance Tech (\"Tested REST endpoints with Postman and logged defects in Jira.\")."
+    },
+    {
+      "id": "G49",
+      "candidate": "q16",
+      "skill": "Java",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "Java: appears in your experience as QA Engineer at Fictional Insurance Tech (\"Wrote and executed test cases for policy workflows; automated regression suites with Selenium and Java.\")."
+    },
+    {
+      "id": "G50",
+      "candidate": "q16",
+      "skill": "Agile",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "Agile: listed in your Skills section only (\"Selenium, Java, Manual Testing, Postman, SQL, Jira, Agile\")."
+    },
+    {
+      "id": "G51",
+      "candidate": "q17",
+      "skill": "C",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "C: listed in your Skills section only (\"Python, C, HTML\")."
+    },
+    {
+      "id": "G52",
+      "candidate": "q18",
+      "skill": "HTML",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "HTML: listed in your Skills section only (\"Python, Java, JavaScript, React, Node.js, Django, Spring Boot, AWS, Docker, Kubernetes, Machine Learning, TensorFlow, Power BI, SQL, Excel, Linux, HTML, CSS, Git\")."
+    },
+    {
+      "id": "G53",
+      "candidate": "q18",
+      "skill": "CSS",
+      "expected": "work",
+      "got": "work",
+      "problems": [],
+      "statement": "CSS: appears in your project Todo App (\"React and CSS todo list with local storage.\")."
+    },
+    {
+      "id": "G54",
+      "candidate": "q18",
+      "skill": "AWS",
+      "expected": "listed",
+      "got": "listed",
+      "problems": [],
+      "statement": "AWS: listed in your Skills section only (\"Python, Java, JavaScript, React, Node.js, Django, Spring Boot, AWS, Docker, Kubernetes, Machine Learning, TensorFlow, Power BI, SQL, Excel, Linux, HTML, CSS, Git\")."
+    }
+  ],
+  "audit": {
+    "matched": 708,
+    "strength": {
+      "work": 249,
+      "listed": 450,
+      "mentioned": 9
+    },
+    "strength_top5": {
+      "work": 138,
+      "listed": 157,
+      "mentioned": 9
+    },
+    "quote_does_not_name_skill": 0,
+    "candidate_text_quoted": 0,
+    "unaccepted_counted": 0
+  }
+}

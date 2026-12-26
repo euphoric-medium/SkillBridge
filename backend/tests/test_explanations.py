@@ -75,7 +75,13 @@ def test_matched_required_skill_quotes_resume_evidence():
     assert [r.text for r in java.resume_evidence] == [JAVA_LINE]
     assert [r.label for r in java.supporting_entries] == ["Backend Intern at Acme"]
     assert java.evidence_available
-    assert java.statement == (f'Java: written in your resume ("{JAVA_LINE}"). Also listed in: Backend Intern at Acme.')
+    # The experience line names Java, so it is quoted instead of the skills list (explanation-3).
+    assert java.evidence_strength == "work" and java.primary_evidence.entry_id == "exp-1"
+    assert java.statement == ('Java: appears in your experience as Backend Intern at Acme '
+                              '("Built REST services in Java with PostgreSQL.").')
+    sql = skill(e, "SQL")
+    assert sql.evidence_strength == "listed"
+    assert sql.statement == f'SQL: listed in your Skills section only ("{JAVA_LINE}").'
     assert "You have 2 of 2 required skills (100.0% coverage): Java and SQL." in e.statements
 
 
@@ -153,6 +159,9 @@ FORBIDDEN = re.compile(r"\b(probabilit(y|ies) of being (hired|selected)|chance|o
 def test_explanations_contain_only_grounded_information(listing):
     e, ranked, profile = one(listing)
     profile_evidence = {ev.text for s in profile.skills for ev in s.evidence}
+    # Quotes may also be description lines of entries taken from the resume.
+    resume_lines = profile_evidence | {line for e in [*profile.experience, *profile.projects]
+                                       if e.origin == "extracted" and not e.edited for line in e.description}
     profile_skill_keys = {s.name.lower() for s in profile.skills if s.provenance != "inferred"}
     job_skill_names = {s.name for s in listing.skills}
     labels = {"Backend Intern at Acme", "Shop App"}
@@ -169,7 +178,7 @@ def test_explanations_contain_only_grounded_information(listing):
         assert term.lower() in job_text  # really written in the job
     for line in e.statements:
         for quote in re.findall(r'"([^"]+)"', line):
-            assert quote in profile_evidence  # every quotation is a real resume line
+            assert quote in resume_lines  # every quotation is a real resume line
         if line != e.score_meaning:
             assert not FORBIDDEN.search(line), line
     assert e.score_meaning == "Relevance to the candidate's profile, not a probability of being hired."

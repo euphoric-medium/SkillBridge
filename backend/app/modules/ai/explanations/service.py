@@ -12,13 +12,34 @@ Rules:
   - If a matched skill has no stored resume line, the explanation says so.
   - A related match (PostgreSQL counted towards SQL) names its source skill and
     that skill's provenance; it is never described as the job skill being in
-    the resume. Resume lines from experience and projects are quoted before the
-    skills-list line, when both exist.
+    the resume.
   - Missing skills are described, never turned into advice (FR-GAP-04).
   - Scores are relevance, not a probability of being hired (FR-REC-05).
 
+Evidence selection (explanation-3). Each matched skill quotes ONE line, the
+strongest available, and says how strong it is:
+    work       a description line of an experience or project entry taken from
+               the resume and not edited by the candidate (experience first,
+               then projects, then document order)
+    mentioned  another resume line outside the Skills section, e.g. the summary
+    listed     only the Skills section names it
+    none       no resume line (added by the candidate, or nothing was stored)
+A line "names" a skill when it contains a catalogue alias of it. Outside the
+Skills section an ambiguous skill counts only by a safe alias or its exact
+spelling ("Excel"), and one- or two-letter names (C, R, Go) never count. This
+lookup only finds lines for skills the profile already has: it never adds a
+skill, so scores and rankings don't change. Entries the candidate added or
+edited are named as theirs and never quoted as resume text. An accepted
+suggestion quotes its source skill's line; a related match quotes the source
+skill's line. The golden set evaluation/quality_audit/evidence_gold.py pins
+these choices.
+
 Changing any template changes stored explanations, so bump EXPLANATION_VERSION.
+Stored explanation-2 results still load: the new fields have defaults.
 """
+
+import re
+from functools import lru_cache
 
 from collections.abc import Iterable
 from typing import Literal, Protocol
@@ -29,12 +50,15 @@ from app.modules.ai.embeddings.text import resume_text
 from app.modules.ai.ranking.service import SCORE_MEANING, RankedJob
 from app.modules.ai.skill_matching.service import MatchedSkill
 from app.modules.jobs.sample_jobs import NOTICE as SAMPLE_NOTICE
-from app.modules.profiles.schemas import SkillProvenance, StructuredProfile
-from app.modules.resumes.parsing.skill_catalog import skill_key
+from app.modules.profiles.schemas import Origin, SkillProvenance, StructuredProfile
+from app.modules.resumes.parsing.schemas import Evidence
+from app.modules.resumes.parsing.skill_catalog import AMBIGUOUS, SAFE_ALIASES, SKILLS, skill_key
 from app.modules.resumes.parsing.skills import find_skill_names
 from app.modules.resumes.parsing.text import strip_bullet
 
-EXPLANATION_VERSION = "explanation-2"
+EXPLANATION_VERSION = "explanation-3"
+EvidenceStrength = Literal["work", "mentioned", "listed", "none"]
+_STRENGTH_ORDER = ("work", "mentioned", "listed", "none")
 _TIE_DECIMALS = 6  # same tie rule as the ranking service
 
 PROVENANCE_LABELS = {
@@ -67,6 +91,19 @@ class EntryRef(BaseModel):
     section: Literal["experience", "project"]
     entry_id: str
     label: str  # built from the entry's own fields, e.g. "Backend Intern at Acme"
+    # Defaults describe explanation-2 results, which didn't record these.
+    origin: Origin = Origin.EXTRACTED  # "candidate": the candidate added this entry
+    edited: bool = False               # an extracted entry the candidate changed
+
+
+class PrimaryEvidence(BaseModel):
+    """The one resume line an explanation quotes for a skill."""
+
+    section: str                    # resume section, e.g. "experience", "projects", "summary", "skills"
+    text: str                       # the exact resume line, without its bullet mark
+    entry_id: str | None = None     # for work evidence: the entry it belongs to
+    entry_label: str | None = None
+    skill: str                      # the skill the line names (the source skill, when inferred or related)
 
 
 class SkillExplanation(BaseModel):
@@ -83,6 +120,9 @@ class SkillExplanation(BaseModel):
     inference_reason: str | None
     evidence_available: bool  # False: no resume line or profile entry supports it
     statement: str
+    # explanation-3. None in explanation-2 results, which quoted resume_evidence[0].
+    evidence_strength: EvidenceStrength | None = None
+    primary_evidence: PrimaryEvidence | None = None
 
 
 class ScoreComponent(BaseModel):
@@ -145,70 +185,166 @@ def _mentions(lines: Iterable[str]) -> set[str]:
     return {skill_key(name) for name in find_skill_names([line for line in lines if line], "experience")}
 
 
-def _entries_by_skill(profile: StructuredProfile) -> dict[str, list[EntryRef]]:
-    """Which experience/project entries list or mention each skill (by taxonomy key)."""
-    found: dict[str, list[EntryRef]] = {}
+@lru_cache(maxsize=4096)
+def _name_patterns(skill: str, prose: bool) -> tuple[re.Pattern, ...]:
+    """Patterns for the lines that name `skill` (see the module docstring)."""
+    canonical = next((name for name in SKILLS if skill_key(name) == skill_key(skill)), skill)
+    patterns = []
+    for alias in {canonical.lower(), *SKILLS.get(canonical, [])}:
+        if prose and canonical in AMBIGUOUS and alias not in SAFE_ALIASES:
+            if len(canonical) <= 2:
+                continue  # "C", "R", "Go": too easily a letter or a word
+            body, flags = re.escape(canonical), 0  # exact spelling only: "Excel", not "excel at"
+        else:
+            body, flags = re.escape(alias).replace(r"\ ", r"\s+"), re.IGNORECASE
+        patterns.append(re.compile(rf"(?<![A-Za-z0-9]){body}(?![A-Za-z0-9+#])", flags))
+    return tuple(patterns)
 
-    def add(keys: set[str], ref: EntryRef):
-        for key in keys:
-            found.setdefault(key, []).append(ref)
 
-    for e in profile.experience:
-        label = " at ".join(part for part in (e.title, e.organization) if part) or "An experience entry"
-        add({skill_key(s) for s in e.skills} | _mentions(e.description),
-            EntryRef(section="experience", entry_id=e.id, label=label))
-    for p in profile.projects:
-        add({skill_key(s) for s in p.technologies} | _mentions(p.description),
-            EntryRef(section="project", entry_id=p.id, label=p.name or "A project"))
+def _names(line: str, skill: str, section: str) -> bool:
+    return any(p.search(line) for p in _name_patterns(skill, section != "skills"))
+
+
+def _entry_label(entry) -> str:
+    if hasattr(entry, "technologies"):
+        return entry.name or "A project"
+    return " at ".join(part for part in (entry.title, entry.organization) if part) or "An experience entry"
+
+
+def _entries(profile: StructuredProfile):
+    """(resume section, EntryRef, entry) for every experience then project entry."""
+    for section, kind, items in (("experience", "experience", profile.experience),
+                                 ("projects", "project", profile.projects)):
+        for entry in items:
+            yield section, EntryRef(section=kind, entry_id=entry.id, label=_entry_label(entry),
+                                    origin=entry.origin, edited=entry.edited), entry
+
+
+def _supporting_entries(profile: StructuredProfile, skill: str) -> list[EntryRef]:
+    """Entries (of any origin) that list the skill or name it in their description."""
+    key = skill_key(skill)
+    found = []
+    for _, ref, entry in _entries(profile):
+        listed = getattr(entry, "technologies", None) or getattr(entry, "skills", None) or []
+        if key in {skill_key(s) for s in listed} or any(_names(line, skill, "experience")
+                                                        for line in entry.description if line):
+            found.append(ref)
     return found
 
 
-def _ordered_evidence(matched: MatchedSkill) -> list[EvidenceRef]:
-    """The stored resume lines, those from experience, projects etc. before the skills list.
-
-    A line where the skill was used says more than the line listing it. Only the
-    order changes: no line is added or dropped.
-    """
-    lines = [EvidenceRef(section=e.section, text=e.text) for e in matched.evidence]
+def _resume_lines(evidence: list[Evidence], profile: StructuredProfile) -> list[EvidenceRef]:
+    """Stored resume lines, non-Skills lines first, minus lines of entries the candidate edited."""
+    edited = {line for e in [*profile.experience, *profile.projects]
+              if e.edited and e.evidence for line in e.evidence.text.split("\n")}
+    lines = [EvidenceRef(section=e.section, text=e.text) for e in evidence if e.text not in edited]
     return sorted(lines, key=lambda line: line.section == "skills")  # stable sort
 
 
-def _provenance_phrase(matched: MatchedSkill, evidence: list[EvidenceRef]) -> str:
-    """How the candidate's own skill is known: "written in your resume ("…")", "added by you", ..."""
+def _summary_lines(profile: StructuredProfile) -> list[EvidenceRef]:
+    s = profile.summary
+    if s is None or s.origin != Origin.EXTRACTED or s.evidence is None:
+        return []
+    return [EvidenceRef(section=s.evidence.section, text=line) for line in s.evidence.text.split("\n") if line]
+
+
+def _select(skill: str, lines: list[EvidenceRef], profile: StructuredProfile) -> tuple[str, PrimaryEvidence | None]:
+    """The strongest resume line for a skill the candidate has: (strength, line)."""
+    for section, ref, entry in _entries(profile):
+        if entry.origin != Origin.EXTRACTED or entry.edited:
+            continue  # the candidate's own words are not resume evidence
+        for line in entry.description:
+            if line and _names(line, skill, section):
+                return "work", PrimaryEvidence(section=section, text=line, entry_id=ref.entry_id,
+                                               entry_label=ref.label, skill=skill)
+    others = [line for line in [*_summary_lines(profile), *lines]
+              if line.section != "skills" and _names(strip_bullet(line.text), skill, line.section)]
+    if others:
+        return "mentioned", PrimaryEvidence(section=others[0].section, text=strip_bullet(others[0].text), skill=skill)
+    listed = [line for line in lines if line.section == "skills"]
+    if listed:
+        return "listed", PrimaryEvidence(section="skills", text=strip_bullet(listed[0].text), skill=skill)
+    return "none", None
+
+
+def _choose(matched: MatchedSkill, lines: list[EvidenceRef], profile: StructuredProfile):
+    """Strength and line for a matched skill, by its provenance (an accepted suggestion quotes its source)."""
+    if matched.provenance == SkillProvenance.CANDIDATE_ADDED:
+        return "none", None
+    if matched.provenance == SkillProvenance.INFERRED_ACCEPTED:
+        best = ("none", None)
+        for source in matched.inferred_from:
+            source_lines = [line for line in lines if _names(strip_bullet(line.text), source, line.section)]
+            choice = _select(source, source_lines, profile)
+            if _STRENGTH_ORDER.index(choice[0]) < _STRENGTH_ORDER.index(best[0]):
+                best = choice
+        return best
+    return _select(matched.candidate_skill, lines, profile)
+
+
+_WHERE = {"summary": "your summary", "certifications": "your certifications", "header": "the top of your resume"}
+
+
+def _evidence_phrase(strength: str, primary: PrimaryEvidence | None) -> str | None:
+    """Where the line is, and the line: "appears in your project X ("…")"."""
+    if primary is None:
+        return None
+    quote = f'("{primary.text}")'
+    if strength == "work":
+        if primary.section == "experience":
+            place = ("your experience" if primary.entry_label == "An experience entry"
+                     else f"your experience as {primary.entry_label}")
+        else:
+            place = "a project" if primary.entry_label == "A project" else f"your project {primary.entry_label}"
+        return f"appears in {place} {quote}"
+    if strength == "mentioned":
+        where = _WHERE.get(primary.section, "your resume")
+        return f"named in {where} {quote}, not in any experience or project entry"
+    return f"listed in your Skills section only {quote}"
+
+
+def _provenance_phrase(matched: MatchedSkill, strength: str, primary: PrimaryEvidence | None) -> str:
+    """How the candidate's own skill is known, with the line that shows it."""
     if matched.provenance == SkillProvenance.EXPLICIT:
-        if evidence:
-            return f'written in your resume ("{strip_bullet(evidence[0].text)}")'
-        return "an explicit skill in your profile, but no supporting resume line was stored"
+        return (_evidence_phrase(strength, primary)
+                or "an explicit skill in your profile, but no supporting resume line was stored")
     if matched.provenance == SkillProvenance.INFERRED_ACCEPTED:
         source = f" from {_list(matched.inferred_from)}" if matched.inferred_from else ""
         reason = f" ({matched.reason.rstrip('.')})" if matched.reason else ""
-        return f"suggested{source}{reason} and accepted by you"
+        text = f"suggested{source}{reason} and accepted by you"
+        phrase = _evidence_phrase(strength, primary)
+        return text + (f"; {primary.skill} {phrase}" if phrase else "")
     return "added by you during profile review; it was not taken from your resume"
 
 
-def _skill(matched: MatchedSkill, entries: dict[str, list[EntryRef]]) -> SkillExplanation:
-    evidence = _ordered_evidence(matched)
-    supporting = entries.get(skill_key(matched.candidate_skill), [])
+def _skill(matched: MatchedSkill, profile: StructuredProfile) -> SkillExplanation:
+    evidence = _resume_lines(matched.evidence, profile)
+    strength, primary = _choose(matched, evidence, profile)
+    supporting = _supporting_entries(profile, matched.candidate_skill)
     name = matched.skill
     related = matched.match_type == "related"
     if related:
         statement = (f"{name}: related skill found: {matched.candidate_skill}, "
-                     f"{_provenance_phrase(matched, evidence)}. Counts as half a match.")
+                     f"{_provenance_phrase(matched, strength, primary)}. Counts as half a match.")
         if matched.pending_suggestion:
             statement += (f" {name} itself was suggested from your resume but not accepted; "
                           "accepting it would count it in full.")
     else:
-        statement = f"{name}: {_provenance_phrase(matched, evidence)}."
-    if supporting:
-        statement += f" Also listed in: {_list(e.label for e in supporting)}."
+        statement = f"{name}: {_provenance_phrase(matched, strength, primary)}."
+    quoted = primary.entry_id if primary else None
+    resume_entries = [e for e in supporting if e.origin == Origin.EXTRACTED and not e.edited and e.entry_id != quoted]
+    own_entries = [e for e in supporting if e.origin == Origin.CANDIDATE or e.edited]
+    if resume_entries:
+        statement += f" Also in: {_list(e.label for e in resume_entries)}."
+    if own_entries:
+        statement += f" Also in entries you added or edited: {_list(e.label for e in own_entries)}."
     labels = RELATED_PROVENANCE_LABELS if related else PROVENANCE_LABELS
     return SkillExplanation(
         skill=name, candidate_skill=matched.candidate_skill, provenance=matched.provenance,
         provenance_label=labels[matched.provenance], match_type=matched.match_type, credit=matched.credit,
         resume_evidence=evidence,
         supporting_entries=supporting, inferred_from=matched.inferred_from,
-        inference_reason=matched.reason, evidence_available=bool(evidence or supporting),
-        statement=statement,
+        inference_reason=matched.reason, evidence_available=bool(primary or supporting),
+        statement=statement, evidence_strength=strength, primary_evidence=primary,
     )
 
 
@@ -243,7 +379,6 @@ def explain(ranked: list[RankedJob], profile: StructuredProfile,
             jobs_by_id: dict[str, _JobLike]) -> dict[str, MatchExplanation]:
     """One explanation per ranked job, keyed by job id."""
     total = len(ranked)
-    entries = _entries_by_skill(profile)
     profile_terms = _mentions(resume_text(profile).splitlines())
     semantic_order = sorted(ranked, key=lambda r: (-round(r.semantic_score, _TIE_DECIMALS), r.rank))
     semantic_rank = {r.job_id: position for position, r in enumerate(semantic_order, start=1)}
@@ -284,8 +419,8 @@ def explain(ranked: list[RankedJob], profile: StructuredProfile,
                               f"({_fmt(r.semantic_score)}/100).")
 
         # Skills.
-        matched_required = [_skill(m, entries) for m in r.matched_required]
-        matched_preferred = [_skill(m, entries) for m in r.matched_preferred]
+        matched_required = [_skill(m, profile) for m in r.matched_required]
+        matched_preferred = [_skill(m, profile) for m in r.matched_preferred]
         if r.skill_component_available:
             statements += _skill_statements("required", r.matched_required, r.missing_required, r.required_coverage)
             statements += _skill_statements("preferred", r.matched_preferred, r.missing_preferred,

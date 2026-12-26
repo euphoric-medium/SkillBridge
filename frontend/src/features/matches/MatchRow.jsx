@@ -5,7 +5,19 @@ import { Link } from "react-router";
 import { EVIDENCE } from "@/components/SkillChip/SkillChip";
 import { employmentLabel, experienceLabel, placeLabel } from "@/features/jobs/jobDisplay";
 import { cx } from "@/lib/cx";
-import { SCORE_HELP, TIER_LABELS, breakdownStatement, coverage, evidenceRows, isRelated, quoteLine, scoreNumber } from "./matchDisplay";
+import {
+  SCORE_HELP,
+  TIER_LABELS,
+  breakdownStatement,
+  coverage,
+  entryGroups,
+  evidenceRows,
+  isRelated,
+  otherLines,
+  quoteLine,
+  scoreNumber,
+  strengthLabel,
+} from "./matchDisplay";
 import styles from "./MatchRow.module.css";
 
 /** The overall score (S4 without a category: the backend defines none yet), with its help text. */
@@ -75,11 +87,45 @@ function SkillLine({ label, matched, missing }) {
   );
 }
 
+function Quote({ line }) {
+  return (
+    <blockquote className={styles.quote}>
+      &ldquo;{quoteLine(line.text)}&rdquo; <span className={styles.section}>· {line.section}</span>
+    </blockquote>
+  );
+}
+
+/** explanation-3: one quoted line with its strength in words; other stored lines behind a disclosure. */
+function SelectedEvidence({ s }) {
+  const label = strengthLabel(s);
+  const others = otherLines(s);
+  const entries = entryGroups(s);
+  return (
+    <>
+      {label && <p className={styles.strength}>{label}</p>}
+      {s.primary_evidence && <blockquote className={styles.quote}>&ldquo;{s.primary_evidence.text}&rdquo;</blockquote>}
+      {others.length > 0 && (
+        <details className={styles.more}>
+          <summary>Other resume lines ({others.length})</summary>
+          {others.map((line, i) => (
+            <Quote key={i} line={line} />
+          ))}
+        </details>
+      )}
+      {entries.resume.length > 0 && <p className={styles.entries}>Also in: {entries.resume.map((e) => e.label).join("; ")}</p>}
+      {entries.own.length > 0 && (
+        <p className={styles.entries}>Also in entries you added or edited: {entries.own.map((e) => e.label).join("; ")}</p>
+      )}
+    </>
+  );
+}
+
 function Evidence({ row }) {
   if (!row.matched) return <span className={styles.notInProfile}>Not in your profile</span>;
   const s = row.explanation;
   const evidence = EVIDENCE[s.provenance];
   const Icon = evidence?.icon;
+  const selected = Boolean(s.evidence_strength); // explanation-3 and later
   return (
     <div className={styles.evidence}>
       <p className={styles.provenance}>
@@ -87,12 +133,9 @@ function Evidence({ row }) {
         {s.provenance_label}
         {s.candidate_skill !== s.skill && <> (as &ldquo;{s.candidate_skill}&rdquo;)</>}
       </p>
-      {s.resume_evidence.map((line, i) => (
-        <blockquote key={i} className={styles.quote}>
-          &ldquo;{quoteLine(line.text)}&rdquo; <span className={styles.section}>· {line.section}</span>
-        </blockquote>
-      ))}
-      {s.supporting_entries.length > 0 && (
+      {selected && <SelectedEvidence s={s} />}
+      {!selected && s.resume_evidence.map((line, i) => <Quote key={i} line={line} />)}
+      {!selected && s.supporting_entries.length > 0 && (
         <p className={styles.entries}>Also in: {s.supporting_entries.map((e) => e.label).join("; ")}</p>
       )}
       {s.inferred_from.length > 0 && (

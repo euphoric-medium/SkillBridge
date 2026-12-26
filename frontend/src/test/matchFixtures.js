@@ -30,6 +30,14 @@ export const related = (skill, source, line, section = "experience") => ({
   statement: `${skill}: related skill found: ${source}, written in your resume. Counts as half a match.`,
 });
 
+/** explanation-3 fields on a skill explanation: the chosen line, its strength, and entries with their origin. */
+export const selected = (s, strength, primary, supporting = []) => ({
+  ...s,
+  evidence_strength: strength,
+  primary_evidence: primary && { entry_id: null, entry_label: null, skill: s.candidate_skill, ...primary },
+  supporting_entries: supporting.map((e) => ({ section: "project", origin: "extracted", edited: false, ...e })),
+});
+
 /** One result in the backend's MatchResultOut shape (values as the real API returns them). */
 export function result(rank, { score = 80, jobOverrides = {}, ...overrides } = {}) {
   const matchedRequired = overrides.matched_required ?? [explicit("Python", "• Built REST APIs in Python."), explicit("SQL", "Languages: Java, SQL", "skills")];

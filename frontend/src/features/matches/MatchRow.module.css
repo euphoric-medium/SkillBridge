@@ -314,8 +314,21 @@
 }
 
 .section,
-.entries {
+.entries,
+.strength {
   color: var(--color-text-muted);
+}
+
+/* explanation-3: stored lines beyond the quoted one, closed by default. */
+.more {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.more > summary {
+  width: fit-content;
+  color: var(--color-text-muted);
+  cursor: pointer;
 }
 
 .uncounted {

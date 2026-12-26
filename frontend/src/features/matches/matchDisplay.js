@@ -77,3 +77,40 @@ export const breakdownStatement = (explanation) =>
 
 /** Resume lines keep their bullet characters in the evidence; drop them for quoting. */
 export const quoteLine = (text) => text.replace(/^\s*[•\-*–]\s*/, "");
+
+const PLACES = { summary: "summary", certifications: "certifications", header: "resume heading" };
+
+/**
+ * explanation-3: where the quoted line comes from, in words ("Appears in your project: Shop App").
+ * Null for explanation-2 results, which have no evidence_strength, and when nothing is quoted.
+ * For an accepted suggestion or a related match the line names the source skill, so the label says so.
+ */
+export function strengthLabel(s) {
+  const p = s.primary_evidence;
+  if (!s.evidence_strength || !p) return null;
+  const own = p.skill === s.skill || p.skill === s.candidate_skill;
+  const subject = (verb, is = "") => (own ? verb.charAt(0).toUpperCase() + verb.slice(1) : `${p.skill} ${is}${verb}`);
+  if (s.evidence_strength === "work") {
+    const where = p.section === "experience" ? "your experience" : "your project";
+    return `${subject("appears")} in ${where}${p.entry_label ? `: ${p.entry_label}` : ""}`;
+  }
+  if (s.evidence_strength === "mentioned") {
+    return `${subject("named", "is ")} in your ${PLACES[p.section] ?? "resume"}, not in any experience or project entry`;
+  }
+  return `${subject("listed", "is ")} in your Skills section only`;
+}
+
+/** explanation-3: stored resume lines other than the quoted one. */
+export const otherLines = (s) =>
+  s.primary_evidence ? s.resume_evidence.filter((line) => quoteLine(line.text) !== s.primary_evidence.text) : s.resume_evidence;
+
+/** explanation-3: entries from the resume (other than the quoted one), and entries the candidate added or edited. */
+export function entryGroups(s) {
+  const quoted = s.primary_evidence?.entry_id;
+  const entries = s.supporting_entries ?? [];
+  const own = (e) => e.origin === "candidate" || e.edited;
+  return {
+    resume: entries.filter((e) => !own(e) && e.entry_id !== quoted),
+    own: entries.filter(own),
+  };
+}
