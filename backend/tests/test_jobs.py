@@ -11,6 +11,8 @@ from app.modules.jobs import seed, service
 from app.modules.jobs.models import Job, JobSkill
 from app.modules.jobs.sample_jobs import SAMPLE_JOBS
 from app.modules.jobs.schemas import JobIn
+from app.modules.resumes.parsing.skill_catalog import SKILLS, skill_key
+from tests.test_embeddings import real  # noqa: F401  (a fixture)
 
 SOURCE = "test source"
 DESCRIPTION = "A test listing with enough words in its description to pass validation easily."
@@ -345,12 +347,12 @@ def test_deleting_job_deletes_its_skills(db_jobs, add_job):
 
 def test_seed_is_idempotent_and_marked_as_sample(db_jobs):
     created, updated = seed.seed_sample_jobs(db_jobs)
-    assert created + updated == len(SAMPLE_JOBS) == 20
+    assert created + updated == len(SAMPLE_JOBS) == 32
     ids = set(db_jobs.scalars(select(Job.id).where(Job.source_name == seed.SAMPLE_SOURCE)))
 
-    assert seed.seed_sample_jobs(db_jobs) == (0, 20)
+    assert seed.seed_sample_jobs(db_jobs) == (0, 32)
     jobs = db_jobs.scalars(select(Job).where(Job.source_name == seed.SAMPLE_SOURCE)).all()
-    assert {j.id for j in jobs} == ids and len(jobs) == 20
+    assert {j.id for j in jobs} == ids and len(jobs) == 32
     for job in jobs:
         assert job.is_sample and job.status == "active"
         assert job.company_name.endswith("(Sample)")
@@ -363,3 +365,34 @@ def test_seed_refuses_in_production(monkeypatch):
     monkeypatch.setattr(seed, "get_settings", lambda: SimpleNamespace(app_env="production"))
     monkeypatch.setattr(seed, "_session_factory", lambda: pytest.fail("must not open a session"))
     assert seed.main() == 1
+
+
+# ---------- the sample catalogue itself ----------
+
+def test_sample_ids_are_unique_and_in_order():
+    assert [j["external_id"] for j in SAMPLE_JOBS] == [f"sample-{n:03d}" for n in range(1, len(SAMPLE_JOBS) + 1)]
+
+
+ADDED = [j for j in SAMPLE_JOBS if j["external_id"] >= "sample-021"]
+
+
+@pytest.mark.parametrize("job", ADDED, ids=lambda j: j["external_id"])
+def test_added_jobs_only_ask_for_skills_a_resume_can_show(job):
+    """Every skill of the added jobs is in the parser's catalogue, so an extracted resume skill can match it."""
+    names = [s["name"] for s in job["skills"]]
+    assert set(names) <= set(SKILLS), set(names) - set(SKILLS)
+    assert len({skill_key(n) for n in names}) == len(names)  # no skill twice
+    assert sum(s["importance"] == "required" for s in job["skills"]) >= 3
+
+
+def test_titles_are_distinct():
+    titles = [j["title"] for j in SAMPLE_JOBS]
+    assert len(set(titles)) == len(titles)
+
+
+def test_every_sample_job_fits_the_model_window(real):  # noqa: F811
+    """The model reads 256 tokens; a job text past that would lose the end of its description."""
+    jobs = [SimpleNamespace(title=j["title"], description=j["description"],
+                            skills=[SimpleNamespace(**s) for s in j["skills"]]) for j in SAMPLE_JOBS]
+    truncated = [j["external_id"] for j, e in zip(SAMPLE_JOBS, real.embed_jobs(jobs)) if e.truncated]
+    assert truncated == []

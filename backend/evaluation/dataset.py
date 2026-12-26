@@ -33,6 +33,12 @@ from app.modules.profiles.schemas import (
 )
 
 DATASET_VERSION = "dev-eval-1"
+
+# The jobs the labels were written for. The sample catalogue has grown since (sample-021 on):
+# those jobs have no labels here, and counting them as label 0 ("not relevant") would be wrong,
+# so both datasets keep ranking against these 20. Label the new jobs in a new dataset version.
+EVALUATION_JOB_IDS = tuple(f"sample-{n:03d}" for n in range(1, 21))
+EVALUATION_JOBS = [j for j in SAMPLE_JOBS if j["external_id"] in EVALUATION_JOB_IDS]
 RELEVANT_THRESHOLD = 2  # a job is "relevant" for Precision/Recall when its label is >= 2
 
 LIMITATIONS = [
@@ -180,9 +186,9 @@ CANDIDATES: list[Candidate] = [
 
 
 def jobs() -> list[SimpleNamespace]:
-    """The sample catalogue as plain objects (id = external_id), in catalogue order."""
+    """The evaluation catalogue as plain objects (id = external_id), in catalogue order."""
     return [SimpleNamespace(id=j["external_id"], title=j["title"], description=j["description"],
-                            skills=[SimpleNamespace(**s) for s in j["skills"]]) for j in SAMPLE_JOBS]
+                            skills=[SimpleNamespace(**s) for s in j["skills"]]) for j in EVALUATION_JOBS]
 
 
 def label(candidate: Candidate, job_id: str) -> int:
@@ -195,6 +201,6 @@ def fingerprint() -> str:
         "version": DATASET_VERSION,
         "candidates": [{"id": c.id, "profile": c.profile.model_dump(mode="json"), "labels": c.labels}
                        for c in CANDIDATES],
-        "jobs": SAMPLE_JOBS,
+        "jobs": EVALUATION_JOBS,
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()

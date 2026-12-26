@@ -24,7 +24,7 @@ The backend is a FastAPI app on PostgreSQL. It handles accounts and sign-in, res
 
 The frontend is React with Vite. So far it has sign-in, registration and session handling. The resume, profile review and matches screens are designed (see the design doc below) but not built yet.
 
-The job catalogue is currently 20 sample listings with fictional companies, flagged as samples in the API. Loading real jobs from an external provider is planned but not started; no provider has been chosen.
+The job catalogue is currently 32 sample listings with fictional companies, flagged as samples in the API. Loading real jobs from an external provider is planned but not started; no provider has been chosen.
 
 ## Running it locally
 
@@ -38,7 +38,7 @@ python -m venv .venv
 .venv/bin/pip install -r requirements-dev.txt
 cp .env.example .env          # then fill in DATABASE_URL and SECRET_KEY
 .venv/bin/python -m alembic upgrade head
-.venv/bin/python -m app.modules.jobs.seed                # the 20 sample jobs
+.venv/bin/python -m app.modules.jobs.seed                # the 32 sample jobs
 .venv/bin/python -m app.modules.ai.embeddings.download   # model weights, about 90 MB, once
 .venv/bin/uvicorn app.main:app --reload
 ```

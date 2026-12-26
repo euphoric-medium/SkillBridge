@@ -67,7 +67,15 @@ def test_k_must_be_positive(metric):
 
 # ---- dataset integrity ----
 
-JOB_IDS = {j["external_id"] for j in SAMPLE_JOBS}
+JOB_IDS = {j["external_id"] for j in dataset.EVALUATION_JOBS}
+
+
+def test_evaluation_catalogue_is_the_twenty_labelled_jobs():
+    """Jobs added to the sample catalogue later have no labels, so they stay out of evaluation."""
+    assert [j["external_id"] for j in dataset.EVALUATION_JOBS] == [f"sample-{n:03d}" for n in range(1, 21)]
+    assert dataset.EVALUATION_JOBS == SAMPLE_JOBS[:20]  # unchanged and in catalogue order
+    assert len(SAMPLE_JOBS) > len(dataset.EVALUATION_JOBS)
+    assert [j.id for j in dataset.jobs()] == list(dataset.EVALUATION_JOB_IDS)
 
 
 def test_dataset_size_and_unique_ids():
@@ -167,7 +175,7 @@ def test_evaluation_reports_every_metric_and_query(fake_results):
     assert len(fake_results["per_query"]) == len(dataset.CANDIDATES)
     assert all(0.0 <= value <= 1.0 for q in fake_results["per_query"]
                for a in APPROACHES for value in q["metrics"][a].values())
-    assert fake_results["dataset"]["judgements"] == len(dataset.CANDIDATES) * len(SAMPLE_JOBS)
+    assert fake_results["dataset"]["judgements"] == len(dataset.CANDIDATES) * len(dataset.EVALUATION_JOBS)
     assert fake_results["dataset"]["fingerprint"] == dataset.fingerprint()
     assert fake_results["limitations"] and fake_results["observations"]
 

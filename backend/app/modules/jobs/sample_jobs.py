@@ -150,4 +150,111 @@ SAMPLE_JOBS = [
          "alerts, check systems against our hardening checklist and help write incident reports. Suitable "
          "for recent graduates studying for a security certification.",
          ["Linux", "Computer Networks"], ["Python", "Bash"], 4),
+
+    # Added with the catalogue expansion: role families the first 20 jobs didn't cover
+    # (mobile, QA, .NET, PHP, Go, data science, computer vision, UI/UX, IT support, Azure, embedded).
+    _job("sample-021", "Android Developer (Kotlin)", "Khetwise Agritech", "Indore, Madhya Pradesh",
+         "software_development", "full_time", "fresher",
+         "Khetwise gives farmers crop prices, weather alerts and advice in Hindi and Marathi. Most of our "
+         "users have entry-level Android phones and patchy 3G, so the app has to stay small and keep "
+         "working offline.\n\n"
+         "- Build new screens in Kotlin and connect them to our REST APIs\n"
+         "- Cache data on the device so key features work without a connection\n"
+         "- Fix crashes reported from the field and keep the app size under 15 MB\n\n"
+         "We expect one published app, college project or open-source contribution you can walk us through.",
+         ["Kotlin", "Android", "REST APIs", "Git"], ["Firebase", "SQLite", "Unit Testing"], 3),
+    _job("sample-022", "Flutter Developer Intern", "Gharkul Living", None,
+         "software_development", "internship", "internship",
+         "Gharkul runs an app that housing societies use for visitor entry, maintenance payments and "
+         "notices. As a remote intern for four months, you will build Flutter screens shared by our "
+         "Android and iOS apps, wire them to Firebase, and turn Figma mock-ups into working layouts. "
+         "You will pair with a senior developer twice a week. Stipend paid monthly; open to students "
+         "anywhere in India.",
+         ["Flutter", "Dart", "Git"], ["Firebase", "REST APIs", "Figma"], 6, remote=True),
+    _job("sample-023", "QA Engineer (Test Automation)", "Ledgerline Software", "Ahmedabad, Gujarat",
+         "software_development", "full_time", "fresher",
+         "Our accounting software is used by 4,000 chartered-accountant firms, and a wrong figure in a tax "
+         "report is a serious bug. You will join a five-person QA team that tests every release.\n\n"
+         "- Write and run test cases for new features, then automate the stable ones with Selenium and Java\n"
+         "- Test our APIs with Postman and check results directly in the database with SQL\n"
+         "- Log clear, reproducible defects in Jira and retest fixes before release\n\n"
+         "Manual testing experience from an internship or college project counts. You do not need prior "
+         "automation experience; we train you on our framework.",
+         ["Java", "Postman", "SQL"], ["Unit Testing", "Jira", "Agile", "CI/CD", "Git"], 4),
+    _job("sample-024", ".NET Developer (C#)", "Suraksha General Insurance", "Mumbai, Maharashtra",
+         "backend_development", "full_time", "fresher",
+         "Work on the claims system our branch staff use to register, assess and settle motor and health "
+         "insurance claims. The system is built on ASP.NET Core with SQL Server and is moving to Azure "
+         "this year. You will add features to the claims APIs, write stored procedures and queries, and "
+         "cover your code with unit tests. Graduates who know C# and object-oriented design well are "
+         "preferred over those who have used many frameworks briefly.",
+         ["C#", ".NET", "SQL", "Object-Oriented Programming"], ["Microsoft Azure", "Unit Testing", "Git"], 8),
+    _job("sample-025", "PHP Developer (Laravel)", "Pinkcity Web Studio", "Jaipur, Rajasthan",
+         "backend_development", "full_time", "entry_level",
+         "We are a twelve-person studio that builds booking sites, online stores and admin panels for "
+         "hotels, schools and shops across Rajasthan. Projects are small and fast: you might ship two in "
+         "a month. You will build Laravel back ends with MySQL, write the JavaScript that makes forms and "
+         "admin screens work, and deploy to Linux servers. Clients call us directly, so clear Hindi or "
+         "English communication matters. Up to two years of experience, including freelance work.",
+         ["PHP", "Laravel", "MySQL", "JavaScript"], ["Git", "REST APIs", "Linux"], 2),
+    _job("sample-026", "Backend Developer (Go)", "Raahi Freight", "Gurugram, Haryana",
+         "backend_development", "full_time", "entry_level",
+         "Raahi matches truck owners with loads across North India. Our tracking service receives a GPS "
+         "ping from every truck every thirty seconds, and it is written in Go.\n\n"
+         "- Add endpoints to our Go services and design the PostgreSQL tables behind them\n"
+         "- Package services with Docker and read logs and metrics when something slows down\n"
+         "- Review code with the team and write tests for the parts you change\n\n"
+         "Experience with Go from projects is enough; strong backend work in another language and a "
+         "willingness to learn Go also qualify.",
+         ["Go", "REST APIs", "PostgreSQL", "Docker"], ["Redis", "Kubernetes", "GitHub Actions"], 5),
+    _job("sample-027", "Junior Data Scientist", "Annapurna Foods", "Bengaluru, Karnataka",
+         "data_analytics_engineering", "full_time", "entry_level",
+         "Annapurna supplies packaged snacks to 9,000 kirana stores. Wrong forecasts mean either stock-outs "
+         "or stale stock, and both cost money. You will work with the supply-chain team on demand "
+         "forecasts and promotion analysis: pull data with SQL, explore and model it in Python with "
+         "Pandas, test whether a promotion really changed sales, and explain results to managers who are "
+         "not statisticians. A degree or coursework in statistics, economics or engineering is expected; "
+         "up to two years of experience.",
+         ["Python", "Pandas", "SQL", "Data Analysis"], ["scikit-learn", "Matplotlib", "R"], 9),
+    _job("sample-028", "Computer Vision Engineer", "Drishti Inspection Systems", "Coimbatore, Tamil Nadu",
+         "ai_ml", "full_time", "entry_level",
+         "We build camera systems that spot defects in castings and machined parts on factory lines. Our "
+         "models run on small edge devices beside the conveyor, so speed matters as much as accuracy.\n\n"
+         "- Collect and label images on customer sites, sometimes with travel\n"
+         "- Train and compare detection and classification models\n"
+         "- Make models fast enough to run on the edge device, and measure false rejects honestly\n\n"
+         "A final-year project or internship in computer vision is expected.",
+         ["Python", "Computer Vision", "Deep Learning", "NumPy"], ["TensorFlow", "PyTorch", "Docker"], 7),
+    _job("sample-029", "UI/UX Engineer", "Coral Learning", "Bengaluru, Karnataka",
+         "frontend_development", "full_time", "fresher",
+         "Sit between our designers and developers. You will design screens in Figma for school students "
+         "and their parents, test them with real users in short sessions, and build the agreed designs as "
+         "clean, accessible HTML and CSS for our component library. Many of our users read in a second "
+         "language, so plain wording and clear layouts are part of the job. Please share a portfolio that "
+         "shows your process, not only final screens.",
+         ["Figma", "HTML", "CSS"], ["JavaScript", "Tailwind CSS", "Vue.js"], 10),
+    _job("sample-030", "IT Support Engineer", "Sanjeevani Hospitals", "Lucknow, Uttar Pradesh",
+         "cloud_devops", "full_time", "fresher",
+         "Keep 600 staff across three hospitals working. You will set up and repair Windows and Linux "
+         "machines, fix network and printer problems, manage user accounts and email, and answer support "
+         "tickets on a rotating shift that includes some weekends. Hospital systems cannot wait, so calm "
+         "troubleshooting and clear notes for the next shift matter. Freshers with a diploma or degree and "
+         "hands-on hardware or networking experience are welcome; CCNA or CompTIA A+ study is a plus.",
+         ["Linux", "Computer Networks", "Operating Systems"], ["Bash", "Microsoft Azure", "Jira"], 2),
+    _job("sample-031", "Cloud Engineer Trainee (Azure)", "Northstar IT Services", "Bhubaneswar, Odisha",
+         "cloud_devops", "full_time", "fresher",
+         "Join a team that moves our clients' office applications and databases from their own servers to "
+         "Microsoft Azure. After eight weeks of paid training and the AZ-900 exam, you will create virtual "
+         "machines and networks, write Bash scripts for routine tasks, and help troubleshoot "
+         "connectivity during migrations. Later you will start writing infrastructure code. You need solid "
+         "Linux basics and a good grasp of IP addressing and subnets.",
+         ["Microsoft Azure", "Linux", "Computer Networks", "Bash"], ["Terraform", "Docker", "Git"], 11),
+    _job("sample-032", "Embedded Software Engineer (C/C++)", "Volta Motors", "Pune, Maharashtra",
+         "software_development", "full_time", "fresher",
+         "Write the firmware that runs battery management and motor control in our electric scooters. You "
+         "will work in C and C++ on microcontrollers, read datasheets and schematics, debug on real "
+         "hardware with oscilloscopes and logic analysers, and write test scripts in Python. Electronics, "
+         "electrical and computer science graduates are all welcome; what matters is a project where you "
+         "programmed real hardware.",
+         ["C", "C++", "Data Structures and Algorithms", "Operating Systems"], ["Python", "Linux", "Git"], 4),
 ]

@@ -1,6 +1,6 @@
 # Deploying SkillBridge
 
-This guide puts SkillBridge on a single Linux server as a demo. People can register, upload a resume, review and confirm their profile, and match it against the 20 sample job listings, each of which the API flags as `is_sample`.
+This guide puts SkillBridge on a single Linux server as a demo. People can register, upload a resume, review and confirm their profile, and match it against the 32 sample job listings, each of which the API flags as `is_sample`.
 
 It's worth reading the whole thing once before you start.
 
@@ -99,7 +99,7 @@ Run these from `/opt/skillbridge/app/backend` as the `skillbridge` user, with th
 ```sh
 .venv/bin/python -m alembic upgrade head                 # create or upgrade the tables
 .venv/bin/python -m app.modules.ai.embeddings.download   # fetch the pinned model once (~90 MB)
-.venv/bin/python -m app.modules.jobs.seed                # load the 20 sample jobs (safe to repeat)
+.venv/bin/python -m app.modules.jobs.seed                # load the 32 sample jobs (safe to repeat)
 ```
 
 The download command always fetches the model, even when `EMBEDDING_ALLOW_DOWNLOAD=false`; that is its purpose. After it runs, the API never needs internet access.
@@ -147,7 +147,7 @@ journalctl -u skillbridge-api -f      # logs
 
 Choose the number of workers from memory (section 2), since each one loads the model separately. Resume reading runs as a background task inside whichever worker received the upload, and matching runs inside the request itself.
 
-The first match on each worker also loads the model, which takes about a second on the development machine (longer on a slow CPU). A matching run over the 20 sample jobs then takes a few seconds.
+The first match on each worker also loads the model, which takes about a second on the development machine (longer on a slow CPU). A matching run over the 32 sample jobs then takes a few seconds.
 
 Logs go to the journal with a timestamp, level and module on each line. They never contain resume text.
 
@@ -255,7 +255,7 @@ Then, in a browser on `https://<your domain>`, go through the whole journey with
 2. Upload a resume.
 3. Wait for it to be read.
 4. Confirm the profile.
-5. Run matching. Expect 20 results, all sample jobs.
+5. Run matching. Expect 32 results, all sample jobs.
 
 ## 9. Backups
 
