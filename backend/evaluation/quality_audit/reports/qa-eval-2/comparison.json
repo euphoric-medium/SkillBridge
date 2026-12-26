@@ -1,0 +1,3249 @@
+{
+  "dataset": "qa-eval-2",
+  "verification": {
+    "candidates": true,
+    "same_candidates_as_qa_eval_1": true,
+    "jobs_20": true,
+    "jobs_32": true,
+    "qa_eval_1_labels_unchanged": true,
+    "new_labels_44": true,
+    "labels_reference_catalogue_jobs": true,
+    "labels_in_range": true,
+    "candidate_count": 18,
+    "labelled_pairs_20": 91,
+    "labelled_pairs_32": 135,
+    "new_labelled_pairs": 44,
+    "pairs_32": 576
+  },
+  "wins_ties_regressions": {
+    "P@5": {
+      "wins": 15,
+      "ties": 3,
+      "regressions": 0
+    },
+    "R@5": {
+      "wins": 1,
+      "ties": 12,
+      "regressions": 5
+    },
+    "NDCG@5": {
+      "wins": 7,
+      "ties": 3,
+      "regressions": 8
+    }
+  },
+  "match_quality": {
+    "version": "quality-1 (strong: all required skills and semantic 60+; partial: a third of required skills and semantic 52.5+; uncalibrated)",
+    "before": {
+      "cases": 54,
+      "correct": 39,
+      "strong_vs_not_correct": 52,
+      "guards": {
+        "none_classed_strong": 0,
+        "strong_classed_none": 0
+      },
+      "confusion": {
+        "strong->strong": 12,
+        "strong->partial": 2,
+        "strong->none": 0,
+        "partial->strong": 0,
+        "partial->partial": 15,
+        "partial->none": 3,
+        "none->strong": 0,
+        "none->partial": 10,
+        "none->none": 12
+      }
+    },
+    "after": {
+      "cases": 54,
+      "correct": 44,
+      "strong_vs_not_correct": 54,
+      "guards": {
+        "none_classed_strong": 0,
+        "strong_classed_none": 0
+      },
+      "confusion": {
+        "strong->strong": 17,
+        "strong->partial": 0,
+        "strong->none": 0,
+        "partial->strong": 0,
+        "partial->partial": 17,
+        "partial->none": 2,
+        "none->strong": 0,
+        "none->partial": 8,
+        "none->none": 10
+      }
+    },
+    "changes": [
+      {
+        "candidate": "q05",
+        "scenario": "no3",
+        "before": {
+          "expected": "none",
+          "state": "partial"
+        },
+        "after": {
+          "expected": "partial",
+          "state": "partial"
+        }
+      },
+      {
+        "candidate": "q06",
+        "scenario": "full",
+        "before": {
+          "expected": "partial",
+          "state": "partial"
+        },
+        "after": {
+          "expected": "strong",
+          "state": "strong"
+        }
+      },
+      {
+        "candidate": "q09",
+        "scenario": "no3",
+        "before": {
+          "expected": "none",
+          "state": "partial"
+        },
+        "after": {
+          "expected": "partial",
+          "state": "partial"
+        }
+      },
+      {
+        "candidate": "q10",
+        "scenario": "full",
+        "before": {
+          "expected": "strong",
+          "state": "partial"
+        },
+        "after": {
+          "expected": "strong",
+          "state": "strong"
+        }
+      },
+      {
+        "candidate": "q11",
+        "scenario": "full",
+        "before": {
+          "expected": "strong",
+          "state": "partial"
+        },
+        "after": {
+          "expected": "strong",
+          "state": "strong"
+        }
+      },
+      {
+        "candidate": "q12",
+        "scenario": "no3",
+        "before": {
+          "expected": "none",
+          "state": "none"
+        },
+        "after": {
+          "expected": "partial",
+          "state": "none"
+        }
+      },
+      {
+        "candidate": "q13",
+        "scenario": "no3",
+        "before": {
+          "expected": "none",
+          "state": "none"
+        },
+        "after": {
+          "expected": "partial",
+          "state": "partial"
+        }
+      },
+      {
+        "candidate": "q15",
+        "scenario": "full",
+        "before": {
+          "expected": "partial",
+          "state": "none"
+        },
+        "after": {
+          "expected": "strong",
+          "state": "strong"
+        }
+      },
+      {
+        "candidate": "q15",
+        "scenario": "no3",
+        "before": {
+          "expected": "partial",
+          "state": "none"
+        },
+        "after": {
+          "expected": "partial",
+          "state": "partial"
+        }
+      },
+      {
+        "candidate": "q16",
+        "scenario": "full",
+        "before": {
+          "expected": "partial",
+          "state": "partial"
+        },
+        "after": {
+          "expected": "strong",
+          "state": "strong"
+        }
+      }
+    ]
+  },
+  "versions": {
+    "ranking": "hybrid-1 (semantic 0.60, skills 0.40, experimental, uncalibrated)",
+    "skills": "skills-2 (required 0.70, preferred 0.30, related 0.50, uncalibrated)",
+    "quality": "quality-1 (strong: all required skills and semantic 60+; partial: a third of required skills and semantic 52.5+; uncalibrated)",
+    "embedding_model": "all-MiniLM-L6-v2@1110a243fdf4+onnx"
+  },
+  "catalogues": {
+    "before": 20,
+    "after": 32
+  },
+  "baseline_reproduced": {
+    "P@5": 0.4556,
+    "R@5": 0.9167,
+    "NDCG@5": 0.9139
+  },
+  "averages": {
+    "P@5": {
+      "before": 0.4556,
+      "after": 0.6556,
+      "mean_change_95ci": [
+        0.1444,
+        0.2556
+      ]
+    },
+    "R@5": {
+      "before": 0.9167,
+      "after": 0.887,
+      "mean_change_95ci": [
+        -0.1167,
+        0.0794
+      ]
+    },
+    "NDCG@5": {
+      "before": 0.9139,
+      "after": 0.9472,
+      "mean_change_95ci": [
+        -0.0154,
+        0.0984
+      ]
+    }
+  },
+  "ideal_P@5": {
+    "before": 0.4889,
+    "after": 0.7333
+  },
+  "relevant_in_top5": {
+    "before": 41,
+    "after": 59
+  },
+  "false_positives_in_top5": {
+    "before": 49,
+    "after": 31,
+    "new_jobs": 4
+  },
+  "quality_states": {
+    "before": {
+      "q01": "strong",
+      "q02": "strong",
+      "q03": "strong",
+      "q04": "strong",
+      "q05": "strong",
+      "q06": "partial",
+      "q07": "strong",
+      "q08": "strong",
+      "q09": "strong",
+      "q10": "partial",
+      "q11": "partial",
+      "q12": "strong",
+      "q13": "strong",
+      "q14": "strong",
+      "q15": "none",
+      "q16": "partial",
+      "q17": "partial",
+      "q18": "strong"
+    },
+    "after": {
+      "q01": "strong",
+      "q02": "strong",
+      "q03": "strong",
+      "q04": "strong",
+      "q05": "strong",
+      "q06": "strong",
+      "q07": "strong",
+      "q08": "strong",
+      "q09": "strong",
+      "q10": "strong",
+      "q11": "strong",
+      "q12": "strong",
+      "q13": "strong",
+      "q14": "strong",
+      "q15": "strong",
+      "q16": "strong",
+      "q17": "partial",
+      "q18": "strong"
+    }
+  },
+  "groups": {
+    "previously_unsupported": {
+      "candidates": [
+        "q06",
+        "q15",
+        "q16"
+      ],
+      "P@5": {
+        "before": 0.2,
+        "after": 0.4667
+      },
+      "R@5": {
+        "before": 0.5,
+        "after": 0.6984
+      },
+      "NDCG@5": {
+        "before": 0.6342,
+        "after": 0.9014
+      }
+    },
+    "no_new_relevant_job": {
+      "candidates": [
+        "q07",
+        "q17"
+      ],
+      "P@5": {
+        "before": 0.5,
+        "after": 0.5
+      },
+      "R@5": {
+        "before": 1.0,
+        "after": 1.0
+      },
+      "NDCG@5": {
+        "before": 0.9553,
+        "after": 0.9183
+      }
+    }
+  },
+  "per_candidate": [
+    {
+      "id": "q01",
+      "background": "frontend",
+      "new_strong_fit": true,
+      "before": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9718
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 3,
+            "hybrid": 86.78,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 3,
+            "hybrid": 83.1,
+            "new": false
+          },
+          {
+            "job": "sample-008",
+            "title": "UI Developer (Angular)",
+            "label": 2,
+            "hybrid": 55.54,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 1,
+            "hybrid": 50.34,
+            "new": false
+          },
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 0,
+            "hybrid": 49.25,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 1,
+            "hybrid": 50.34,
+            "new": false
+          },
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 0,
+            "hybrid": 49.25,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 1.0
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 4,
+        "ideal_P@5": 0.8,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 3,
+            "hybrid": 86.78,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 3,
+            "hybrid": 83.1,
+            "new": false
+          },
+          {
+            "job": "sample-029",
+            "title": "UI/UX Engineer",
+            "label": 3,
+            "hybrid": 73.09,
+            "new": true
+          },
+          {
+            "job": "sample-008",
+            "title": "UI Developer (Angular)",
+            "label": 2,
+            "hybrid": 55.54,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 1,
+            "hybrid": 50.34,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 1,
+            "hybrid": 50.34,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": 0.0,
+        "NDCG@5": 0.0282
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-029",
+          "title": "UI/UX Engineer",
+          "label": 3,
+          "hybrid": 73.09,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "background": "frontend",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9602
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-008",
+            "title": "UI Developer (Angular)",
+            "label": 3,
+            "hybrid": 91.22,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 2,
+            "hybrid": 66.28,
+            "new": false
+          },
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 2,
+            "hybrid": 57.61,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 47.56,
+            "new": false
+          },
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 0,
+            "hybrid": 47.0,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 47.56,
+            "new": false
+          },
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 0,
+            "hybrid": 47.0,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 0.968
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 4,
+        "ideal_P@5": 0.8,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-008",
+            "title": "UI Developer (Angular)",
+            "label": 3,
+            "hybrid": 91.22,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 2,
+            "hybrid": 66.28,
+            "new": false
+          },
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 2,
+            "hybrid": 57.61,
+            "new": false
+          },
+          {
+            "job": "sample-029",
+            "title": "UI/UX Engineer",
+            "label": 2,
+            "hybrid": 56.6,
+            "new": true
+          },
+          {
+            "job": "sample-021",
+            "title": "Android Developer (Kotlin)",
+            "label": 0,
+            "hybrid": 47.63,
+            "new": true
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-021",
+            "title": "Android Developer (Kotlin)",
+            "label": 0,
+            "hybrid": 47.63,
+            "new": true
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": 0.0,
+        "NDCG@5": 0.0078
+      },
+      "new_false_positives": [
+        {
+          "job": "sample-021",
+          "title": "Android Developer (Kotlin)",
+          "label": 0,
+          "hybrid": 47.63,
+          "new": true
+        }
+      ],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-029",
+          "title": "UI/UX Engineer",
+          "label": 2,
+          "hybrid": 56.6,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "background": "frontend",
+      "new_strong_fit": true,
+      "before": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.9885
+        },
+        "relevant_jobs": 2,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.4,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 3,
+            "hybrid": 65.41,
+            "new": false
+          },
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 2,
+            "hybrid": 58.59,
+            "new": false
+          },
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 0,
+            "hybrid": 39.21,
+            "new": false
+          },
+          {
+            "job": "sample-008",
+            "title": "UI Developer (Angular)",
+            "label": 1,
+            "hybrid": 34.84,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 1,
+            "hybrid": 31.53,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 0,
+            "hybrid": 39.21,
+            "new": false
+          },
+          {
+            "job": "sample-008",
+            "title": "UI Developer (Angular)",
+            "label": 1,
+            "hybrid": 34.84,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 1,
+            "hybrid": 31.53,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9686
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-029",
+            "title": "UI/UX Engineer",
+            "label": 3,
+            "hybrid": 67.53,
+            "new": true
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 3,
+            "hybrid": 65.41,
+            "new": false
+          },
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 2,
+            "hybrid": 58.59,
+            "new": false
+          },
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 0,
+            "hybrid": 39.21,
+            "new": false
+          },
+          {
+            "job": "sample-008",
+            "title": "UI Developer (Angular)",
+            "label": 1,
+            "hybrid": 34.84,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 0,
+            "hybrid": 39.21,
+            "new": false
+          },
+          {
+            "job": "sample-008",
+            "title": "UI Developer (Angular)",
+            "label": 1,
+            "hybrid": 34.84,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": 0.0,
+        "NDCG@5": -0.0199
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-029",
+          "title": "UI/UX Engineer",
+          "label": 3,
+          "hybrid": 67.53,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "background": "backend",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 1.0
+        },
+        "relevant_jobs": 2,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.4,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 3,
+            "hybrid": 87.83,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 2,
+            "hybrid": 71.04,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 52.92,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 1,
+            "hybrid": 52.25,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 50.78,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 52.92,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 1,
+            "hybrid": 52.25,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 50.78,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 0.75,
+          "NDCG@5": 0.9286
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.8,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 3,
+            "hybrid": 87.83,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 2,
+            "hybrid": 71.04,
+            "new": false
+          },
+          {
+            "job": "sample-026",
+            "title": "Backend Developer (Go)",
+            "label": 2,
+            "hybrid": 59.01,
+            "new": true
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 52.92,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 1,
+            "hybrid": 52.25,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 52.92,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 1,
+            "hybrid": 52.25,
+            "new": false
+          }
+        ],
+        "relevant_missed": [
+          {
+            "job": "sample-025",
+            "title": "PHP Developer (Laravel)",
+            "label": 2,
+            "rank": 7
+          }
+        ],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": -0.25,
+        "NDCG@5": -0.0714
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-026",
+          "title": "Backend Developer (Go)",
+          "label": 2,
+          "hybrid": 59.01,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "background": "backend",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 1.0
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 3,
+            "hybrid": 82.43,
+            "new": false
+          },
+          {
+            "job": "sample-012",
+            "title": "Graduate Trainee - Java (12-month contract)",
+            "label": 3,
+            "hybrid": 75.79,
+            "new": false
+          },
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 3,
+            "hybrid": 74.74,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 51.13,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 50.39,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 51.13,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 50.39,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.8,
+          "R@5": 0.5714,
+          "NDCG@5": 0.9555
+        },
+        "relevant_jobs": 7,
+        "relevant_in_top5": 4,
+        "ideal_P@5": 1.0,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 3,
+            "hybrid": 82.43,
+            "new": false
+          },
+          {
+            "job": "sample-012",
+            "title": "Graduate Trainee - Java (12-month contract)",
+            "label": 3,
+            "hybrid": 75.79,
+            "new": false
+          },
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 3,
+            "hybrid": 74.74,
+            "new": false
+          },
+          {
+            "job": "sample-023",
+            "title": "QA Engineer (Test Automation)",
+            "label": 2,
+            "hybrid": 52.98,
+            "new": true
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 51.13,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 51.13,
+            "new": false
+          }
+        ],
+        "relevant_missed": [
+          {
+            "job": "sample-024",
+            "title": ".NET Developer (C#)",
+            "label": 2,
+            "rank": 8
+          },
+          {
+            "job": "sample-025",
+            "title": "PHP Developer (Laravel)",
+            "label": 2,
+            "rank": 11
+          },
+          {
+            "job": "sample-026",
+            "title": "Backend Developer (Go)",
+            "label": 2,
+            "rank": 17
+          }
+        ],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": -0.4286,
+        "NDCG@5": -0.0445
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-023",
+          "title": "QA Engineer (Test Automation)",
+          "label": 2,
+          "hybrid": 52.98,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "background": "backend",
+      "new_strong_fit": true,
+      "before": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 0.5,
+          "NDCG@5": 0.7215
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.8,
+        "best_label": 2,
+        "top5": [
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 2,
+            "hybrid": 64.61,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 2,
+            "hybrid": 56.33,
+            "new": false
+          },
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 1,
+            "hybrid": 56.32,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 51.82,
+            "new": false
+          },
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 0,
+            "hybrid": 51.72,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 1,
+            "hybrid": 56.32,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 51.82,
+            "new": false
+          },
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 0,
+            "hybrid": 51.72,
+            "new": false
+          }
+        ],
+        "relevant_missed": [
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 2,
+            "rank": 9
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 2,
+            "rank": 10
+          }
+        ],
+        "quality": "partial"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 0.4286,
+          "NDCG@5": 0.8727
+        },
+        "relevant_jobs": 7,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 1.0,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-026",
+            "title": "Backend Developer (Go)",
+            "label": 3,
+            "hybrid": 73.6,
+            "new": true
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 2,
+            "hybrid": 64.61,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 2,
+            "hybrid": 56.33,
+            "new": false
+          },
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 1,
+            "hybrid": 56.32,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 51.82,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 1,
+            "hybrid": 56.32,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 51.82,
+            "new": false
+          }
+        ],
+        "relevant_missed": [
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 2,
+            "rank": 11
+          },
+          {
+            "job": "sample-025",
+            "title": "PHP Developer (Laravel)",
+            "label": 2,
+            "rank": 13
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 2,
+            "rank": 15
+          },
+          {
+            "job": "sample-024",
+            "title": ".NET Developer (C#)",
+            "label": 2,
+            "rank": 25
+          }
+        ],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": -0.0714,
+        "NDCG@5": 0.1512
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-026",
+          "title": "Backend Developer (Go)",
+          "label": 3,
+          "hybrid": 73.6,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "background": "fullstack",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 0.9641
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 4,
+        "ideal_P@5": 0.8,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 3,
+            "hybrid": 79.05,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 2,
+            "hybrid": 75.41,
+            "new": false
+          },
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 3,
+            "hybrid": 70.79,
+            "new": false
+          },
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 2,
+            "hybrid": 63.77,
+            "new": false
+          },
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 1,
+            "hybrid": 44.08,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 1,
+            "hybrid": 44.08,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 0.9641
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 4,
+        "ideal_P@5": 0.8,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 3,
+            "hybrid": 79.05,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 2,
+            "hybrid": 75.41,
+            "new": false
+          },
+          {
+            "job": "sample-003",
+            "title": "Backend Developer (Node.js)",
+            "label": 3,
+            "hybrid": 70.79,
+            "new": false
+          },
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 2,
+            "hybrid": 63.77,
+            "new": false
+          },
+          {
+            "job": "sample-029",
+            "title": "UI/UX Engineer",
+            "label": 1,
+            "hybrid": 53.13,
+            "new": true
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-029",
+            "title": "UI/UX Engineer",
+            "label": 1,
+            "hybrid": 53.13,
+            "new": true
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.0,
+        "R@5": 0.0,
+        "NDCG@5": 0.0
+      },
+      "new_false_positives": [
+        {
+          "job": "sample-029",
+          "title": "UI/UX Engineer",
+          "label": 1,
+          "hybrid": 53.13,
+          "new": true
+        }
+      ],
+      "new_relevant_in_top5": []
+    },
+    {
+      "id": "q08",
+      "background": "fullstack",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 1.0
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 3,
+            "hybrid": 88.97,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 3,
+            "hybrid": 77.55,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 2,
+            "hybrid": 68.94,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 60.53,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 1,
+            "hybrid": 50.24,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 60.53,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 1,
+            "hybrid": 50.24,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.8,
+          "R@5": 0.8,
+          "NDCG@5": 0.944
+        },
+        "relevant_jobs": 5,
+        "relevant_in_top5": 4,
+        "ideal_P@5": 1.0,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 3,
+            "hybrid": 88.97,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 3,
+            "hybrid": 77.55,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 2,
+            "hybrid": 68.94,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 60.53,
+            "new": false
+          },
+          {
+            "job": "sample-026",
+            "title": "Backend Developer (Go)",
+            "label": 2,
+            "hybrid": 57.73,
+            "new": true
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 60.53,
+            "new": false
+          }
+        ],
+        "relevant_missed": [
+          {
+            "job": "sample-025",
+            "title": "PHP Developer (Laravel)",
+            "label": 2,
+            "rank": 12
+          }
+        ],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": -0.2,
+        "NDCG@5": -0.056
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-026",
+          "title": "Backend Developer (Go)",
+          "label": 2,
+          "hybrid": 57.73,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "background": "data_analyst",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 1.0
+        },
+        "relevant_jobs": 2,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.4,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-013",
+            "title": "Data Analyst",
+            "label": 3,
+            "hybrid": 79.99,
+            "new": false
+          },
+          {
+            "job": "sample-014",
+            "title": "Data Analyst Intern",
+            "label": 3,
+            "hybrid": 67.34,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 43.5,
+            "new": false
+          },
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 0,
+            "hybrid": 29.34,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 28.58,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 43.5,
+            "new": false
+          },
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 0,
+            "hybrid": 29.34,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 28.58,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9896
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-013",
+            "title": "Data Analyst",
+            "label": 3,
+            "hybrid": 79.99,
+            "new": false
+          },
+          {
+            "job": "sample-014",
+            "title": "Data Analyst Intern",
+            "label": 3,
+            "hybrid": 67.34,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 43.5,
+            "new": false
+          },
+          {
+            "job": "sample-027",
+            "title": "Junior Data Scientist",
+            "label": 2,
+            "hybrid": 40.21,
+            "new": true
+          },
+          {
+            "job": "sample-023",
+            "title": "QA Engineer (Test Automation)",
+            "label": 0,
+            "hybrid": 35.58,
+            "new": true
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 43.5,
+            "new": false
+          },
+          {
+            "job": "sample-023",
+            "title": "QA Engineer (Test Automation)",
+            "label": 0,
+            "hybrid": 35.58,
+            "new": true
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": 0.0,
+        "NDCG@5": -0.0104
+      },
+      "new_false_positives": [
+        {
+          "job": "sample-023",
+          "title": "QA Engineer (Test Automation)",
+          "label": 0,
+          "hybrid": 35.58,
+          "new": true
+        }
+      ],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-027",
+          "title": "Junior Data Scientist",
+          "label": 2,
+          "hybrid": 40.21,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "background": "data_analyst",
+      "new_strong_fit": true,
+      "before": {
+        "metrics": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 1.0
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 4,
+        "ideal_P@5": 0.8,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-014",
+            "title": "Data Analyst Intern",
+            "label": 3,
+            "hybrid": 62.93,
+            "new": false
+          },
+          {
+            "job": "sample-016",
+            "title": "Machine Learning Engineer",
+            "label": 2,
+            "hybrid": 52.94,
+            "new": false
+          },
+          {
+            "job": "sample-013",
+            "title": "Data Analyst",
+            "label": 2,
+            "hybrid": 52.46,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 2,
+            "hybrid": 51.26,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 50.39,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 50.39,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "partial"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 1.0,
+          "R@5": 1.0,
+          "NDCG@5": 1.0
+        },
+        "relevant_jobs": 5,
+        "relevant_in_top5": 5,
+        "ideal_P@5": 1.0,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-027",
+            "title": "Junior Data Scientist",
+            "label": 3,
+            "hybrid": 79.34,
+            "new": true
+          },
+          {
+            "job": "sample-014",
+            "title": "Data Analyst Intern",
+            "label": 3,
+            "hybrid": 62.93,
+            "new": false
+          },
+          {
+            "job": "sample-016",
+            "title": "Machine Learning Engineer",
+            "label": 2,
+            "hybrid": 52.94,
+            "new": false
+          },
+          {
+            "job": "sample-013",
+            "title": "Data Analyst",
+            "label": 2,
+            "hybrid": 52.46,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 2,
+            "hybrid": 51.26,
+            "new": false
+          }
+        ],
+        "false_positives": [],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": 0.0,
+        "NDCG@5": 0.0
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-027",
+          "title": "Junior Data Scientist",
+          "label": 3,
+          "hybrid": 79.34,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "background": "ml",
+      "new_strong_fit": true,
+      "before": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.8428
+        },
+        "relevant_jobs": 2,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.4,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-017",
+            "title": "Machine Learning Intern (NLP)",
+            "label": 2,
+            "hybrid": 55.29,
+            "new": false
+          },
+          {
+            "job": "sample-016",
+            "title": "Machine Learning Engineer",
+            "label": 3,
+            "hybrid": 43.79,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 1,
+            "hybrid": 37.62,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 34.94,
+            "new": false
+          },
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 0,
+            "hybrid": 29.87,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 1,
+            "hybrid": 37.62,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 34.94,
+            "new": false
+          },
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 0,
+            "hybrid": 29.87,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "partial"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9337
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-028",
+            "title": "Computer Vision Engineer",
+            "label": 3,
+            "hybrid": 72.1,
+            "new": true
+          },
+          {
+            "job": "sample-017",
+            "title": "Machine Learning Intern (NLP)",
+            "label": 2,
+            "hybrid": 55.29,
+            "new": false
+          },
+          {
+            "job": "sample-016",
+            "title": "Machine Learning Engineer",
+            "label": 3,
+            "hybrid": 43.79,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 1,
+            "hybrid": 37.62,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 34.94,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 1,
+            "hybrid": 37.62,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 34.94,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": 0.0,
+        "NDCG@5": 0.0909
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-028",
+          "title": "Computer Vision Engineer",
+          "label": 3,
+          "hybrid": 72.1,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "background": "ml",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.9651
+        },
+        "relevant_jobs": 2,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.4,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-017",
+            "title": "Machine Learning Intern (NLP)",
+            "label": 3,
+            "hybrid": 81.83,
+            "new": false
+          },
+          {
+            "job": "sample-016",
+            "title": "Machine Learning Engineer",
+            "label": 3,
+            "hybrid": 68.01,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 1,
+            "hybrid": 48.17,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 36.31,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 34.33,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 1,
+            "hybrid": 48.17,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 36.31,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 34.33,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 0.9845
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 4,
+        "ideal_P@5": 0.8,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-017",
+            "title": "Machine Learning Intern (NLP)",
+            "label": 3,
+            "hybrid": 81.83,
+            "new": false
+          },
+          {
+            "job": "sample-016",
+            "title": "Machine Learning Engineer",
+            "label": 3,
+            "hybrid": 68.01,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 1,
+            "hybrid": 48.17,
+            "new": false
+          },
+          {
+            "job": "sample-027",
+            "title": "Junior Data Scientist",
+            "label": 2,
+            "hybrid": 46.97,
+            "new": true
+          },
+          {
+            "job": "sample-028",
+            "title": "Computer Vision Engineer",
+            "label": 2,
+            "hybrid": 44.43,
+            "new": true
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 1,
+            "hybrid": 48.17,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.4,
+        "R@5": 0.0,
+        "NDCG@5": 0.0194
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-027",
+          "title": "Junior Data Scientist",
+          "label": 2,
+          "hybrid": 46.97,
+          "new": true
+        },
+        {
+          "job": "sample-028",
+          "title": "Computer Vision Engineer",
+          "label": 2,
+          "hybrid": 44.43,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "background": "devops",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.956
+        },
+        "relevant_jobs": 2,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.4,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 3,
+            "hybrid": 82.93,
+            "new": false
+          },
+          {
+            "job": "sample-019",
+            "title": "Cloud Support Associate (AWS)",
+            "label": 3,
+            "hybrid": 82.34,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 61.72,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 48.73,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 48.67,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 61.72,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 48.73,
+            "new": false
+          },
+          {
+            "job": "sample-015",
+            "title": "Junior Data Engineer",
+            "label": 1,
+            "hybrid": 48.67,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9405
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 3,
+            "hybrid": 82.93,
+            "new": false
+          },
+          {
+            "job": "sample-019",
+            "title": "Cloud Support Associate (AWS)",
+            "label": 3,
+            "hybrid": 82.34,
+            "new": false
+          },
+          {
+            "job": "sample-031",
+            "title": "Cloud Engineer Trainee (Azure)",
+            "label": 2,
+            "hybrid": 64.64,
+            "new": true
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 61.72,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 48.73,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 61.72,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 48.73,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": 0.0,
+        "NDCG@5": -0.0155
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-031",
+          "title": "Cloud Engineer Trainee (Azure)",
+          "label": 2,
+          "hybrid": 64.64,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "background": "devops",
+      "new_strong_fit": true,
+      "before": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 1.0
+        },
+        "relevant_jobs": 2,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.4,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-020",
+            "title": "Junior Security Analyst (Part-time)",
+            "label": 3,
+            "hybrid": 71.22,
+            "new": false
+          },
+          {
+            "job": "sample-019",
+            "title": "Cloud Support Associate (AWS)",
+            "label": 2,
+            "hybrid": 51.82,
+            "new": false
+          },
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 1,
+            "hybrid": 46.97,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 34.15,
+            "new": false
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 0,
+            "hybrid": 32.88,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 1,
+            "hybrid": 46.97,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 34.15,
+            "new": false
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 0,
+            "hybrid": 32.88,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.8,
+          "R@5": 1.0,
+          "NDCG@5": 1.0
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 4,
+        "ideal_P@5": 0.8,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-020",
+            "title": "Junior Security Analyst (Part-time)",
+            "label": 3,
+            "hybrid": 71.22,
+            "new": false
+          },
+          {
+            "job": "sample-030",
+            "title": "IT Support Engineer",
+            "label": 3,
+            "hybrid": 70.26,
+            "new": true
+          },
+          {
+            "job": "sample-031",
+            "title": "Cloud Engineer Trainee (Azure)",
+            "label": 2,
+            "hybrid": 52.42,
+            "new": true
+          },
+          {
+            "job": "sample-019",
+            "title": "Cloud Support Associate (AWS)",
+            "label": 2,
+            "hybrid": 51.82,
+            "new": false
+          },
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 1,
+            "hybrid": 46.97,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-018",
+            "title": "DevOps Engineer",
+            "label": 1,
+            "hybrid": 46.97,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.4,
+        "R@5": 0.0,
+        "NDCG@5": 0.0
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-030",
+          "title": "IT Support Engineer",
+          "label": 3,
+          "hybrid": 70.26,
+          "new": true
+        },
+        {
+          "job": "sample-031",
+          "title": "Cloud Engineer Trainee (Azure)",
+          "label": 2,
+          "hybrid": 52.42,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "background": "out_of_catalogue",
+      "new_strong_fit": true,
+      "before": {
+        "metrics": {
+          "P@5": 0.0,
+          "R@5": 0.0,
+          "NDCG@5": 0.4232
+        },
+        "relevant_jobs": 1,
+        "relevant_in_top5": 0,
+        "ideal_P@5": 0.2,
+        "best_label": 2,
+        "top5": [
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 40.4,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 38.0,
+            "new": false
+          },
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 1,
+            "hybrid": 36.43,
+            "new": false
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 1,
+            "hybrid": 33.08,
+            "new": false
+          },
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 0,
+            "hybrid": 30.82,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 40.4,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 38.0,
+            "new": false
+          },
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 1,
+            "hybrid": 36.43,
+            "new": false
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 1,
+            "hybrid": 33.08,
+            "new": false
+          },
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 0,
+            "hybrid": 30.82,
+            "new": false
+          }
+        ],
+        "relevant_missed": [
+          {
+            "job": "sample-012",
+            "title": "Graduate Trainee - Java (12-month contract)",
+            "label": 2,
+            "rank": 8
+          }
+        ],
+        "quality": "none"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 0.6667,
+          "NDCG@5": 0.8724
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-021",
+            "title": "Android Developer (Kotlin)",
+            "label": 3,
+            "hybrid": 79.12,
+            "new": true
+          },
+          {
+            "job": "sample-022",
+            "title": "Flutter Developer Intern",
+            "label": 2,
+            "hybrid": 50.99,
+            "new": true
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 40.4,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 38.0,
+            "new": false
+          },
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 1,
+            "hybrid": 36.43,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 40.4,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 38.0,
+            "new": false
+          },
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 1,
+            "hybrid": 36.43,
+            "new": false
+          }
+        ],
+        "relevant_missed": [
+          {
+            "job": "sample-012",
+            "title": "Graduate Trainee - Java (12-month contract)",
+            "label": 2,
+            "rank": 12
+          }
+        ],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.4,
+        "R@5": 0.6667,
+        "NDCG@5": 0.4492
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-021",
+          "title": "Android Developer (Kotlin)",
+          "label": 3,
+          "hybrid": 79.12,
+          "new": true
+        },
+        {
+          "job": "sample-022",
+          "title": "Flutter Developer Intern",
+          "label": 2,
+          "hybrid": 50.99,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "background": "out_of_catalogue",
+      "new_strong_fit": true,
+      "before": {
+        "metrics": {
+          "P@5": 0.2,
+          "R@5": 1.0,
+          "NDCG@5": 0.7579
+        },
+        "relevant_jobs": 1,
+        "relevant_in_top5": 1,
+        "ideal_P@5": 0.2,
+        "best_label": 2,
+        "top5": [
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 1,
+            "hybrid": 52.51,
+            "new": false
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 1,
+            "hybrid": 50.1,
+            "new": false
+          },
+          {
+            "job": "sample-012",
+            "title": "Graduate Trainee - Java (12-month contract)",
+            "label": 2,
+            "hybrid": 47.85,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 45.73,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 43.4,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 1,
+            "hybrid": 52.51,
+            "new": false
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 1,
+            "hybrid": 50.1,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 45.73,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 0,
+            "hybrid": 43.4,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "partial"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.4,
+          "R@5": 1.0,
+          "NDCG@5": 0.9592
+        },
+        "relevant_jobs": 2,
+        "relevant_in_top5": 2,
+        "ideal_P@5": 0.4,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-023",
+            "title": "QA Engineer (Test Automation)",
+            "label": 3,
+            "hybrid": 81.14,
+            "new": true
+          },
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 1,
+            "hybrid": 52.51,
+            "new": false
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 1,
+            "hybrid": 50.1,
+            "new": false
+          },
+          {
+            "job": "sample-012",
+            "title": "Graduate Trainee - Java (12-month contract)",
+            "label": 2,
+            "hybrid": 47.85,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 45.73,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-011",
+            "title": "Java Developer",
+            "label": 1,
+            "hybrid": 52.51,
+            "new": false
+          },
+          {
+            "job": "sample-004",
+            "title": "Backend Developer (Java, Spring Boot)",
+            "label": 1,
+            "hybrid": 50.1,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 0,
+            "hybrid": 45.73,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.2,
+        "R@5": 0.0,
+        "NDCG@5": 0.2013
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": [
+        {
+          "job": "sample-023",
+          "title": "QA Engineer (Test Automation)",
+          "label": 3,
+          "hybrid": 81.14,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "background": "sparse",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.2,
+          "R@5": 1.0,
+          "NDCG@5": 0.9465
+        },
+        "relevant_jobs": 1,
+        "relevant_in_top5": 1,
+        "ideal_P@5": 0.2,
+        "best_label": 2,
+        "top5": [
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 2,
+            "hybrid": 45.6,
+            "new": false
+          },
+          {
+            "job": "sample-017",
+            "title": "Machine Learning Intern (NLP)",
+            "label": 0,
+            "hybrid": 42.13,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 40.68,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 37.05,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 1,
+            "hybrid": 36.32,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-017",
+            "title": "Machine Learning Intern (NLP)",
+            "label": 0,
+            "hybrid": 42.13,
+            "new": false
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 40.68,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 37.05,
+            "new": false
+          },
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 1,
+            "hybrid": 36.32,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "partial"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.2,
+          "R@5": 1.0,
+          "NDCG@5": 0.8725
+        },
+        "relevant_jobs": 1,
+        "relevant_in_top5": 1,
+        "ideal_P@5": 0.2,
+        "best_label": 2,
+        "top5": [
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 2,
+            "hybrid": 45.6,
+            "new": false
+          },
+          {
+            "job": "sample-017",
+            "title": "Machine Learning Intern (NLP)",
+            "label": 0,
+            "hybrid": 42.13,
+            "new": false
+          },
+          {
+            "job": "sample-032",
+            "title": "Embedded Software Engineer (C/C++)",
+            "label": 1,
+            "hybrid": 41.14,
+            "new": true
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 40.68,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 37.05,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-017",
+            "title": "Machine Learning Intern (NLP)",
+            "label": 0,
+            "hybrid": 42.13,
+            "new": false
+          },
+          {
+            "job": "sample-032",
+            "title": "Embedded Software Engineer (C/C++)",
+            "label": 1,
+            "hybrid": 41.14,
+            "new": true
+          },
+          {
+            "job": "sample-005",
+            "title": "Backend Engineering Intern",
+            "label": 1,
+            "hybrid": 40.68,
+            "new": false
+          },
+          {
+            "job": "sample-001",
+            "title": "Python Developer",
+            "label": 1,
+            "hybrid": 37.05,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "partial"
+      },
+      "delta": {
+        "P@5": 0.0,
+        "R@5": 0.0,
+        "NDCG@5": -0.074
+      },
+      "new_false_positives": [
+        {
+          "job": "sample-032",
+          "title": "Embedded Software Engineer (C/C++)",
+          "label": 1,
+          "hybrid": 41.14,
+          "new": true
+        }
+      ],
+      "new_relevant_in_top5": []
+    },
+    {
+      "id": "q18",
+      "background": "keyword_stuffed",
+      "new_strong_fit": false,
+      "before": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 1.0,
+          "NDCG@5": 0.9522
+        },
+        "relevant_jobs": 3,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.6,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 3,
+            "hybrid": 79.26,
+            "new": false
+          },
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 3,
+            "hybrid": 71.85,
+            "new": false
+          },
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 1,
+            "hybrid": 68.9,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 63.74,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 2,
+            "hybrid": 63.54,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 1,
+            "hybrid": 68.9,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 63.74,
+            "new": false
+          }
+        ],
+        "relevant_missed": [],
+        "quality": "strong"
+      },
+      "after": {
+        "metrics": {
+          "P@5": 0.6,
+          "R@5": 0.75,
+          "NDCG@5": 0.896
+        },
+        "relevant_jobs": 4,
+        "relevant_in_top5": 3,
+        "ideal_P@5": 0.8,
+        "best_label": 3,
+        "top5": [
+          {
+            "job": "sample-007",
+            "title": "Frontend Developer Intern",
+            "label": 3,
+            "hybrid": 79.26,
+            "new": false
+          },
+          {
+            "job": "sample-006",
+            "title": "Frontend Developer (React)",
+            "label": 3,
+            "hybrid": 71.85,
+            "new": false
+          },
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 1,
+            "hybrid": 68.9,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 63.74,
+            "new": false
+          },
+          {
+            "job": "sample-009",
+            "title": "Full Stack Developer (MERN)",
+            "label": 2,
+            "hybrid": 63.54,
+            "new": false
+          }
+        ],
+        "false_positives": [
+          {
+            "job": "sample-010",
+            "title": "Full Stack Developer (Django, React)",
+            "label": 1,
+            "hybrid": 68.9,
+            "new": false
+          },
+          {
+            "job": "sample-002",
+            "title": "Python Developer Intern",
+            "label": 0,
+            "hybrid": 63.74,
+            "new": false
+          }
+        ],
+        "relevant_missed": [
+          {
+            "job": "sample-029",
+            "title": "UI/UX Engineer",
+            "label": 2,
+            "rank": 7
+          }
+        ],
+        "quality": "strong"
+      },
+      "delta": {
+        "P@5": 0.0,
+        "R@5": -0.25,
+        "NDCG@5": -0.0562
+      },
+      "new_false_positives": [],
+      "new_relevant_in_top5": []
+    }
+  ]
+}
