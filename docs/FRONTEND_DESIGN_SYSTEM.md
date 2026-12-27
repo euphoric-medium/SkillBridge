@@ -130,7 +130,7 @@ A mid-tone score fill was tried and dropped because it failed 3:1, which is why 
 
 ### 5.3 Rules
 
-No gradients, and no colour used just to decorate. Clay covers at most one large area per screen (the selected row, say); elsewhere it appears as text, lines or small fills. Danger red is for errors and destructive actions only, never for a low score or a missing skill. The MVP is light mode only (FD-04); because components use semantic tokens, a dark mode can be added later without touching them.
+No gradients, and no colour used just to decorate. Clay covers at most one large area per screen (the selected row, say); elsewhere it appears as text, lines or small fills. Danger red is for errors and destructive actions only, never for a low score or a missing skill. There is also a dark theme (FD-04). It only gives the semantic tokens different values, so no component knows which theme is on. The idea is paper at night: a warm charcoal page (`#161513`) rather than blue-black, warm off-white text, and the same clay accent lifted to `#DC8A72` so it still reads on dark. Primary buttons stay ink, which on dark means the lightest tone. Every text pair passes AA; the ratios are noted next to each value in `tokens.css`. The site starts with the device's setting, and a switch in each header changes it and remembers the choice in `localStorage`. A small script, `public/theme.js`, sets the theme before the page draws so there's no flash of the wrong one. It's a separate file because the site's Content-Security-Policy doesn't allow inline scripts.
 
 ### 5.4 Shape, depth and layers
 
@@ -445,7 +445,7 @@ Engineering:
 | FD-01 | Warm minimal palette (`#FAF9F6`, `#171717`, `#858078`, `#D8D5CE`, `#E9E6DF`), ink primary buttons, a single clay accent `#A34E3B`, muted status colours (section 5) | Decided 23 Dec 2026, replacing the earlier green palette | The product owner's brief, with two changes to pass AA: muted body text `#6B665E` and control borders `#8F897F` |
 | FD-02 | Geist and Geist Mono (variable), self-hosted | Decided 23 Dec 2026, replacing IBM Plex | The product owner's choice. No Devanagari, so revisit with OD-31 |
 | FD-03 | An 8-step type scale (12–36 px) and a 4 px spacing scale | Decided | Sections 4.2 and 6.1 |
-| FD-04 | Light mode only in the MVP | Decided | Scope; semantic tokens leave room for dark mode |
+| FD-04 | Light mode in the MVP, then a dark theme with a switch | Decided 27 Dec 2026, replacing light only | Asked for after the MVP; semantic tokens meant no component had to change (section 5.3) |
 | FD-05 | 3 px and 6 px radii; borders rather than shadows; shadows only on overlays | Decided | Keeps away from the soft-card SaaS look |
 | FD-06 | Phosphor icons, Regular weight | Decided | Section 7 |
 | FD-07 | CSS Modules plus global tokens and base styles | Decided | No dependency, and styles stay scoped |
